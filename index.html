@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LarifadelpuebloRD — Boletos</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --border: #334155;
+      --warn: #f59e0b;
+      --wa: #25D366;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    p { margin: 0 0 8px; color: var(--muted); font-size: 0.92rem; }
+    .bar-wrap {
+      background: var(--card-2);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 8px 0;
+    }
+    .bar { height: 100%; width: 0%; background: var(--accent); transition: width .3s; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pkg {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .pkg.active { border-color: var(--accent); outline: 2px solid rgba(34,197,94,.35); }
+    .pkg strong { display: block; font-size: 1.05rem; }
+    .pkg span { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
+    .cta {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .cta:disabled { opacity: .6; cursor: not-allowed; }
+    .cta.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .wa-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid var(--wa);
+      color: var(--wa);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    label { display: block; font-size: 0.88rem; margin: 10px 0 4px; color: #cbd5e1; }
+    input[type="text"], input[type="tel"], input[type="number"], input[type="file"] {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .preview-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      margin-top: 8px;
+      display: none;
+    }
+    .preview-img.show { display: block; }
+    .check { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; color: #cbd5e1; }
+    .bank {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .copy-btn {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .status.show { display: block; }
+    .hidden { display: none; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(245,158,11,.15);
+      color: var(--warn);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="box">
+      <h1>LarifadelpuebloRD</h1>
+      <p id="rifaSubtitle">Rifa oficial 000–999 · 10 premios de RD$1,000</p>
+      <div class="bar-wrap"><div class="bar" id="progressBar"></div></div>
+      <p id="progressText">Avance: 0% · Precio por boleto: RD$100</p>
+      <button class="cta secondary" id="btnIrVerificador" type="button">Ir al verificador de mi pedido</button>
+    </div>
+
+    <div class="box" id="pasoPaquetes">
+      <h2>1. Elige tu paquete</h2>
+      <div class="grid" id="packagesGrid"></div>
+      <button class="cta" id="btnContinuar" type="button">Continuar con 5 boletos (RD$500)</button>
+    </div>
+
+    <div class="box hidden" id="pasoFormulario">
+      <button class="copy-btn" id="btnVolver" type="button">← Cambiar paquete</button>
+      <h2 style="margin-top:10px;">2. Datos de transferencia, voucher y compra</h2>
+
+      <div id="cuentasLista"></div>
+
+      <form id="pedidoForm">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" type="text" required placeholder="Ej. Juan Pérez" />
+
+        <label for="telefono">Teléfono / WhatsApp</label>
+        <input id="telefono" type="tel" required placeholder="809-000-0000" />
+
+        <label for="cantidad">Cantidad de boletos (1–999)</label>
+        <input id="cantidad" type="number" min="1" max="999" value="5" required />
+        <p id="resumenMonto" style="margin-top:6px;color:#22c55e;font-weight:700;">Total a transferir: RD$500</p>
+
+        <label for="referencia">Referencia de pago (opcional)</label>
+        <input id="referencia" type="text" placeholder="Últimos dígitos o nota" />
+
+        <label for="voucherInput">Comprobante / Voucher (JPG, PNG o WEBP · máx. 5 MB)</label>
+        <input id="voucherInput" type="file" accept="image/jpeg,image/png,image/webp" required />
+        <img id="voucherPreview" class="preview-img" alt="Vista previa del voucher" />
+
+        <label class="check">
+          <input id="acepto" type="checkbox" required />
+          <span>Confirmo que entiendo que mi pedido entra en revisión y que la asignación final depende de la validación del pago.</span>
+        </label>
+
+        <button class="cta" id="btnEnviar" type="submit">Enviar pedido con voucher</button>
+      </form>
+      <div class="status" id="formStatus"></div>
+    </div>
+
+    <div class="box hidden" id="seccionVerificador">
+      <button class="copy-btn" id="btnVolverRifa" type="button">← Volver a la rifa</button>
+      <h2 style="margin-top:10px;">Verificador de mi pedido</h2>
+      <p>Consulta los pedidos creados desde este navegador con tu sesión anónima.</p>
+      <div id="premiosPublicos" class="status show" style="margin-bottom:10px;">
+        Premios publicados: sin resultados cargados todavía.
+      </div>
+      <label for="buscarTelefono">Tu teléfono (opcional para filtrar)</label>
+      <input id="buscarTelefono" type="tel" placeholder="809-000-0000" />
+      <label for="buscarPedidoId">Código exacto de pedido (opcional)</label>
+      <input id="buscarPedidoId" type="text" placeholder="ID completo del pedido" />
+      <button class="cta" id="btnBuscar" type="button">Buscar mis pedidos</button>
+      <div id="resultadosVerificador" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="box">
+      <h2>Soporte 24 horas</h2>
+      <p>¿Tienes dudas con tu pago o tus boletos? Escríbenos directo por WhatsApp.</p>
+      <a class="wa-btn" href="https://wa.me/18093987187?s=p" target="_blank" rel="noopener">
+        💬 Soporte 24/7 por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, collection, addDoc, updateDoc, query, where, getDocs, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getStorage, ref as storageRef, uploadBytes, getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyARZ0K-mTWiKYEGo4RYtcsEq2GHLHsr0ek",
+      authDomain: "larifadelpueblord.firebaseapp.com",
+      projectId: "larifadelpueblord",
+      storageBucket: "larifadelpueblord.firebasestorage.app",
+      messagingSenderId: "10696032441",
+      appId: "1:10696032441:web:b977780e91fec7e3fd9b68",
+      measurementId: "G-LVXD87X47E"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    const PAQUETES = [5, 15, 25, 50, 100];
+    const TITULAR_CUENTAS = "Luis Miguel Paredes Ramírez";
+    const CUENTAS = [
+      { banco: "Banco Popular", tipo: "Ahorro", numero: "849913843" },
+      { banco: "Banco BHD", tipo: "Ahorro", numero: "33118370014" },
+      { banco: "Banreservas", tipo: "Ahorro", numero: "9608179302" },
+      { banco: "Qik Banco Digital", tipo: "Ahorro", numero: "1008401701" },
+      { banco: "Banfondesa", tipo: "Ahorro", numero: "1006235732" }
+    ];
+
+    const RIFA_ID = "Rifa_actual";
+    const MAX_VOUCHER_BYTES = 5 * 1024 * 1024;
+    const TIPOS_PERMITIDOS = {
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp"
+    };
+
+    let precioBoleto = 100;
+    let cantidadSeleccionada = 5;
+
+    const packagesGrid = document.getElementById("packagesGrid");
+    const btnContinuar = document.getElementById("btnContinuar");
+    const pasoPaquetes = document.getElementById("pasoPaquetes");
+    const pasoFormulario = document.getElementById("pasoFormulario");
+    const seccionVerificador = document.getElementById("seccionVerificador");
+    const cantidadInput = document.getElementById("cantidad");
+    const voucherInput = document.getElementById("voucherInput");
+    const voucherPreview = document.getElementById("voucherPreview");
+    const formStatus = document.getElementById("formStatus");
+
+    function renderCuentas() {
+      const cont = document.getElementById("cuentasLista");
+      cont.innerHTML = "";
+      CUENTAS.forEach((c) => {
+        const div = document.createElement("div");
+        div.className = "bank";
+        div.innerHTML = `
+          <div>
+            <strong>${c.banco}</strong><br />
+            <span style="color:#94a3b8;font-size:.82rem;">${c.tipo} · ${c.numero}</span><br />
+            <span style="color:#cbd5e1;font-size:.78rem;">Titular: ${TITULAR_CUENTAS}</span>
+          </div>
+          <button type="button" class="copy-btn" data-copy="${c.numero}">Copiar</button>
+        `;
+        div.querySelector("button").addEventListener("click", async (e) => {
+          await navigator.clipboard?.writeText(e.target.dataset.copy).catch(() => {});
+          e.target.textContent = "Copiado";
+          setTimeout(() => (e.target.textContent = "Copiar"), 1200);
+        });
+        cont.appendChild(div);
+      });
+    }
+
+    function actualizarTotales(cant) {
+      const safeCant = Math.max(1, Math.min(999, Number(cant) || 1));
+      const total = safeCant * precioBoleto;
+      btnContinuar.textContent = `Continuar con ${cantidadSeleccionada} boletos (RD$${(cantidadSeleccionada * precioBoleto).toLocaleString("es-DO")})`;
+      document.getElementById("resumenMonto").textContent = `Total a transferir: RD$${total.toLocaleString("es-DO")}`;
+    }
+
+    function renderPaquetes() {
+      packagesGrid.innerHTML = "";
+      PAQUETES.forEach((cant) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pkg" + (cant === cantidadSeleccionada ? " active" : "");
+        btn.innerHTML = `<strong>${cant} boletos</strong><span>RD$${(cant * precioBoleto).toLocaleString("es-DO")}</span>`;
+        btn.addEventListener("click", () => {
+          cantidadSeleccionada = cant;
+          cantidadInput.value = cant;
+          renderPaquetes();
+          actualizarTotales(cant);
+        });
+        packagesGrid.appendChild(btn);
+      });
+      actualizarTotales(cantidadInput.value);
+    }
+
+    cantidadInput.addEventListener("input", () => {
+      actualizarTotales(cantidadInput.value);
+    });
+
+    voucherInput.addEventListener("change", () => {
+      const file = voucherInput.files?.[0];
+      if (!file) {
+        voucherPreview.classList.remove("show");
+        voucherPreview.removeAttribute("src");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        voucherPreview.src = reader.result;
+        voucherPreview.classList.add("show");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    async function cargarRifa() {
+      try {
+        const snap = await getDoc(doc(db, RIFA_ID, "config"));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (typeof data.precioBoleto === "number") precioBoleto = data.precioBoleto;
+          const pct = Math.max(0, Math.min(100, Number(data.porcentaje || 0)));
+          document.getElementById("progressBar").style.width = pct + "%";
+          document.getElementById("progressText").textContent =
+            `Avance: ${pct}% · Precio por boleto: RD$${precioBoleto}`;
+
+          const premiosBox = document.getElementById("premiosPublicos");
+          if (Array.isArray(data.numerosGanadores) && data.numerosGanadores.length > 0) {
+            premiosBox.textContent = `Números ganadores publicados: ${data.numerosGanadores.join(", ")}`;
+          }
+        }
+      } catch (_) {}
+      renderPaquetes();
+    }
+
+    async function asegurarSesionAnonima() {
+      if (auth.currentUser) return auth.currentUser;
+      const cred = await signInAnonymously(auth);
+      return cred.user;
+    }
+
+    onAuthStateChanged(auth, () => {});
+
+    btnContinuar.addEventListener("click", () => {
+      pasoPaquetes.classList.add("hidden");
+      seccionVerificador.classList.add("hidden");
+      pasoFormulario.classList.remove("hidden");
+    });
+
+    document.getElementById("btnVolver").addEventListener("click", () => {
+      pasoFormulario.classList.add("hidden");
+      pasoPaquetes.classList.remove("hidden");
+    });
+
+    document.getElementById("btnIrVerificador").addEventListener("click", () => {
+      pasoPaquetes.classList.add("hidden");
+      pasoFormulario.classList.add("hidden");
+      seccionVerificador.classList.remove("hidden");
+    });
+
+    document.getElementById("btnVolverRifa").addEventListener("click", () => {
+      seccionVerificador.classList.add("hidden");
+      pasoPaquetes.classList.remove("hidden");
+    });
+
+    document.getElementById("pedidoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btnEnviar = document.getElementById("btnEnviar");
+      const file = voucherInput.files?.[0];
+
+      if (!file || !TIPOS_PERMITIDOS[file.type]) {
+        formStatus.className = "status show";
+        formStatus.textContent = "Sube un voucher en JPG, PNG o WEBP.";
+        return;
+      }
+      if (file.size > MAX_VOUCHER_BYTES) {
+        formStatus.className = "status show";
+        formStatus.textContent = "El voucher supera el límite de 5 MB.";
+        return;
+      }
+
+      btnEnviar.disabled = true;
+      formStatus.className = "status show";
+      formStatus.textContent = "Conectando, guardando pedido y subiendo voucher...";
+
+      try {
+        const user = await asegurarSesionAnonima();
+        const nombre = document.getElementById("nombre").value.trim();
+        const telefono = document.getElementById("telefono").value.trim();
+        const cantidadBoletos = parseInt(cantidadInput.value, 10);
+        const referenciaPago = document.getElementById("referencia").value.trim();
+
+        const pedidoRef = await addDoc(collection(db, "pedidos"), {
+          userId: user.uid,
+          nombre,
+          telefono,
+          cantidadBoletos,
+          referenciaPago,
+          voucherSubido: false,
+          voucherUrl: "",
+          voucherPath: "",
+          numerosAsignados: [],
+          numerosPendientes: [],
+          estado: "pendiente_aprobacion",
+          aprobadoPorAdmin: false,
+          accesoBoletos: false,
+          creadoEn: serverTimestamp()
+        });
+
+        const ext = TIPOS_PERMITIDOS[file.type];
+        const rutaStorage = `vouchers/${RIFA_ID}/${user.uid}/${pedidoRef.id}.${ext}`;
+        const fileRef = storageRef(storage, rutaStorage);
+        await uploadBytes(fileRef, file, { contentType: file.type });
+        const voucherUrl = await getDownloadURL(fileRef);
+
+        await updateDoc(pedidoRef, {
+          voucherSubido: true,
+          voucherPath: rutaStorage,
+          voucherUrl
+        });
+
+        formStatus.innerHTML = `Pedido y voucher enviados ✅<br />Código: <strong>${pedidoRef.id}</strong><br /><span class="pill">pendiente_aprobacion</span>`;
+        e.target.reset();
+        cantidadInput.value = cantidadSeleccionada;
+        voucherPreview.classList.remove("show");
+        voucherPreview.removeAttribute("src");
+        actualizarTotales(cantidadSeleccionada);
+      } catch (err) {
+        formStatus.textContent = "No se pudo completar: " + (err?.message || "revisa tu conexión, reglas o Storage.");
+      } finally {
+        btnEnviar.disabled = false;
+      }
+    });
+
+    function pintarPedidoCard(out, id, p) {
+      const card = document.createElement("div");
+      card.className = "bank";
+      const voucherLink = p.voucherUrl
+        ? `<br /><a href="${p.voucherUrl}" target="_blank" rel="noopener" style="color:#22c55e;font-size:.82rem;">Ver voucher</a>`
+        : "";
+      card.innerHTML = `
+        <div>
+          <strong>Pedido ${id.slice(0, 8)}…</strong> · <span class="pill">${p.estado}</span><br />
+          <span style="color:#94a3b8;font-size:.84rem;">
+            Boletos: ${p.cantidadBoletos} · Pendientes: ${(p.numerosPendientes || []).join(", ") || "—"} · Asignados: ${(p.numerosAsignados || []).join(", ") || "—"}
+          </span>${voucherLink}
+        </div>
+      `;
+      out.appendChild(card);
+    }
+
+    document.getElementById("btnBuscar").addEventListener("click", async () => {
+      const out = document.getElementById("resultadosVerificador");
+      out.textContent = "Buscando...";
+      try {
+        const user = await asegurarSesionAnonima();
+        const tel = document.getElementById("buscarTelefono").value.trim();
+        const pedidoId = document.getElementById("buscarPedidoId").value.trim();
+        out.innerHTML = "";
+
+        if (pedidoId) {
+          try {
+            const snapDoc = await getDoc(doc(db, "pedidos", pedidoId));
+            if (!snapDoc.exists()) {
+              out.innerHTML = "<p>No existe ese código de pedido.</p>";
+              return;
+            }
+            const data = snapDoc.data();
+            if (data.userId !== user.uid) {
+              out.innerHTML = "<p>Ese pedido no pertenece a tu sesión actual.</p>";
+              return;
+            }
+            pintarPedidoCard(out, snapDoc.id, data);
+          } catch (err) {
+            if (err?.code === "permission-denied") {
+              out.innerHTML = "<p>No tienes permiso para ver ese pedido en esta sesión.</p>";
+            } else {
+              throw err;
+            }
+          }
+          return;
+        }
+
+        const baseRef = collection(db, "pedidos");
+        const q = tel
+          ? query(baseRef, where("userId", "==", user.uid), where("telefono", "==", tel))
+          : query(baseRef, where("userId", "==", user.uid));
+
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          out.innerHTML = "<p>No se encontraron pedidos en esta sesión.</p>";
+          return;
+        }
+        snap.forEach((d) => pintarPedidoCard(out, d.id, d.data()));
+      } catch (err) {
+        out.textContent = "Error al consultar: " + (err?.message || "");
+      }
+    });
+
+    renderCuentas();
+    cargarRifa();
+  </script>
+</body>
+</html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LarifadelpuebloRD — Boletos</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --border: #334155;
+      --warn: #f59e0b;
+      --wa: #25D366;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    h2 { margin: 0 0 10px; font-size: 1.05rem; }
+    p { margin: 0 0 8px; color: var(--muted); font-size: 0.92rem; }
+    .bar-wrap {
+      background: var(--card-2);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 8px 0;
+    }
+    .bar { height: 100%; width: 0%; background: var(--accent); transition: width .3s; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pkg {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .pkg.active { border-color: var(--accent); outline: 2px solid rgba(34,197,94,.35); }
+    .pkg strong { display: block; font-size: 1.05rem; }
+    .pkg span { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
+    .cta {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .cta:disabled { opacity: .6; cursor: not-allowed; }
+    .cta.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .wa-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid var(--wa);
+      color: var(--wa);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    label { display: block; font-size: 0.88rem; margin: 10px 0 4px; color: #cbd5e1; }
+    input[type="text"], input[type="tel"], input[type="number"], input[type="file"] {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .preview-img {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      margin-top: 8px;
+      display: none;
+    }
+    .preview-img.show { display: block; }
+    .check { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; font-size: 0.86rem; color: #cbd5e1; }
+    .bank {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .copy-btn {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      display: none;
+    }
+    .status.show { display: block; }
+    .hidden { display: none; }
+    .pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(245,158,11,.15);
+      color: var(--warn);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="box">
+      <h1>LarifadelpuebloRD</h1>
+      <p id="rifaSubtitle">Rifa oficial 000–999 · 10 premios de RD$1,000</p>
+      <div class="bar-wrap"><div class="bar" id="progressBar"></div></div>
+      <p id="progressText">Avance: 0% · Precio por boleto: RD$100</p>
+      <button class="cta secondary" id="btnIrVerificador" type="button">Ir al verificador de mi pedido</button>
+    </div>
+
+    <div class="box" id="pasoPaquetes">
+      <h2>1. Elige tu paquete</h2>
+      <div class="grid" id="packagesGrid"></div>
+      <button class="cta" id="btnContinuar" type="button">Continuar con 5 boletos (RD$500)</button>
+    </div>
+
+    <div class="box hidden" id="pasoFormulario">
+      <button class="copy-btn" id="btnVolver" type="button">← Cambiar paquete</button>
+      <h2 style="margin-top:10px;">2. Datos de transferencia, voucher y compra</h2>
+
+      <div id="cuentasLista"></div>
+
+      <form id="pedidoForm">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" type="text" required placeholder="Ej. Juan Pérez" />
+
+        <label for="telefono">Teléfono / WhatsApp</label>
+        <input id="telefono" type="tel" required placeholder="809-000-0000" />
+
+        <label for="cantidad">Cantidad de boletos (1–999)</label>
+        <input id="cantidad" type="number" min="1" max="999" value="5" required />
+        <p id="resumenMonto" style="margin-top:6px;color:#22c55e;font-weight:700;">Total a transferir: RD$500</p>
+
+        <label for="referencia">Referencia de pago (opcional)</label>
+        <input id="referencia" type="text" placeholder="Últimos dígitos o nota" />
+
+        <label for="voucherInput">Comprobante / Voucher (JPG, PNG o WEBP · máx. 5 MB)</label>
+        <input id="voucherInput" type="file" accept="image/jpeg,image/png,image/webp" required />
+        <img id="voucherPreview" class="preview-img" alt="Vista previa del voucher" />
+
+        <label class="check">
+          <input id="acepto" type="checkbox" required />
+          <span>Confirmo que entiendo que mi pedido entra en revisión y que la asignación final depende de la validación del pago.</span>
+        </label>
+
+        <button class="cta" id="btnEnviar" type="submit">Enviar pedido con voucher</button>
+      </form>
+      <div class="status" id="formStatus"></div>
+    </div>
+
+    <div class="box hidden" id="seccionVerificador">
+      <button class="copy-btn" id="btnVolverRifa" type="button">← Volver a la rifa</button>
+      <h2 style="margin-top:10px;">Verificador de mi pedido</h2>
+      <p>Consulta los pedidos creados desde este navegador con tu sesión anónima.</p>
+      <div id="premiosPublicos" class="status show" style="margin-bottom:10px;">
+        Premios publicados: sin resultados cargados todavía.
+      </div>
+      <label for="buscarTelefono">Tu teléfono (opcional para filtrar)</label>
+      <input id="buscarTelefono" type="tel" placeholder="809-000-0000" />
+      <label for="buscarPedidoId">Código exacto de pedido (opcional)</label>
+      <input id="buscarPedidoId" type="text" placeholder="ID completo del pedido" />
+      <button class="cta" id="btnBuscar" type="button">Buscar mis pedidos</button>
+      <div id="resultadosVerificador" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="box">
+      <h2>Soporte 24 horas</h2>
+      <p>¿Tienes dudas con tu pago o tus boletos? Escríbenos directo por WhatsApp.</p>
+      <a class="wa-btn" href="https://wa.me/18093987187?s=p" target="_blank" rel="noopener">
+        💬 Soporte 24/7 por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, collection, addDoc, updateDoc, query, where, getDocs, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getStorage, ref as storageRef, uploadBytes, getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyARZ0K-mTWiKYEGo4RYtcsEq2GHLHsr0ek",
+      authDomain: "larifadelpueblord.firebaseapp.com",
+      projectId: "larifadelpueblord",
+      storageBucket: "larifadelpueblord.firebasestorage.app",
+      messagingSenderId: "10696032441",
+      appId: "1:10696032441:web:b977780e91fec7e3fd9b68",
+      measurementId: "G-LVXD87X47E"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    const PAQUETES = [5, 15, 25, 50, 100];
+    const TITULAR_CUENTAS = "Luis Miguel Paredes Ramírez";
+    const CUENTAS = [
+      { banco: "Banco Popular", tipo: "Ahorro", numero: "849913843" },
+      { banco: "Banco BHD", tipo: "Ahorro", numero: "33118370014" },
+      { banco: "Banreservas", tipo: "Ahorro", numero: "9608179302" },
+      { banco: "Qik Banco Digital", tipo: "Ahorro", numero: "1008401701" },
+      { banco: "Banfondesa", tipo: "Ahorro", numero: "1006235732" }
+    ];
+
+    const RIFA_ID = "Rifa_actual";
+    const MAX_VOUCHER_BYTES = 5 * 1024 * 1024;
+    const TIPOS_PERMITIDOS = {
+      "image/jpeg": "jpg",
+      "image/png": "png",
+      "image/webp": "webp"
+    };
+
+    let precioBoleto = 100;
+    let cantidadSeleccionada = 5;
+
+    const packagesGrid = document.getElementById("packagesGrid");
+    const btnContinuar = document.getElementById("btnContinuar");
+    const pasoPaquetes = document.getElementById("pasoPaquetes");
+    const pasoFormulario = document.getElementById("pasoFormulario");
+    const seccionVerificador = document.getElementById("seccionVerificador");
+    const cantidadInput = document.getElementById("cantidad");
+    const voucherInput = document.getElementById("voucherInput");
+    const voucherPreview = document.getElementById("voucherPreview");
+    const formStatus = document.getElementById("formStatus");
+
+    function renderCuentas() {
+      const cont = document.getElementById("cuentasLista");
+      cont.innerHTML = "";
+      CUENTAS.forEach((c) => {
+        const div = document.createElement("div");
+        div.className = "bank";
+        div.innerHTML = `
+          <div>
+            <strong>${c.banco}</strong><br />
+            <span style="color:#94a3b8;font-size:.82rem;">${c.tipo} · ${c.numero}</span><br />
+            <span style="color:#cbd5e1;font-size:.78rem;">Titular: ${TITULAR_CUENTAS}</span>
+          </div>
+          <button type="button" class="copy-btn" data-copy="${c.numero}">Copiar</button>
+        `;
+        div.querySelector("button").addEventListener("click", async (e) => {
+          await navigator.clipboard?.writeText(e.target.dataset.copy).catch(() => {});
+          e.target.textContent = "Copiado";
+          setTimeout(() => (e.target.textContent = "Copiar"), 1200);
+        });
+        cont.appendChild(div);
+      });
+    }
+
+    function actualizarTotales(cant) {
+      const safeCant = Math.max(1, Math.min(999, Number(cant) || 1));
+      const total = safeCant * precioBoleto;
+      btnContinuar.textContent = `Continuar con ${cantidadSeleccionada} boletos (RD$${(cantidadSeleccionada * precioBoleto).toLocaleString("es-DO")})`;
+      document.getElementById("resumenMonto").textContent = `Total a transferir: RD$${total.toLocaleString("es-DO")}`;
+    }
+
+    function renderPaquetes() {
+      packagesGrid.innerHTML = "";
+      PAQUETES.forEach((cant) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pkg" + (cant === cantidadSeleccionada ? " active" : "");
+        btn.innerHTML = `<strong>${cant} boletos</strong><span>RD$${(cant * precioBoleto).toLocaleString("es-DO")}</span>`;
+        btn.addEventListener("click", () => {
+          cantidadSeleccionada = cant;
+          cantidadInput.value = cant;
+          renderPaquetes();
+          actualizarTotales(cant);
+        });
+        packagesGrid.appendChild(btn);
+      });
+      actualizarTotales(cantidadInput.value);
+    }
+
+    cantidadInput.addEventListener("input", () => {
+      actualizarTotales(cantidadInput.value);
+    });
+
+    voucherInput.addEventListener("change", () => {
+      const file = voucherInput.files?.[0];
+      if (!file) {
+        voucherPreview.classList.remove("show");
+        voucherPreview.removeAttribute("src");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        voucherPreview.src = reader.result;
+        voucherPreview.classList.add("show");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    async function cargarRifa() {
+      try {
+        const snap = await getDoc(doc(db, RIFA_ID, "config"));
+        if (snap.exists()) {
+          const data = snap.data();
+          if (typeof data.precioBoleto === "number") precioBoleto = data.precioBoleto;
+          const pct = Math.max(0, Math.min(100, Number(data.porcentaje || 0)));
+          document.getElementById("progressBar").style.width = pct + "%";
+          document.getElementById("progressText").textContent =
+            `Avance: ${pct}% · Precio por boleto: RD$${precioBoleto}`;
+
+          const premiosBox = document.getElementById("premiosPublicos");
+          if (Array.isArray(data.numerosGanadores) && data.numerosGanadores.length > 0) {
+            premiosBox.textContent = `Números ganadores publicados: ${data.numerosGanadores.join(", ")}`;
+          }
+        }
+      } catch (_) {}
+      renderPaquetes();
+    }
+
+    async function asegurarSesionAnonima() {
+      if (auth.currentUser) return auth.currentUser;
+      const cred = await signInAnonymously(auth);
+      return cred.user;
+    }
+
+    onAuthStateChanged(auth, () => {});
+
+    btnContinuar.addEventListener("click", () => {
+      pasoPaquetes.classList.add("hidden");
+      seccionVerificador.classList.add("hidden");
+      pasoFormulario.classList.remove("hidden");
+    });
+
+    document.getElementById("btnVolver").addEventListener("click", () => {
+      pasoFormulario.classList.add("hidden");
+      pasoPaquetes.classList.remove("hidden");
+    });
+
+    document.getElementById("btnIrVerificador").addEventListener("click", () => {
+      pasoPaquetes.classList.add("hidden");
+      pasoFormulario.classList.add("hidden");
+      seccionVerificador.classList.remove("hidden");
+    });
+
+    document.getElementById("btnVolverRifa").addEventListener("click", () => {
+      seccionVerificador.classList.add("hidden");
+      pasoPaquetes.classList.remove("hidden");
+    });
+
+    document.getElementById("pedidoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btnEnviar = document.getElementById("btnEnviar");
+      const file = voucherInput.files?.[0];
+
+      if (!file || !TIPOS_PERMITIDOS[file.type]) {
+        formStatus.className = "status show";
+        formStatus.textContent = "Sube un voucher en JPG, PNG o WEBP.";
+        return;
+      }
+      if (file.size > MAX_VOUCHER_BYTES) {
+        formStatus.className = "status show";
+        formStatus.textContent = "El voucher supera el límite de 5 MB.";
+        return;
+      }
+
+      btnEnviar.disabled = true;
+      formStatus.className = "status show";
+      formStatus.textContent = "Conectando, guardando pedido y subiendo voucher...";
+
+      try {
+        const user = await asegurarSesionAnonima();
+        const nombre = document.getElementById("nombre").value.trim();
+        const telefono = document.getElementById("telefono").value.trim();
+        const cantidadBoletos = parseInt(cantidadInput.value, 10);
+        const referenciaPago = document.getElementById("referencia").value.trim();
+
+        const pedidoRef = await addDoc(collection(db, "pedidos"), {
+          userId: user.uid,
+          nombre,
+          telefono,
+          cantidadBoletos,
+          referenciaPago,
+          voucherSubido: false,
+          voucherUrl: "",
+          voucherPath: "",
+          numerosAsignados: [],
+          numerosPendientes: [],
+          estado: "pendiente_aprobacion",
+          aprobadoPorAdmin: false,
+          accesoBoletos: false,
+          creadoEn: serverTimestamp()
+        });
+
+        const ext = TIPOS_PERMITIDOS[file.type];
+        const rutaStorage = `vouchers/${RIFA_ID}/${user.uid}/${pedidoRef.id}.${ext}`;
+        const fileRef = storageRef(storage, rutaStorage);
+        await uploadBytes(fileRef, file, { contentType: file.type });
+        const voucherUrl = await getDownloadURL(fileRef);
+
+        await updateDoc(pedidoRef, {
+          voucherSubido: true,
+          voucherPath: rutaStorage,
+          voucherUrl
+        });
+
+        formStatus.innerHTML = `Pedido y voucher enviados ✅<br />Código: <strong>${pedidoRef.id}</strong><br /><span class="pill">pendiente_aprobacion</span>`;
+        e.target.reset();
+        cantidadInput.value = cantidadSeleccionada;
+        voucherPreview.classList.remove("show");
+        voucherPreview.removeAttribute("src");
+        actualizarTotales(cantidadSeleccionada);
+      } catch (err) {
+        formStatus.textContent = "No se pudo completar: " + (err?.message || "revisa tu conexión, reglas o Storage.");
+      } finally {
+        btnEnviar.disabled = false;
+      }
+    });
+
+    function pintarPedidoCard(out, id, p) {
+      const card = document.createElement("div");
+      card.className = "bank";
+      const voucherLink = p.voucherUrl
+        ? `<br /><a href="${p.voucherUrl}" target="_blank" rel="noopener" style="color:#22c55e;font-size:.82rem;">Ver voucher</a>`
+        : "";
+      card.innerHTML = `
+        <div>
+          <strong>Pedido ${id.slice(0, 8)}…</strong> · <span class="pill">${p.estado}</span><br />
+          <span style="color:#94a3b8;font-size:.84rem;">
+            Boletos: ${p.cantidadBoletos} · Pendientes: ${(p.numerosPendientes || []).join(", ") || "—"} · Asignados: ${(p.numerosAsignados || []).join(", ") || "—"}
+          </span>${voucherLink}
+        </div>
+      `;
+      out.appendChild(card);
+    }
+
+    document.getElementById("btnBuscar").addEventListener("click", async () => {
+      const out = document.getElementById("resultadosVerificador");
+      out.textContent = "Buscando...";
+      try {
+        const user = await asegurarSesionAnonima();
+        const tel = document.getElementById("buscarTelefono").value.trim();
+        const pedidoId = document.getElementById("buscarPedidoId").value.trim();
+        out.innerHTML = "";
+
+        if (pedidoId) {
+          try {
+            const snapDoc = await getDoc(doc(db, "pedidos", pedidoId));
+            if (!snapDoc.exists()) {
+              out.innerHTML = "<p>No existe ese código de pedido.</p>";
+              return;
+            }
+            const data = snapDoc.data();
+            if (data.userId !== user.uid) {
+              out.innerHTML = "<p>Ese pedido no pertenece a tu sesión actual.</p>";
+              return;
+            }
+            pintarPedidoCard(out, snapDoc.id, data);
+          } catch (err) {
+            if (err?.code === "permission-denied") {
+              out.innerHTML = "<p>No tienes permiso para ver ese pedido en esta sesión.</p>";
+            } else {
+              throw err;
+            }
+          }
+          return;
+        }
+
+        const baseRef = collection(db, "pedidos");
+        const q = tel
+          ? query(baseRef, where("userId", "==", user.uid), where("telefono", "==", tel))
+          : query(baseRef, where("userId", "==", user.uid));
+
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          out.innerHTML = "<p>No se encontraron pedidos en esta sesión.</p>";
+          return;
+        }
+        snap.forEach((d) => pintarPedidoCard(out, d.id, d.data()));
+      } catch (err) {
+        out.textContent = "Error al consultar: " + (err?.message || "");
+      }
+    });
+
+    renderCuentas();
+    cargarRifa();
+  </script>
+</body>
+</html>
