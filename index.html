@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Rifa del Pueblo RD — Boletos Oficiales</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1626;
+      --surface-2: #142036;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --accent: #22c55e;
+      --accent-2: #16a34a;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #13223d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(14, 22, 38, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.2px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-weight: 600;
+    }
+
+    .hero {
+      margin-top: 18px;
+      padding: 24px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(20, 32, 54, 0.95), rgba(10, 16, 28, 0.98));
+      border: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #060a12;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-2), #4ade80);
+      transition: width 0.35s ease;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .qty-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.5rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover { border-color: var(--accent); }
+
+    .qty-input {
+      flex: 1;
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #070c16;
+      color: var(--text);
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quick-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .quick-btn.active, .quick-btn:hover {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: var(--accent);
+      color: #86efac;
+    }
+
+    .summary {
+      background: #080d18;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .summary strong { font-size: 1.25rem; color: #4ade80; }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #070c16;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041108;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .bank-item {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #080d18;
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+      font-size: 0.9rem;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #bbf7d0;
+    }
+
+    .status-msg.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    .wa-float {
+      display: inline-block;
+      margin-top: 10px;
+      width: 100%;
+      text-align: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .checker-result {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">La Rifa del Pueblo RD</div>
+      <div class="pill" id="drawStatusPill">Fecha: se anuncia tras alcanzar el 80% de venta</div>
+    </header>
+
+    <section class="hero">
+      <h1>Participa con los boletos que tú quieras</h1>
+      <p>Elige desde 1 hasta 200 boletos seguidos con los botones <strong>+</strong> y <strong>-</strong>. La fecha oficial del sorteo se publica únicamente al alcanzar el <strong>80% de venta</strong>.</p>
+
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>Avance de venta</span>
+          <span id="salesPercentText">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="salesPercentBar"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Cantidad de boletos (1 – 200)</h2>
+
+        <div class="qty-box">
+          <button type="button" class="qty-btn" id="minusBtn" aria-label="Restar boleto">−</button>
+          <input type="number" class="qty-input" id="qtyInput" min="1" max="200" value="2" />
+          <button type="button" class="qty-btn" id="plusBtn" aria-label="Sumar boleto">+</button>
+        </div>
+
+        <div class="quick-row">
+          <button type="button" class="quick-btn active" data-qty="2">2</button>
+          <button type="button" class="quick-btn" data-qty="5">5</button>
+          <button type="button" class="quick-btn" data-qty="10">10</button>
+          <button type="button" class="quick-btn" data-qty="25">25</button>
+          <button type="button" class="quick-btn" data-qty="50">50</button>
+          <button type="button" class="quick-btn" data-qty="100">100</button>
+          <button type="button" class="quick-btn" data-qty="200">200</button>
+        </div>
+
+        <div class="summary">
+          <div>
+            <div style="font-size:0.84rem;color:var(--muted);">Precio por boleto: RD$ <span id="unitPriceText">100</span></div>
+            <div style="font-size:0.84rem;color:var(--muted);">Boletos seleccionados: <strong id="qtySummary" style="color:var(--text);font-size:1rem;">2</strong></div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.8rem;color:var(--muted);">Total a pagar</div>
+            <strong id="totalPriceText">RD$ 200</strong>
+          </div>
+        </div>
+
+        <form id="orderForm">
+          <div class="field">
+            <label for="buyerName">Nombre completo</label>
+            <input type="text" id="buyerName" required placeholder="Ej. Juan Pérez" />
+          </div>
+
+          <div class="field">
+            <label for="buyerPhone">Teléfono / WhatsApp</label>
+            <input type="tel" id="buyerPhone" required placeholder="809-000-0000" />
+          </div>
+
+          <div class="field">
+            <label for="bankSelect">Banco donde realizaste el pago</label>
+            <select id="bankSelect" required>
+              <option value="Banco Popular">Banco Popular</option>
+              <option value="Banco BHD">Banco BHD</option>
+              <option value="Banreservas">Banreservas</option>
+              <option value="Qik Banco Digital">Qik Banco Digital</option>
+              <option value="Banfondesa">Banfondesa</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="voucherInput">Comprobante / Voucher (imagen)</label>
+            <input type="file" id="voucherInput" accept="image/*" required />
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">Enviar pedido y voucher</button>
+          <div class="status-msg" id="statusMsg"></div>
+        </form>
+      </section>
+
+      <aside class="card">
+        <h2>2. Cuentas oficiales</h2>
+        <p style="color:var(--muted);font-size:0.88rem;margin-top:0;">Titular: <strong>Luis Miguel Paredes Ramírez</strong> · Tipo: <strong>Ahorro</strong></p>
+
+        <div class="bank-item"><strong>Banco Popular:</strong> 849913843 (Ahorro)</div>
+        <div class="bank-item"><strong>Banco BHD:</strong> 33118370014 (Ahorro)</div>
+        <div class="bank-item"><strong>Banreservas:</strong> 9608179302 (Ahorro)</div>
+        <div class="bank-item"><strong>Qik Banco Digital:</strong> 1008401701 (Ahorro)</div>
+        <div class="bank-item"><strong>Banfondesa:</strong> 1006235732 (Ahorro)</div>
+
+        <a class="wa-float" href="https://wa.me/18093987187?s=p" target="_blank" rel="noopener">
+          Soporte 24/7 por WhatsApp
+        </a>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+        <h2>3. Consultar pedido</h2>
+        <div class="field">
+          <label for="checkPhone">Teléfono usado en tu pedido</label>
+          <input type="tel" id="checkPhone" placeholder="809-000-0000" />
+        </div>
+        <button type="button" class="quick-btn" id="checkBtn" style="width:100%;padding:10px;">Verificar estado</button>
+        <div class="checker-result" id="checkerResult"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, doc, onSnapshot,
+      query, where, getDocs, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyARZ0K-mTWiKYEGo4RYtcsEq2GHLHsr0ek",
+      authDomain: "larifadelpueblord.firebaseapp.com",
+      projectId: "larifadelpueblord",
+      storageBucket: "larifadelpueblord.firebasestorage.app",
+      messagingSenderId: "10696032441",
+      appId: "1:10696032441:web:b977780e91fec7e3fd9b68",
+      measurementId: "G-LVXD87X47E"
+    };
+
+    const UNIT_PRICE = 100;
+    const MIN_QTY = 1;
+    const MAX_QTY = 200;
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    signInAnonymously(auth).catch((err) => console.error("Auth error:", err));
+
+    const qtyInput = document.getElementById("qtyInput");
+    const minusBtn = document.getElementById("minusBtn");
+    const plusBtn = document.getElementById("plusBtn");
+    const qtySummary = document.getElementById("qtySummary");
+    const totalPriceText = document.getElementById("totalPriceText");
+    const unitPriceText = document.getElementById("unitPriceText");
+    const quickButtons = Array.from(document.querySelectorAll(".quick-btn[data-qty]"));
+
+    unitPriceText.textContent = UNIT_PRICE.toLocaleString("es-DO");
+
+    function setQty(value) {
+      let n = parseInt(value, 10);
+      if (Number.isNaN(n)) n = MIN_QTY;
+      n = Math.max(MIN_QTY, Math.min(MAX_QTY, n));
+      qtyInput.value = n;
+      qtySummary.textContent = n;
+      totalPriceText.textContent = `RD$ ${(n * UNIT_PRICE).toLocaleString("es-DO")}`;
+      quickButtons.forEach((btn) => {
+        btn.classList.toggle("active", parseInt(btn.dataset.qty, 10) === n);
+      });
+    }
+
+    minusBtn.addEventListener("click", () => setQty(Number(qtyInput.value) - 1));
+    plusBtn.addEventListener("click", () => setQty(Number(qtyInput.value) + 1));
+    qtyInput.addEventListener("input", () => setQty(qtyInput.value));
+    quickButtons.forEach((btn) => btn.addEventListener("click", () => setQty(btn.dataset.qty)));
+
+    const configRef = doc(db, "configuracion", "rifa");
+    onSnapshot(configRef, (snap) => {
+      if (!snap.exists()) return;
+      const data = snap.data();
+      const pct = Number(data.porcentajeVenta || 0);
+      document.getElementById("salesPercentText").textContent = `${pct}%`;
+      document.getElementById("salesPercentBar").style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+      const pill = document.getElementById("drawStatusPill");
+      if (pct >= 80 && data.fechaSorteo) {
+        pill.textContent = `Fecha oficial del sorteo: ${data.fechaSorteo}`;
+      } else {
+        pill.textContent = "Fecha: se anuncia tras alcanzar el 80% de venta";
+      }
+    });
+
+    const orderForm = document.getElementById("orderForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function showStatus(type, text) {
+      statusMsg.className = `status-msg ${type}`;
+      statusMsg.textContent = text;
+    }
+
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cantidad = Number(qtyInput.value);
+      const nombre = document.getElementById("buyerName").value.trim();
+      const telefono = document.getElementById("buyerPhone").value.trim();
+      const banco = document.getElementById("bankSelect").value;
+      const file = document.getElementById("voucherInput").files[0];
+
+      if (!file) {
+        showStatus("err", "Adjunta la imagen de tu comprobante.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      showStatus("ok", "Subiendo comprobante y registrando pedido...");
+
+      try {
+        const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+        const storageRef = ref(storage, `vouchers/${safeName}`);
+        await uploadBytes(storageRef, file);
+        const voucherUrl = await getDownloadURL(storageRef);
+
+        const docRef = await addDoc(collection(db, "pedidos"), {
+          nombre,
+          telefono,
+          banco,
+          cantidadBoletos: cantidad,
+          precioUnitario: UNIT_PRICE,
+          totalRD: cantidad * UNIT_PRICE,
+          voucherUrl,
+          estado: "pendiente_aprobacion",
+          titularCuenta: "Luis Miguel Paredes Ramírez",
+          tipoCuenta: "Ahorro",
+          creadoEn: serverTimestamp()
+        });
+
+        showStatus("ok", `Pedido registrado (${cantidad} boletos). Código: ${docRef.id}. Estado: pendiente_aprobacion.`);
+        orderForm.reset();
+        setQty(2);
+      } catch (err) {
+        console.error(err);
+        showStatus("err", "No se pudo enviar el pedido. Revisa tu conexión o permisos de Firebase.");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    const checkBtn = document.getElementById("checkBtn");
+    const checkerResult = document.getElementById("checkerResult");
+
+    checkBtn.addEventListener("click", async () => {
+      const phone = document.getElementById("checkPhone").value.trim();
+      if (!phone) {
+        checkerResult.textContent = "Escribe el teléfono con el que hiciste el pedido.";
+        return;
+      }
+      checkerResult.textContent = "Buscando...";
+      try {
+        const q = query(collection(db, "pedidos"), where("telefono", "==", phone));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          checkerResult.textContent = "No se encontraron pedidos con ese teléfono.";
+          return;
+        }
+        checkerResult.innerHTML = snap.docs.map((d) => {
+          const item = d.data();
+          return `<div style="margin-bottom:6px;">• <strong>${item.cantidadBoletos}</strong> boletos (RD$ ${item.totalRD}) — <strong>${item.estado}</strong></div>`;
+        }).join("");
+      } catch (err) {
+        console.error(err);
+        checkerResult.textContent = "Error consultando pedidos.";
+      }
+    });
+  </script>
+</body>
+</html>
