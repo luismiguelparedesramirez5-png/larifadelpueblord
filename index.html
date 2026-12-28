@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07090f" />
+  <meta name="description" content="Larifadel Pueblo RD — Plataforma Oficial de Boletos. Participa por la Suzuki Address 125, consulta tus boletos y valida tu pago de forma segura." />
   <title>Larifadel Pueblo RD — Plataforma Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     @property --angle {
       syntax: "<angle>";
@@ -12,18 +17,20 @@
     }
 
     :root {
-      --bg: #07090f;
-      --panel: #101522;
-      --panel-2: #171e30;
+      --bg: #05070d;
+      --panel: #0d1322;
+      --panel-2: #141d33;
       --text: #f8fafc;
-      --muted: #9aa6bd;
+      --muted: #9fb0cb;
       --gold: #facc15;
       --green: #22c55e;
       --cyan: #38bdf8;
+      --violet: #8b5cf6;
       --pink: #ec4899;
       --blue: #3b82f6;
       --red: #ef4444;
-      --line: rgba(148, 163, 184, 0.2);
+      --line: rgba(148, 163, 184, 0.18);
+      --glass: rgba(11, 16, 29, 0.82);
     }
 
     * { box-sizing: border-box; }
@@ -32,15 +39,18 @@
       margin: 0;
       padding: 0;
       background:
-        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 60%),
-        radial-gradient(circle at 88% 15%, rgba(236, 72, 153, 0.08), transparent 40%),
+        radial-gradient(ellipse 95% 42% at 50% -8%, rgba(56, 189, 248, 0.18), transparent 62%),
+        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.14), transparent 44%),
+        radial-gradient(circle at 12% 72%, rgba(250, 204, 21, 0.06), transparent 45%),
         var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.45;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
+
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
 
     @keyframes spinBorder {
       to { --angle: 360deg; }
@@ -54,22 +64,22 @@
     .orbit-border::before {
       content: "";
       position: absolute;
-      inset: -1.5px;
+      inset: -1.25px;
       border-radius: inherit;
-      padding: 1.5px;
+      padding: 1.25px;
       background: conic-gradient(
         from var(--angle),
         transparent 0deg,
-        transparent 245deg,
-        rgba(96, 165, 250, 0.85) 285deg,
-        rgba(250, 204, 21, 0.95) 320deg,
-        rgba(244, 114, 182, 0.85) 348deg,
+        transparent 255deg,
+        rgba(56, 189, 248, 0.85) 292deg,
+        rgba(250, 204, 21, 0.95) 326deg,
+        rgba(236, 72, 153, 0.8) 352deg,
         transparent 360deg
       );
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
-      animation: spinBorder 5.5s linear infinite;
+      animation: spinBorder 6s linear infinite;
       pointer-events: none;
       z-index: 1;
     }
@@ -77,33 +87,37 @@
       background: conic-gradient(
         from var(--angle),
         transparent 0deg,
-        transparent 255deg,
-        rgba(250, 204, 21, 0.95) 305deg,
-        rgba(74, 222, 128, 0.85) 338deg,
+        transparent 260deg,
+        rgba(250, 204, 21, 0.95) 308deg,
+        rgba(74, 222, 128, 0.82) 342deg,
         transparent 360deg
       );
-      animation-duration: 6.5s;
+      animation-duration: 7s;
     }
 
-    .sparkles {
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-border::before, .brand-pill::before { animation: none; }
+      .bar-fill, .blessed-chevron, .pkg-card { transition: none; }
+    }
+
+    .grid-veil {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 2;
+      z-index: 1;
       background-image:
-        radial-gradient(2px 2px at 14% 22%, rgba(255,255,255,0.45), transparent),
-        radial-gradient(2.5px 2.5px at 82% 18%, rgba(250,204,21,0.45), transparent),
-        radial-gradient(2px 2px at 26% 64%, rgba(255,255,255,0.35), transparent),
-        radial-gradient(2px 2px at 90% 58%, rgba(255,255,255,0.4), transparent),
-        radial-gradient(2.5px 2.5px at 52% 84%, rgba(96,165,250,0.35), transparent);
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 38px 38px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
     }
 
     .wrap {
       position: relative;
       z-index: 3;
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
-      padding: 14px 14px 124px;
+      padding: 14px 14px 118px;
     }
 
     .topbar {
@@ -115,11 +129,11 @@
       align-items: center;
       gap: 10px;
       padding: 10px 14px;
-      border-radius: 18px;
-      background: rgba(12, 16, 26, 0.95);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
 
     .brand-pill {
@@ -129,27 +143,26 @@
       justify-content: center;
       padding: 7px 14px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(30, 58, 138, 0.6), rgba(15, 23, 42, 0.96));
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.65), rgba(10, 15, 28, 0.96));
       font-weight: 900;
       line-height: 1.08;
       letter-spacing: 0.06em;
-      color: #e0f2fe;
       text-transform: uppercase;
       isolation: isolate;
     }
-    .brand-pill span:first-child { font-size: 0.88rem; color: #fff; }
-    .brand-pill span:last-child  { font-size: 0.74rem; color: #fde047; }
+    .brand-pill span:first-child { font-size: 0.86rem; color: #fff; }
+    .brand-pill span:last-child  { font-size: 0.72rem; color: #fde047; }
     .brand-pill::before {
       content: "";
       position: absolute;
-      inset: -1.5px;
+      inset: -1.25px;
       border-radius: inherit;
-      padding: 1.5px;
+      padding: 1.25px;
       background: conic-gradient(
         from var(--angle),
         transparent 0deg,
-        transparent 240deg,
-        #38bdf8 290deg,
+        transparent 245deg,
+        #38bdf8 292deg,
         #facc15 328deg,
         #f472b6 355deg,
         transparent 360deg
@@ -157,47 +170,70 @@
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask-composite: exclude;
-      animation: spinBorder 4.2s linear infinite;
+      animation: spinBorder 4.5s linear infinite;
       pointer-events: none;
     }
 
     .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .icon-btn {
-      width: 42px; height: 42px; border-radius: 999px;
-      border: 1px solid var(--line); background: #171e30; color: #fff;
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--panel-2); color: #fff;
       font-size: 1.05rem; cursor: pointer; display: grid; place-items: center;
     }
 
     .verify-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px;
-      border-radius: 999px; border: 1px solid rgba(96, 165, 250, 0.55);
-      background: rgba(15, 23, 42, 0.96); color: #e2e8f0;
-      font-weight: 800; font-size: 0.88rem; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px;
+      border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.94); color: #e2e8f0;
+      font-weight: 800; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+    }
+
+    .trust-strip {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 560px) { .trust-strip { grid-template-columns: 1fr; } }
+    .trust-item {
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: rgba(13, 19, 34, 0.78);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .trust-dot {
+      width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0;
+      background: var(--green); box-shadow: 0 0 10px rgba(34, 197, 94, 0.75);
     }
 
     .main-card {
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 18px 18px 22px;
-      border-radius: 26px;
-      background: linear-gradient(180deg, rgba(22, 27, 43, 0.98), rgba(11, 14, 24, 0.99));
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(19, 27, 46, 0.96), rgba(8, 12, 22, 0.99));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
     }
 
     .hero-media {
       position: relative;
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
       border: 1px solid rgba(250, 204, 21, 0.25);
-      background: #0b0f19;
-      aspect-ratio: 4 / 4.2;
+      background: #090d16;
+      aspect-ratio: 16 / 11;
       margin-bottom: 18px;
     }
     .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hero-media::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(5, 8, 15, 0.72) 0%, rgba(5, 8, 15, 0.12) 45%, rgba(5, 8, 15, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(5, 8, 15, 0.72) 0%, rgba(5, 8, 15, 0.08) 48%, rgba(5, 8, 15, 0.82) 100%);
       pointer-events: none;
     }
     .offer-stamp {
@@ -205,89 +241,89 @@
       line-height: 1.05; text-shadow: 0 6px 18px rgba(0, 0, 0, 0.85);
     }
     .offer-stamp small {
-      display: block; font-size: 0.78rem; font-weight: 900;
-      letter-spacing: 0.08em; color: #ffffff; text-transform: uppercase;
+      display: block; font-size: 0.74rem; font-weight: 800;
+      letter-spacing: 0.1em; color: #f8fafc; text-transform: uppercase;
     }
     .offer-stamp strong {
-      display: block; font-size: clamp(1.3rem, 4.2vw, 1.8rem);
-      font-weight: 900; color: #facc15; text-transform: uppercase;
+      display: block; font-size: clamp(1.25rem, 4vw, 1.75rem);
+      font-weight: 900; color: var(--gold); text-transform: uppercase;
     }
     .premium-stamp {
       position: absolute; top: 14px; right: 14px; z-index: 2;
-      padding: 6px 13px; border-radius: 10px;
-      background: linear-gradient(180deg, #fde047, #eab308); color: #111827;
-      font-size: 0.78rem; font-weight: 900; letter-spacing: 0.06em;
-      text-transform: uppercase; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      padding: 6px 13px; border-radius: 999px;
+      background: linear-gradient(90deg, #fde047, #f59e0b); color: #090d16;
+      font-size: 0.74rem; font-weight: 900; letter-spacing: 0.08em;
+      text-transform: uppercase; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
     }
 
     .raffle-title {
       margin: 0; text-align: center;
-      font-size: clamp(1.32rem, 4.6vw, 1.95rem); font-weight: 900;
-      letter-spacing: 0.04em; text-transform: uppercase;
-      background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6);
+      font-size: clamp(1.38rem, 4.6vw, 2.05rem); font-weight: 900;
+      letter-spacing: 0.02em; text-transform: uppercase;
+      background: linear-gradient(90deg, #7dd3fc, #c4b5fd, #f9a8d4);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
     .raffle-sub {
-      margin: 8px 0 0; text-align: center; color: #cbd5e1;
+      margin: 8px 0 0; text-align: center; color: var(--muted);
       font-size: 0.92rem; font-weight: 600;
     }
 
     .date-pill {
-      margin: 12px auto 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin: 14px auto 0; display: flex; align-items: center; justify-content: center; gap: 8px;
       width: 100%; padding: 12px 16px; border-radius: 16px;
-      background: rgba(24, 20, 10, 0.78); border: 1px solid rgba(250, 204, 21, 0.35);
-      color: #fde047; font-size: 0.95rem; font-weight: 800; text-align: center;
+      background: rgba(24, 20, 10, 0.76); border: 1px solid rgba(250, 204, 21, 0.34);
+      color: #fde047; font-size: 0.92rem; font-weight: 800; text-align: center;
     }
 
     .blessed-accordion {
       margin-top: 16px;
       border-radius: 22px;
-      background: linear-gradient(180deg, rgba(44, 36, 12, 0.55), rgba(14, 16, 23, 0.97));
+      background: linear-gradient(180deg, rgba(44, 36, 12, 0.52), rgba(12, 16, 26, 0.97));
       overflow: hidden;
     }
     .blessed-trigger {
-      width: 100%; padding: 18px; border: none; background: transparent; color: #fff;
+      width: 100%; padding: 16px 18px; border: none; background: transparent; color: #fff;
       cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .blessed-trigger-center { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .blessed-trigger-center { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
     .crown-wings {
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      font-size: 1.85rem; filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.6));
+      font-size: 1.7rem; filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.55));
     }
     .blessed-trigger-sub {
       font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em;
       text-transform: uppercase; color: #fde047;
     }
-    .blessed-chevron { font-size: 1.35rem; color: #facc15; transition: transform 0.25s ease; }
+    .blessed-chevron { font-size: 1.35rem; color: var(--gold); transition: transform 0.25s ease; }
     .blessed-accordion.open .blessed-chevron { transform: rotate(180deg); }
     .blessed-panel { display: none; padding: 0 16px 18px; }
     .blessed-accordion.open .blessed-panel { display: block; }
     .blessed-banner-text {
-      margin: 0 0 12px; text-align: center; font-size: 0.86rem; font-weight: 900;
-      letter-spacing: 0.04em; text-transform: uppercase; color: #f8fafc;
+      margin: 0 0 12px; text-align: center; font-size: 0.84rem; font-weight: 800;
+      letter-spacing: 0.05em; text-transform: uppercase; color: #e2e8f0;
     }
-    .blessed-banner-amount { display: block; margin-top: 2px; font-size: 1.35rem; font-weight: 900; color: #facc15; }
+    .blessed-banner-amount { display: block; margin-top: 2px; font-size: 1.35rem; font-weight: 900; color: var(--gold); }
     .blessed-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     @media (max-width: 520px) { .blessed-grid { grid-template-columns: repeat(2, 1fr); } }
     .blessed-chip {
-      position: relative; padding: 10px 8px; border-radius: 13px;
-      background: #0b0f19; text-align: center; font-variant-numeric: tabular-nums;
+      position: relative; padding: 10px 8px; border-radius: 14px;
+      background: #090d16; text-align: center;
     }
     .blessed-chip strong { display: block; font-size: 1.06rem; font-weight: 900; color: #fef08a; }
     .blessed-chip small { display: block; font-size: 0.68rem; color: #86efac; font-weight: 700; }
 
     .package-trigger {
-      margin-top: 16px; width: 100%; padding: 16px 18px; border-radius: 18px;
-      background: linear-gradient(180deg, rgba(44, 36, 12, 0.65), rgba(18, 17, 13, 0.95));
+      margin-top: 16px; width: 100%; padding: 15px 18px; border-radius: 18px;
+      background: linear-gradient(180deg, rgba(44, 36, 12, 0.62), rgba(16, 18, 26, 0.96));
       color: #fef08a; display: flex; align-items: center; justify-content: space-between;
-      font-size: 1rem; font-weight: 800; cursor: pointer;
+      font-size: 0.98rem; font-weight: 800; cursor: pointer;
     }
 
     .progress-wrap { margin-top: 18px; }
     .progress-head {
-      display: flex; justify-content: space-between; font-size: 0.82rem;
-      font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px;
+      display: flex; justify-content: space-between; font-size: 0.8rem;
+      font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
     }
     .progress-head span:first-child { color: #4ade80; }
     .progress-head span:last-child { color: #e2e8f0; }
@@ -295,78 +331,99 @@
     .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #16a34a, #22c55e, #4ade80); transition: width 0.35s ease; }
 
     .last-numbers-pill {
-      margin-top: 16px; width: 100%; padding: 13px 16px; border-radius: 15px;
+      margin-top: 16px; width: 100%; padding: 13px 16px; border-radius: 16px;
       border: 1px solid rgba(251, 146, 60, 0.42);
-      background: linear-gradient(90deg, rgba(124, 45, 18, 0.45), rgba(30, 20, 16, 0.9));
-      color: #fed7aa; font-weight: 800; font-size: 0.95rem; text-align: center; cursor: pointer;
+      background: linear-gradient(90deg, rgba(124, 45, 18, 0.42), rgba(24, 18, 18, 0.92));
+      color: #fed7aa; font-weight: 800; font-size: 0.94rem; text-align: center; cursor: pointer;
     }
 
     .buy-strip {
-      margin-top: 18px; padding: 14px 16px; border-radius: 18px;
-      background: rgba(11, 15, 25, 0.9); border: 1px solid var(--line);
+      margin-top: 18px; padding: 15px 16px; border-radius: 20px;
+      background: rgba(9, 13, 22, 0.92); border: 1px solid var(--line);
       display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
     }
-    .price-big { font-size: 1.55rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .price-big { font-size: 1.55rem; font-weight: 900; color: #fff; line-height: 1.1; }
     .price-min { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
     .btn-buy {
-      padding: 13px 24px; border-radius: 15px; border: none;
+      padding: 14px 26px; border-radius: 16px; border: none;
       background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
-      color: #fff; font-weight: 900; font-size: 0.98rem; letter-spacing: 0.05em;
-      text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 28px rgba(139, 92, 246, 0.35);
+      color: #fff; font-weight: 900; font-size: 0.96rem; letter-spacing: 0.06em;
+      text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 30px rgba(139, 92, 246, 0.38);
+    }
+
+    .support-card {
+      margin-top: 16px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(13, 19, 34, 0.88);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 560px) { .support-card { grid-template-columns: 1fr; } }
+    .support-card h2 { margin: 0 0 4px; font-size: 1rem; font-weight: 800; color: #fff; }
+    .support-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+    .support-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-ghost {
+      padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--panel-2); color: #e2e8f0; font-weight: 700; font-size: 0.84rem;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
 
     .modal {
       position: fixed; inset: 0; z-index: 80; display: none;
       align-items: flex-end; justify-content: center;
-      background: rgba(2, 5, 12, 0.82); backdrop-filter: blur(8px);
+      background: rgba(2, 5, 12, 0.84); backdrop-filter: blur(10px);
     }
     .modal.open { display: flex; }
     .sheet {
-      width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto;
-      border-radius: 26px 26px 0 0; background: #101522; border: 1px solid var(--line);
-      padding: 20px 18px 34px; box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.7);
+      width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto;
+      border-radius: 26px 26px 0 0; background: var(--panel); border: 1px solid var(--line);
+      padding: 20px 18px 34px; box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.75);
     }
     .sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
     .sheet-title {
       margin: 0; font-size: 1.05rem; font-weight: 900; text-transform: uppercase;
-      background: linear-gradient(90deg, #60a5fa, #f472b6);
+      background: linear-gradient(90deg, #7dd3fc, #f472b6);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .sheet-sub { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
     .x-btn {
       width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line);
-      background: #171e30; color: #fff; font-size: 1.2rem; cursor: pointer;
+      background: var(--panel-2); color: #fff; font-size: 1.2rem; cursor: pointer;
     }
 
     .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .pkg-card {
       position: relative; padding: 18px 14px; border-radius: 20px;
-      background: linear-gradient(180deg, rgba(23, 30, 48, 0.95), rgba(10, 14, 24, 0.98));
+      background: linear-gradient(180deg, rgba(20, 29, 51, 0.96), rgba(9, 13, 22, 0.99));
       text-align: center; cursor: pointer; transition: transform 0.15s ease;
     }
     .pkg-card:hover { transform: translateY(-2px); }
     .pkg-badge {
       position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
-      padding: 2px 10px; border-radius: 999px; background: #facc15; color: #111827;
+      padding: 2px 10px; border-radius: 999px; background: var(--gold); color: #090d16;
       font-size: 0.68rem; font-weight: 900; white-space: nowrap;
     }
-    .pkg-icon { font-size: 1.6rem; margin-top: 8px; }
-    .pkg-tier { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 6px; }
-    .pkg-num { font-size: 2.3rem; font-weight: 900; line-height: 1.05; margin: 4px 0; font-variant-numeric: tabular-nums; }
-    .pkg-lbl { font-size: 0.74rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
-    .pkg-price { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+    .pkg-icon { font-size: 1.55rem; margin-top: 8px; }
+    .pkg-tier { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 6px; }
+    .pkg-num { font-size: 2.25rem; font-weight: 900; line-height: 1.05; margin: 4px 0; }
+    .pkg-lbl { font-size: 0.72rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+    .pkg-price { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-weight: 900; color: #fff; }
     .pkg-green { color: #4ade80; } .pkg-gold { color: #facc15; } .pkg-cyan { color: #38bdf8; }
     .pkg-indigo { color: #a5b4fc; } .pkg-pink { color: #f472b6; } .pkg-red { color: #f87171; }
 
-    .qty-box { padding: 16px; border-radius: 18px; background: #0b0f19; border: 1px solid var(--line); margin-bottom: 14px; }
+    .qty-box { padding: 16px; border-radius: 18px; background: #090d16; border: 1px solid var(--line); margin-bottom: 14px; }
     .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
     .step-btn {
-      width: 58px; height: 58px; border-radius: 16px; border: 1px solid var(--line);
-      background: #171e30; color: #fff; font-size: 1.8rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
+      width: 56px; height: 56px; border-radius: 16px; border: 1px solid var(--line);
+      background: var(--panel-2); color: #fff; font-size: 1.8rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
     }
     .qty-display {
-      flex: 1; height: 58px; border-radius: 16px; border: 1px solid rgba(59, 130, 246, 0.45);
-      background: #05080f; color: #60a5fa; font-size: 1.8rem; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums;
+      flex: 1; height: 56px; border-radius: 16px; border: 1px solid rgba(56, 189, 248, 0.45);
+      background: #05070d; color: #7dd3fc; font-size: 1.75rem; font-weight: 900; text-align: center;
     }
     .info-callout {
       margin-top: 12px; padding: 12px 14px; border-radius: 14px;
@@ -377,23 +434,23 @@
     .field label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
     .field input {
       width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
-      background: #0b0f19; color: #fff; font-size: 0.96rem;
+      background: #090d16; color: #fff; font-size: 0.96rem;
     }
 
     .bank-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
     .bank-tile {
       position: relative; padding: 12px; border-radius: 16px;
-      background: #0b0f19; color: #fff; text-align: left; cursor: pointer;
+      background: #090d16; color: #fff; text-align: left; cursor: pointer;
       display: flex; align-items: center; gap: 10px;
     }
     .bank-tile.selected { background: rgba(250, 204, 21, 0.12); }
     .bank-badge {
       width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
-      font-weight: 900; font-size: 0.85rem; flex-shrink: 0; color: #fff;
+      font-weight: 900; font-size: 0.82rem; flex-shrink: 0; color: #fff;
     }
     .bank-detail {
-      padding: 11px 14px; border-radius: 14px; background: #0b0f19;
-      border: 1px solid rgba(250, 204, 21, 0.3); display: none; justify-content: space-between;
+      padding: 12px 14px; border-radius: 14px; background: #090d16;
+      border: 1px solid rgba(250, 204, 21, 0.32); display: none; justify-content: space-between;
       align-items: center; gap: 10px; margin-bottom: 14px; font-size: 0.86rem;
     }
     .bank-detail.show { display: flex; }
@@ -403,27 +460,30 @@
     }
 
     .upload-box {
-      display: block; padding: 22px 14px; border-radius: 18px;
-      border: 2px dashed rgba(148, 163, 184, 0.35); background: #0b0f19;
+      display: block; padding: 20px 14px; border-radius: 18px;
+      border: 2px dashed rgba(148, 163, 184, 0.35); background: #090d16;
       text-align: center; color: var(--muted); cursor: pointer; margin-bottom: 14px;
     }
     .upload-box strong { display: block; color: #e2e8f0; margin-top: 6px; }
 
     .terms-box {
-      padding: 14px; border-radius: 16px; background: #0b0f19; border: 1px solid var(--line);
+      padding: 14px; border-radius: 16px; background: #090d16; border: 1px solid var(--line);
       font-size: 0.82rem; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px;
     }
     .terms-box input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
 
-    .total-box { padding: 16px; border-radius: 18px; background: #0b0f19; border: 1px solid var(--line); margin-bottom: 14px; }
-    .total-num { font-size: 2rem; font-weight: 900; color: #60a5fa; font-variant-numeric: tabular-nums; }
+    .total-box {
+      padding: 16px; border-radius: 18px; background: #090d16; border: 1px solid var(--line);
+      margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .total-num { font-size: 1.85rem; font-weight: 900; color: #7dd3fc; }
 
     .confirm-btn {
-      width: 100%; padding: 16px; border-radius: 16px; border: none;
-      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ef4444);
-      color: #fff; font-weight: 900; font-size: 1rem; letter-spacing: 0.04em; cursor: pointer;
+      width: 100%; padding: 15px; border-radius: 16px; border: none;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+      color: #fff; font-weight: 900; font-size: 0.98rem; letter-spacing: 0.05em; cursor: pointer;
     }
-    .confirm-btn:disabled { opacity: 0.6; }
+    .confirm-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .feedback { margin-top: 12px; padding: 12px; border-radius: 12px; font-size: 0.88rem; display: none; }
     .feedback.ok { display: block; background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45); color: #bbf7d0; }
@@ -434,24 +494,33 @@
     .verify-banner.pending { background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; }
     .verify-banner.active { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.48); color: #bbf7d0; }
 
+    .legal-copy { font-size: 0.86rem; color: #cbd5e1; }
+    .legal-copy h3 { margin: 14px 0 6px; font-size: 0.94rem; color: #fde047; }
+    .legal-copy p { margin: 0 0 8px; }
+
     .wa-float {
-      position: fixed; right: 16px; bottom: 84px; z-index: 60;
-      width: 54px; height: 54px; border-radius: 999px; background: #22c55e; color: #fff;
-      display: grid; place-items: center; text-decoration: none; font-size: 1.55rem;
+      position: fixed; right: 16px; bottom: 20px; z-index: 60;
+      width: 54px; height: 54px; border-radius: 999px; background: var(--green); color: #fff;
+      display: grid; place-items: center; text-decoration: none; font-size: 1.5rem;
       box-shadow: 0 12px 30px rgba(34, 197, 94, 0.42);
     }
 
     .footer-brand {
-      margin-top: 24px; padding: 18px; border-radius: 20px;
-      background: rgba(16, 21, 34, 0.9); border: 1px solid var(--line);
+      margin-top: 16px; padding: 18px; border-radius: 22px;
+      background: rgba(13, 19, 34, 0.92); border: 1px solid var(--line);
       text-align: center; font-size: 0.84rem; color: var(--muted);
     }
     .footer-brand strong { color: #fef08a; }
-    .footer-disclaimer { margin: 8px auto 0; max-width: 62ch; font-size: 0.76rem; color: #64748b; }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .footer-links button {
+      background: none; border: none; color: #7dd3fc; font-size: 0.8rem;
+      font-weight: 700; cursor: pointer; text-decoration: underline; padding: 0;
+    }
+    .footer-disclaimer { margin: 10px auto 0; max-width: 62ch; font-size: 0.76rem; color: #64748b; }
   </style>
 </head>
 <body>
-  <div class="sparkles" aria-hidden="true"></div>
+  <div class="grid-veil" aria-hidden="true"></div>
 
   <div class="wrap">
     <header class="topbar">
@@ -460,10 +529,16 @@
         <span>Pueblo RD</span>
       </div>
       <div class="top-actions">
-        <button type="button" class="icon-btn" id="btnHome" title="Inicio">⌂</button>
+        <button type="button" class="icon-btn" id="btnHome" title="Inicio" aria-label="Ir al inicio">⌂</button>
         <button type="button" class="verify-pill" id="openVerify">🛡 Verificador</button>
       </div>
     </header>
+
+    <div class="trust-strip" aria-label="Garantías de la plataforma">
+      <div class="trust-item"><span class="trust-dot"></span>Validación en 1–24h</div>
+      <div class="trust-item"><span class="trust-dot"></span>Cuentas bancarias RD</div>
+      <div class="trust-item"><span class="trust-dot"></span>Soporte oficial WhatsApp</div>
+    </div>
 
     <main class="main-card orbit-border">
       <div class="hero-media">
@@ -472,11 +547,11 @@
           <small>Por tan solo</small>
           <strong>200 Pesitos</strong>
         </div>
-        <span class="premium-stamp">Premium</span>
+        <span class="premium-stamp">Edición Oficial</span>
       </div>
 
       <h1 class="raffle-title">Suzuki Address 125 × RD$ 200</h1>
-      <p class="raffle-sub">Debe comprar 1 en adelante · Fecha con el 80%</p>
+      <p class="raffle-sub">Compra desde 1 boleto · Fecha oficial al alcanzar el 80%</p>
 
       <div class="date-pill orbit-border gold-orbit" id="drawBadge">⏳ Fecha pendiente de asignar</div>
 
@@ -491,7 +566,7 @@
         <div class="blessed-panel">
           <p class="blessed-banner-text">
             Si te sale uno de estos números ganas
-            <span class="blessed-banner-amount">RD$ 1,000</span>
+            <span class="blessed-banner-amount mono">RD$ 1,000</span>
           </p>
           <div class="blessed-grid" id="blessedGrid"></div>
         </div>
@@ -504,29 +579,44 @@
 
       <div class="progress-wrap">
         <div class="progress-head">
-          <span>Progreso</span>
-          <span id="pctText">0%</span>
+          <span>Progreso de venta</span>
+          <span id="pctText" class="mono">0%</span>
         </div>
         <div class="bar-track">
           <div class="bar-fill" id="pctBar"></div>
         </div>
       </div>
 
-      <button type="button" class="last-numbers-pill" id="btnLastNumbers">🔥 Últimos números disponibles</button>
+      <button type="button" class="last-numbers-pill" id="btnLastNumbers">🔥 Últimos números disponibles · Reservar 5</button>
 
       <div class="buy-strip">
         <div>
-          <div class="price-big">RD$ <span id="unitPriceView">200</span></div>
-          <div class="price-min">▤ Mín: 1 número</div>
+          <div class="price-big mono">RD$ <span id="unitPriceView">200</span></div>
+          <div class="price-min">▤ Mínimo: 1 boleto · Máximo: 200</div>
         </div>
         <button type="button" class="btn-buy" id="openCheckout">Comprar</button>
       </div>
     </main>
 
+    <section class="support-card" aria-label="Centro de soporte">
+      <div>
+        <h2>Soporte Oficial al Participante</h2>
+        <p>¿Dudas con tu comprobante, transferencia o código de pedido? Escríbenos o copia el número directo de atención.</p>
+      </div>
+      <div class="support-actions">
+        <a class="btn-ghost" href="https://wa.me/18093987187?s=p" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <button type="button" class="btn-ghost mono" id="copySupportBtn">Copiar 809-398-7187</button>
+      </div>
+    </section>
+
     <footer class="footer-brand">
-      <strong>Larifadel Pueblo RD</strong> · Plataforma Oficial de Boletos · Todos los derechos reservados.
+      <strong>Larifadel Pueblo RD</strong> · Plataforma Oficial de Boletos · © <span id="yearNow">2026</span> Todos los derechos reservados.
+      <div class="footer-links">
+        <button type="button" id="openLegal">Términos, Privacidad y Reglas</button>
+        <button type="button" id="openVerifyFooter">Verificar Boletos</button>
+      </div>
       <p class="footer-disclaimer">
-        Esta promoción no está patrocinada, avalada ni administrada por Meta Platforms, Inc. ni está asociada a Instagram, Facebook o WhatsApp. Solo para mayores de 18 años.
+        Esta promoción no está patrocinada, avalada ni administrada por Meta Platforms, Inc. ni está asociada a Instagram, Facebook o WhatsApp. Participación exclusiva para mayores de 18 años en República Dominicana.
       </p>
     </footer>
   </div>
@@ -539,34 +629,34 @@
           <h2 class="sheet-title">Suzuki Address 125 — Paquetes</h2>
           <p class="sheet-sub">Elige tu paquete de números (RD$ 200 c/u)</p>
         </div>
-        <button type="button" class="x-btn" data-close="packagesModal">×</button>
+        <button type="button" class="x-btn" data-close="packagesModal" aria-label="Cerrar">×</button>
       </div>
 
       <div class="pkg-grid">
         <button type="button" class="pkg-card pkg-green orbit-border" data-qty="5">
           <div class="pkg-icon">⛳</div><div class="pkg-tier">Amateur</div>
-          <div class="pkg-num">5</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 1,000</div>
+          <div class="pkg-num mono">5</div><div class="pkg-lbl">Números</div><div class="pkg-price mono">RD$ 1,000</div>
         </button>
         <button type="button" class="pkg-card pkg-gold orbit-border gold-orbit" data-qty="10">
           <span class="pkg-badge">★ POPULAR</span>
           <div class="pkg-icon">🚀</div><div class="pkg-tier">Pro</div>
-          <div class="pkg-num">10</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 2,000</div>
+          <div class="pkg-num mono">10</div><div class="pkg-lbl">Números</div><div class="pkg-price mono">RD$ 2,000</div>
         </button>
         <button type="button" class="pkg-card pkg-cyan orbit-border" data-qty="25">
           <div class="pkg-icon">🏆</div><div class="pkg-tier">Elite</div>
-          <div class="pkg-num">25</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 5,000</div>
+          <div class="pkg-num mono">25</div><div class="pkg-lbl">Números</div><div class="pkg-price mono">RD$ 5,000</div>
         </button>
         <button type="button" class="pkg-card pkg-indigo orbit-border" data-qty="50">
           <div class="pkg-icon">👑</div><div class="pkg-tier">Campeón</div>
-          <div class="pkg-num">50</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 10,000</div>
+          <div class="pkg-num mono">50</div><div class="pkg-lbl">Números</div><div class="pkg-price mono">RD$ 10,000</div>
         </button>
         <button type="button" class="pkg-card pkg-pink orbit-border" data-qty="100">
           <div class="pkg-icon">⭐</div><div class="pkg-tier">VIP</div>
-          <div class="pkg-num">100</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 20,000</div>
+          <div class="pkg-num mono">100</div><div class="pkg-lbl">Números</div><div class="pkg-price mono">RD$ 20,000</div>
         </button>
         <button type="button" class="pkg-card pkg-red orbit-border" data-qty="200">
           <div class="pkg-icon">🔥</div><div class="pkg-tier">Máximo</div>
-          <div class="pkg-num">200</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 40,000</div>
+          <div class="pkg-num mono">200</div><div class="pkg-lbl">Números</div><div class="pkg-price mono">RD$ 40,000</div>
         </button>
       </div>
     </div>
@@ -580,31 +670,31 @@
           <h2 class="sheet-title">Suzuki Address 125</h2>
           <p class="sheet-sub">Completa tu compra en Larifadel Pueblo RD</p>
         </div>
-        <button type="button" class="x-btn" data-close="checkoutModal">×</button>
+        <button type="button" class="x-btn" data-close="checkoutModal" aria-label="Cerrar">×</button>
       </div>
 
-      <form id="orderForm">
+      <form id="orderForm" novalidate>
         <div class="qty-box">
           <div style="font-size:0.8rem;font-weight:800;letter-spacing:0.08em;color:#cbd5e1;">▤ CANTIDAD DE NÚMEROS (1 – 200)</div>
           <div class="qty-row">
-            <button type="button" class="step-btn" id="btnMinus">−</button>
-            <input type="number" class="qty-display" id="qtyInput" min="1" max="200" value="2" />
-            <button type="button" class="step-btn" id="btnPlus">+</button>
+            <button type="button" class="step-btn" id="btnMinus" aria-label="Restar boleto">−</button>
+            <input type="number" class="qty-display mono" id="qtyInput" min="1" max="200" value="2" />
+            <button type="button" class="step-btn" id="btnPlus" aria-label="Sumar boleto">+</button>
           </div>
           <div class="info-callout">
-            ℹ Los números se asignarán automáticamente tras validar tu pago. ¡Mayor cantidad = más oportunidades de ganar!
+            ℹ Los números se asignan tras validar tu comprobante. Guarda tu código de pedido para consultarlo en el Verificador.
           </div>
         </div>
 
         <div class="field">
           <label for="buyerName">Nombre Completo *</label>
-          <input type="text" id="buyerName" required placeholder="Ej: Juan Pérez" />
+          <input type="text" id="buyerName" required autocomplete="name" placeholder="Ej: Juan Pérez" />
         </div>
 
         <div class="field">
           <label for="buyerPhone">Teléfono (WhatsApp) *</label>
-          <input type="tel" id="buyerPhone" required placeholder="809 555 5555" />
-          <small style="color:var(--muted);font-size:0.78rem;">Los 10 dígitos de tu número: con él verás tus números en el Verificador.</small>
+          <input type="tel" id="buyerPhone" required autocomplete="tel" placeholder="809 555 5555" />
+          <small style="color:var(--muted);font-size:0.78rem;">Usa los 10 dígitos de tu número: con él consultarás tus boletos en el Verificador.</small>
         </div>
 
         <div class="field">
@@ -632,7 +722,7 @@
             </button>
           </div>
           <div class="bank-detail" id="bankDetail">
-            <div>Titular: <strong>Luis Miguel Paredes Ramírez</strong><br>Cuenta: <strong id="bankAcctText">—</strong></div>
+            <div>Titular: <strong>Luis Miguel Paredes Ramírez</strong><br>Cuenta: <strong id="bankAcctText" class="mono">—</strong></div>
             <button type="button" class="copy-mini" id="copyAcctBtn">Copiar</button>
           </div>
         </div>
@@ -642,7 +732,7 @@
           <label class="upload-box" for="voucherFile">
             ☁
             <strong id="uploadLabel">Haz clic para subir tu comprobante</strong>
-            <span style="font-size:0.78rem;">JPG, PNG o WEBP (máx. 5MB)</span>
+            <span style="font-size:0.78rem;">JPG, PNG o WEBP (máx. 5 MB)</span>
           </label>
           <input type="file" id="voucherFile" accept="image/jpeg,image/png,image/webp" required style="display:none;" />
         </div>
@@ -650,19 +740,22 @@
         <label class="terms-box">
           <input type="checkbox" id="termsCheck" required />
           <span>
-            Acepto los <strong>Términos y Condiciones</strong> y confirmo que los datos proporcionados (nombre completo, apellido y número de teléfono/WhatsApp) son correctos y verídicos. Entiendo que estos datos serán utilizados para la asignación de números y notificación de resultados. <strong>Larifadel Pueblo RD</strong> no se hace responsable por datos ingresados incorrectamente.
+            Acepto los <strong>Términos y Condiciones</strong> y confirmo que mi nombre y número de teléfono/WhatsApp son verídicos para la asignación de boletos y notificación de resultados.
           </span>
         </label>
 
         <div class="total-box">
-          <div style="font-size:0.78rem;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;">Total a pagar</div>
-          <div class="total-num" id="totalText">RD$ 400.00</div>
+          <div>
+            <div style="font-size:0.76rem;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;">Total a pagar</div>
+            <div class="total-num mono" id="totalText">RD$ 400.00</div>
+          </div>
+          <div style="text-align:right;font-size:0.8rem;color:var(--muted);" id="checkoutBankSummary">Cuenta: Sin seleccionar</div>
         </div>
 
         <button type="submit" class="confirm-btn" id="btnSubmit">✓ CONFIRMAR COMPRA</button>
-        <div class="feedback" id="feedback"></div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
         <p style="text-align:center;color:var(--muted);font-size:0.8rem;margin:12px 0 0;">
-          ℹ Validamos tu pago entre 1 y 24 horas. Al aprobarse, verás tus números en el Verificador.
+          ℹ Validamos pagos entre 1 y 24 horas. Al aprobarse, verás tus boletos activos en el Verificador.
         </p>
       </form>
     </div>
@@ -670,13 +763,13 @@
 
   <!-- Modal Verificador -->
   <div class="modal" id="verifyModal" aria-hidden="true">
-    <div class="sheet" style="max-width:460px;">
+    <div class="sheet" style="max-width:480px;">
       <div class="sheet-top">
         <div>
           <h2 class="sheet-title">Verificador — Larifadel Pueblo RD</h2>
           <p class="sheet-sub">Consulta el estado de tus boletos</p>
         </div>
-        <button type="button" class="x-btn" data-close="verifyModal">×</button>
+        <button type="button" class="x-btn" data-close="verifyModal" aria-label="Cerrar">×</button>
       </div>
       <div class="field">
         <label for="verifyPhone">Teléfono usado en tu pedido</label>
@@ -684,6 +777,29 @@
       </div>
       <button type="button" class="confirm-btn" id="btnVerifySearch" style="padding:12px;">Verificar estado</button>
       <div id="verifyOut" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Legal -->
+  <div class="modal" id="legalModal" aria-hidden="true">
+    <div class="sheet" style="max-width:560px;">
+      <div class="sheet-top">
+        <div>
+          <h2 class="sheet-title">Términos, Privacidad y Reglas</h2>
+          <p class="sheet-sub">Larifadel Pueblo RD</p>
+        </div>
+        <button type="button" class="x-btn" data-close="legalModal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="legal-copy">
+        <h3>1. Elegibilidad y Dinámica</h3>
+        <p>Participación válida para mayores de 18 años. Cada boleto tiene un valor de RD$ 200. La fecha oficial del sorteo se habilita al alcanzar el 80% de venta.</p>
+        <h3>2. Validación de Comprobantes</h3>
+        <p>Los pedidos permanecen en estado pendiente hasta que el equipo administrativo confirme la acreditación bancaria en un plazo estimado de 1 a 24 horas.</p>
+        <h3>3. Privacidad y Datos</h3>
+        <p>El nombre, teléfono y comprobante se utilizan exclusivamente para validar pagos, asignar boletos y contactar a los ganadores.</p>
+        <h3>4. Propiedad Intelectual</h3>
+        <p>Diseño, marca y operación de Larifadel Pueblo RD. Prohibida la reproducción no autorizada.</p>
+      </div>
     </div>
   </div>
 
@@ -704,13 +820,23 @@
       measurementId: "G-LVXD87X47E"
     };
 
-    // Reemplaza esta URL cuando despliegues Cloud Functions en tu proyecto
     const FUNCTIONS_BASE_URL = "https://us-central1-larifadelpueblord.cloudfunctions.net";
     const RAFFLE_TITLE = "Suzuki Address 125";
     const RAFFLE_SEED = "LARIFADEL-PUEBLO-RD-SUZUKI-ADDRESS-125-200";
     const UNIT_PRICE = 200;
     const MIN_QTY = 1;
     const MAX_QTY = 200;
+
+    document.getElementById("yearNow").textContent = String(Math.max(2026, new Date().getFullYear()));
+
+    const escapeHTML = (str) => String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+
+    const normalizePhone = (raw) => String(raw ?? "").replace(/\D/g, "");
 
     function generateBlessedCodes(seed, count = 10) {
       let h = 2166136261 >>> 0;
@@ -742,7 +868,7 @@
       const items = (Array.isArray(list) && list.length ? list : generateBlessedCodes(RAFFLE_SEED, 10)).slice(0, 10);
       document.getElementById("blessedGrid").innerHTML = items.map((num) => `
         <div class="blessed-chip orbit-border gold-orbit">
-          <strong>${String(num)}</strong>
+          <strong class="mono">${escapeHTML(String(num))}</strong>
           <small>RD$ 1,000</small>
         </div>
       `).join("");
@@ -755,22 +881,41 @@
 
     const openModal = (id) => {
       const el = document.getElementById(id);
+      if (!el) return;
       el.classList.add("open");
       el.setAttribute("aria-hidden", "false");
     };
     const closeModal = (id) => {
       const el = document.getElementById(id);
+      if (!el) return;
       el.classList.remove("open");
       el.setAttribute("aria-hidden", "true");
     };
     document.querySelectorAll("[data-close]").forEach((btn) => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
     document.querySelectorAll(".modal").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) closeModal(m.id); }));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal.open").forEach((m) => closeModal(m.id));
+      }
+    });
 
     document.getElementById("btnHome").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     document.getElementById("openPackages").addEventListener("click", () => openModal("packagesModal"));
     document.getElementById("openCheckout").addEventListener("click", () => openModal("checkoutModal"));
     document.getElementById("btnLastNumbers").addEventListener("click", () => { setQty(5); openModal("checkoutModal"); });
     document.getElementById("openVerify").addEventListener("click", () => { openModal("verifyModal"); document.getElementById("verifyPhone").focus(); });
+    document.getElementById("openVerifyFooter").addEventListener("click", () => { openModal("verifyModal"); document.getElementById("verifyPhone").focus(); });
+    document.getElementById("openLegal").addEventListener("click", () => openModal("legalModal"));
+
+    document.getElementById("copySupportBtn").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      try {
+        await navigator.clipboard.writeText("8093987187");
+        const prev = btn.textContent;
+        btn.textContent = "Copiado ✓";
+        setTimeout(() => { btn.textContent = prev; }, 1500);
+      } catch (_) {}
+    });
 
     const qtyInput = document.getElementById("qtyInput");
     const totalText = document.getElementById("totalText");
@@ -806,6 +951,7 @@
     let selectedBank = "", selectedAcct = "";
     const bankDetail = document.getElementById("bankDetail");
     const bankAcctText = document.getElementById("bankAcctText");
+    const checkoutBankSummary = document.getElementById("checkoutBankSummary");
     document.querySelectorAll(".bank-tile").forEach((tile) => {
       tile.addEventListener("click", () => {
         document.querySelectorAll(".bank-tile").forEach((t) => t.classList.remove("selected"));
@@ -813,6 +959,7 @@
         selectedBank = tile.dataset.bank;
         selectedAcct = tile.dataset.acct;
         bankAcctText.textContent = `${selectedBank} · ${selectedAcct}`;
+        checkoutBankSummary.textContent = `Cuenta: ${selectedBank}`;
         bankDetail.classList.add("show");
       });
     });
@@ -839,7 +986,7 @@
       document.getElementById("pctText").textContent = `${pct}%`;
       document.getElementById("pctBar").style.width = `${pct}%`;
       document.getElementById("drawBadge").textContent = (pct >= 80 && data.fechaSorteo)
-        ? `📅 Fecha oficial del sorteo: ${data.fechaSorteo}`
+        ? `📅 Fecha oficial del sorteo: ${String(data.fechaSorteo)}`
         : "⏳ Fecha pendiente de asignar";
       if (Array.isArray(data.numerosBendecidos) && data.numerosBendecidos.length) {
         renderBlessedNumbers(data.numerosBendecidos);
@@ -864,10 +1011,12 @@
       e.preventDefault();
       const cantidad = Number(qtyInput.value);
       const nombre = document.getElementById("buyerName").value.trim();
-      const telefono = document.getElementById("buyerPhone").value.trim();
+      const telefono = normalizePhone(document.getElementById("buyerPhone").value);
       const file = voucherInput.files[0];
 
-      if (!selectedBank) return setFeedback("err", "Haz clic para seleccionar la cuenta que deseas.");
+      if (nombre.length < 3) return setFeedback("err", "Escribe tu nombre completo.");
+      if (telefono.length < 10) return setFeedback("err", "Escribe un número de teléfono válido (mínimo 10 dígitos).");
+      if (!selectedBank) return setFeedback("err", "Selecciona la cuenta bancaria donde realizaste el pago.");
       if (!document.getElementById("termsCheck").checked) return setFeedback("err", "Debes aceptar los Términos y Condiciones.");
       if (!file) return setFeedback("err", "Adjunta la imagen de tu comprobante.");
       if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
@@ -903,6 +1052,7 @@
         orderForm.reset();
         selectedBank = ""; selectedAcct = "";
         bankDetail.classList.remove("show");
+        checkoutBankSummary.textContent = "Cuenta: Sin seleccionar";
         document.querySelectorAll(".bank-tile").forEach((t) => t.classList.remove("selected"));
         document.getElementById("uploadLabel").textContent = "Haz clic para subir tu comprobante";
         setQty(2);
@@ -916,9 +1066,9 @@
 
     const verifyOut = document.getElementById("verifyOut");
     document.getElementById("btnVerifySearch").addEventListener("click", async () => {
-      const phone = document.getElementById("verifyPhone").value.trim();
-      if (!phone) {
-        verifyOut.innerHTML = `<div class="verify-banner empty">Escribe el teléfono con el que hiciste el pedido.</div>`;
+      const phone = normalizePhone(document.getElementById("verifyPhone").value);
+      if (phone.length < 10) {
+        verifyOut.innerHTML = `<div class="verify-banner empty">Escribe el teléfono (10 dígitos) con el que hiciste el pedido.</div>`;
         return;
       }
       verifyOut.innerHTML = `<div style="padding:8px 0;color:var(--muted);">Buscando...</div>`;
@@ -934,18 +1084,19 @@
         }
         let activeTickets = 0, pendingTickets = 0;
         const rows = items.map((item) => {
-          const qty = Number(item.cantidadBoletos || 0);
+          const qty = Math.max(0, Number(item.cantidadBoletos || 0));
+          const total = Math.max(0, Number(item.totalRD || qty * UNIT_PRICE));
           const approved = Boolean(item.aprobado);
           if (approved) activeTickets += qty; else pendingTickets += qty;
-          return `<div style="margin-bottom:8px;padding:10px;border-radius:12px;background:#0b0f19;border:1px solid var(--line);">• <strong>${qty}</strong> boletos (RD$ ${Number(item.totalRD || qty * UNIT_PRICE).toLocaleString("es-DO")}) — <strong style="color:${approved ? "#4ade80" : "#fde047"};">${approved ? "Activo" : "Pendiente de aprobación"}</strong></div>`;
+          return `<div style="margin-bottom:8px;padding:10px;border-radius:12px;background:#090d16;border:1px solid var(--line);">• <strong class="mono">${qty}</strong> boletos (<span class="mono">RD$ ${total.toLocaleString("es-DO")}</span>) — <strong style="color:${approved ? "#4ade80" : "#fde047"};">${approved ? "Activo" : "Pendiente de aprobación"}</strong></div>`;
         });
         const banners = [];
         if (activeTickets > 0) banners.push(`<div class="verify-banner active">Tienes ${activeTickets} boletos activos.</div>`);
-        if (pendingTickets > 0) banners.push(`<div class="verify-banner pending">Este número de teléfono tiene ${pendingTickets} boletos pendientes de aprobación.</div>`);
+        if (pendingTickets > 0) banners.push(`<div class="verify-banner pending">Este número tiene ${pendingTickets} boletos pendientes de aprobación.</div>`);
         verifyOut.innerHTML = banners.join("") + rows.join("");
       } catch (err) {
         console.error(err);
-        verifyOut.innerHTML = `<div class="verify-banner empty">${err.message || "Error consultando pedidos."}</div>`;
+        verifyOut.innerHTML = `<div class="verify-banner empty">${escapeHTML(err.message || "Error consultando pedidos.")}</div>`;
       }
     });
   </script>
