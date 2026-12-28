@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Larifadel Pueblo RD — Plataforma Oficial</title>
+  <style>
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      --bg: #07090f;
+      --panel: #101522;
+      --panel-2: #171e30;
+      --text: #f8fafc;
+      --muted: #9aa6bd;
+      --gold: #facc15;
+      --green: #22c55e;
+      --cyan: #38bdf8;
+      --pink: #ec4899;
+      --blue: #3b82f6;
+      --red: #ef4444;
+      --line: rgba(148, 163, 184, 0.2);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 60%),
+        radial-gradient(circle at 88% 15%, rgba(236, 72, 153, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    @keyframes spinBorder {
+      to { --angle: 360deg; }
+    }
+
+    .orbit-border {
+      position: relative;
+      border-radius: inherit;
+      isolation: isolate;
+    }
+    .orbit-border::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        transparent 245deg,
+        rgba(96, 165, 250, 0.85) 285deg,
+        rgba(250, 204, 21, 0.95) 320deg,
+        rgba(244, 114, 182, 0.85) 348deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinBorder 5.5s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .orbit-border.gold-orbit::before {
+      background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        transparent 255deg,
+        rgba(250, 204, 21, 0.95) 305deg,
+        rgba(74, 222, 128, 0.85) 338deg,
+        transparent 360deg
+      );
+      animation-duration: 6.5s;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background-image:
+        radial-gradient(2px 2px at 14% 22%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(2.5px 2.5px at 82% 18%, rgba(250,204,21,0.45), transparent),
+        radial-gradient(2px 2px at 26% 64%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(2px 2px at 90% 58%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(2.5px 2.5px at 52% 84%, rgba(96,165,250,0.35), transparent);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 3;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 14px 124px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(12, 16, 26, 0.95);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-pill {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.6), rgba(15, 23, 42, 0.96));
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: 0.06em;
+      color: #e0f2fe;
+      text-transform: uppercase;
+      isolation: isolate;
+    }
+    .brand-pill span:first-child { font-size: 0.88rem; color: #fff; }
+    .brand-pill span:last-child  { font-size: 0.74rem; color: #fde047; }
+    .brand-pill::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        transparent 240deg,
+        #38bdf8 290deg,
+        #facc15 328deg,
+        #f472b6 355deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinBorder 4.2s linear infinite;
+      pointer-events: none;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .icon-btn {
+      width: 42px; height: 42px; border-radius: 999px;
+      border: 1px solid var(--line); background: #171e30; color: #fff;
+      font-size: 1.05rem; cursor: pointer; display: grid; place-items: center;
+    }
+
+    .verify-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px;
+      border-radius: 999px; border: 1px solid rgba(96, 165, 250, 0.55);
+      background: rgba(15, 23, 42, 0.96); color: #e2e8f0;
+      font-weight: 800; font-size: 0.88rem; cursor: pointer; white-space: nowrap;
+    }
+
+    /* Tarjeta principal */
+    .main-card {
+      margin-top: 16px;
+      padding: 18px 18px 22px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(22, 27, 43, 0.98), rgba(11, 14, 24, 0.99));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      background: #0b0f19;
+      aspect-ratio: 4 / 4.2;
+      margin-bottom: 18px;
+    }
+    .hero-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .hero-media::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(5, 8, 15, 0.72) 0%, rgba(5, 8, 15, 0.12) 45%, rgba(5, 8, 15, 0.78) 100%);
+      pointer-events: none;
+    }
+    .offer-stamp {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      line-height: 1.05; text-shadow: 0 6px 18px rgba(0, 0, 0, 0.85);
+    }
+    .offer-stamp small {
+      display: block; font-size: 0.78rem; font-weight: 900;
+      letter-spacing: 0.08em; color: #ffffff; text-transform: uppercase;
+    }
+    .offer-stamp strong {
+      display: block; font-size: clamp(1.3rem, 4.2vw, 1.8rem);
+      font-weight: 900; color: #facc15; text-transform: uppercase;
+    }
+    .premium-stamp {
+      position: absolute; top: 14px; right: 14px; z-index: 2;
+      padding: 6px 13px; border-radius: 10px;
+      background: linear-gradient(180deg, #fde047, #eab308); color: #111827;
+      font-size: 0.78rem; font-weight: 900; letter-spacing: 0.06em;
+      text-transform: uppercase; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .raffle-title {
+      margin: 0; text-align: center;
+      font-size: clamp(1.32rem, 4.6vw, 1.95rem); font-weight: 900;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .raffle-sub {
+      margin: 8px 0 0; text-align: center; color: #cbd5e1;
+      font-size: 0.92rem; font-weight: 600;
+    }
+
+    .date-pill {
+      margin: 12px auto 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 12px 16px; border-radius: 16px;
+      background: rgba(24, 20, 10, 0.78); border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fde047; font-size: 0.95rem; font-weight: 800; text-align: center;
+    }
+
+    /* Acordeón de números bendecidos estilo foto */
+    .blessed-accordion {
+      margin-top: 16px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(44, 36, 12, 0.55), rgba(14, 16, 23, 0.97));
+      overflow: hidden;
+    }
+    .blessed-trigger {
+      width: 100%;
+      padding: 18px 18px;
+      border: none;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: center;
+    }
+    .blessed-trigger-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .crown-wings {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 1.85rem; filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.6));
+    }
+    .blessed-trigger-sub {
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #fde047;
+    }
+    .blessed-chevron {
+      font-size: 1.35rem; color: #facc15; transition: transform 0.25s ease;
+    }
+    .blessed-accordion.open .blessed-chevron { transform: rotate(180deg); }
+
+    .blessed-panel {
+      display: none;
+      padding: 0 16px 18px;
+    }
+    .blessed-accordion.open .blessed-panel { display: block; }
+
+    .blessed-banner-text {
+      margin: 0 0 12px; text-align: center;
+      font-size: 0.86rem; font-weight: 900; letter-spacing: 0.04em;
+      text-transform: uppercase; color: #f8fafc;
+    }
+    .blessed-banner-amount {
+      display: block; margin-top: 2px; font-size: 1.35rem;
+      font-weight: 900; color: #facc15;
+    }
+    .blessed-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .blessed-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .blessed-chip {
+      position: relative; padding: 10px 8px; border-radius: 13px;
+      background: #0b0f19; text-align: center; font-variant-numeric: tabular-nums;
+    }
+    .blessed-chip strong {
+      display: block; font-size: 1.06rem; font-weight: 900; color: #fef08a;
+    }
+    .blessed-chip small {
+      display: block; font-size: 0.68rem; color: #86efac; font-weight: 700;
+    }
+
+    .package-trigger {
+      margin-top: 16px; width: 100%; padding: 16px 18px; border-radius: 18px;
+      background: linear-gradient(180deg, rgba(44, 36, 12, 0.65), rgba(18, 17, 13, 0.95));
+      color: #fef08a; display: flex; align-items: center; justify-content: space-between;
+      font-size: 1rem; font-weight: 800; cursor: pointer;
+    }
+
+    .progress-wrap { margin-top: 18px; }
+    .progress-head {
+      display: flex; justify-content: space-between; font-size: 0.82rem;
+      font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .progress-head span:first-child { color: #4ade80; }
+    .progress-head span:last-child { color: #e2e8f0; }
+
+    .bar-track { height: 11px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #16a34a, #22c55e, #4ade80); transition: width 0.35s ease; }
+
+    .last-numbers-pill {
+      margin-top: 16px; width: 100%; padding: 13px 16px; border-radius: 15px;
+      border: 1px solid rgba(251, 146, 60, 0.42);
+      background: linear-gradient(90deg, rgba(124, 45, 18, 0.45), rgba(30, 20, 16, 0.9));
+      color: #fed7aa; font-weight: 800; font-size: 0.95rem; text-align: center; cursor: pointer;
+    }
+
+    .buy-strip {
+      margin-top: 18px; padding: 14px 16px; border-radius: 18px;
+      background: rgba(11, 15, 25, 0.9); border: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+    }
+    .price-big { font-size: 1.55rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .price-min { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .btn-buy {
+      padding: 13px 24px; border-radius: 15px; border: none;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+      color: #fff; font-weight: 900; font-size: 0.98rem; letter-spacing: 0.05em;
+      text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 28px rgba(139, 92, 246, 0.35);
+    }
+
+    /* Modales */
+    .modal {
+      position: fixed; inset: 0; z-index: 80; display: none;
+      align-items: flex-end; justify-content: center;
+      background: rgba(2, 5, 12, 0.82); backdrop-filter: blur(8px);
+    }
+    .modal.open { display: flex; }
+
+    .sheet {
+      width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto;
+      border-radius: 26px 26px 0 0; background: #101522; border: 1px solid var(--line);
+      padding: 20px 18px 34px; box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.7);
+    }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .sheet-title {
+      margin: 0; font-size: 1.05rem; font-weight: 900; text-transform: uppercase;
+      background: linear-gradient(90deg, #60a5fa, #f472b6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sheet-sub { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .x-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line);
+      background: #171e30; color: #fff; font-size: 1.2rem; cursor: pointer;
+    }
+
+    .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .pkg-card {
+      position: relative; padding: 18px 14px; border-radius: 20px;
+      background: linear-gradient(180deg, rgba(23, 30, 48, 0.95), rgba(10, 14, 24, 0.98));
+      text-align: center; cursor: pointer; transition: transform 0.15s ease;
+    }
+    .pkg-card:hover { transform: translateY(-2px); }
+    .pkg-badge {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      padding: 2px 10px; border-radius: 999px; background: #facc15; color: #111827;
+      font-size: 0.68rem; font-weight: 900; white-space: nowrap;
+    }
+    .pkg-icon { font-size: 1.6rem; margin-top: 8px; }
+    .pkg-tier { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 6px; }
+    .pkg-num { font-size: 2.3rem; font-weight: 900; line-height: 1.05; margin: 4px 0; font-variant-numeric: tabular-nums; }
+    .pkg-lbl { font-size: 0.74rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+    .pkg-price { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+    .pkg-green { color: #4ade80; } .pkg-gold { color: #facc15; } .pkg-cyan { color: #38bdf8; }
+    .pkg-indigo { color: #a5b4fc; } .pkg-pink { color: #f472b6; } .pkg-red { color: #f87171; }
+
+    .qty-box { padding: 16px; border-radius: 18px; background: #0b0f19; border: 1px solid var(--line); margin-bottom: 14px; }
+    .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+    .step-btn {
+      width: 58px; height: 58px; border-radius: 16px; border: 1px solid var(--line);
+      background: #171e30; color: #fff; font-size: 1.8rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
+    }
+    .qty-display {
+      flex: 1; height: 58px; border-radius: 16px; border: 1px solid rgba(59, 130, 246, 0.45);
+      background: #05080f; color: #60a5fa; font-size: 1.8rem; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums;
+    }
+    .info-callout {
+      margin-top: 12px; padding: 12px 14px; border-radius: 14px;
+      background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(96, 165, 250, 0.35); color: #bfdbfe; font-size: 0.84rem;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    .field input {
+      width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
+      background: #0b0f19; color: #fff; font-size: 0.96rem;
+    }
+
+    .bank-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
+    .bank-tile {
+      position: relative; padding: 12px; border-radius: 16px;
+      background: #0b0f19; color: #fff; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .bank-tile.selected { background: rgba(250, 204, 21, 0.12); }
+    .bank-badge {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      font-weight: 900; font-size: 0.85rem; flex-shrink: 0; color: #fff;
+    }
+    .bank-detail {
+      padding: 11px 14px; border-radius: 14px; background: #0b0f19;
+      border: 1px solid rgba(250, 204, 21, 0.3); display: none; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 14px; font-size: 0.86rem;
+    }
+    .bank-detail.show { display: flex; }
+    .copy-mini {
+      padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(250, 204, 21, 0.14); color: #fef08a; font-weight: 800; font-size: 0.78rem; cursor: pointer;
+    }
+
+    .upload-box {
+      display: block; padding: 22px 14px; border-radius: 18px;
+      border: 2px dashed rgba(148, 163, 184, 0.35); background: #0b0f19;
+      text-align: center; color: var(--muted); cursor: pointer; margin-bottom: 14px;
+    }
+    .upload-box strong { display: block; color: #e2e8f0; margin-top: 6px; }
+
+    .terms-box {
+      padding: 14px; border-radius: 16px; background: #0b0f19; border: 1px solid var(--line);
+      font-size: 0.82rem; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px;
+    }
+    .terms-box input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+
+    .total-box { padding: 16px; border-radius: 18px; background: #0b0f19; border: 1px solid var(--line); margin-bottom: 14px; }
+    .total-num { font-size: 2rem; font-weight: 900; color: #60a5fa; font-variant-numeric: tabular-nums; }
+
+    .confirm-btn {
+      width: 100%; padding: 16px; border-radius: 16px; border: none;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ef4444);
+      color: #fff; font-weight: 900; font-size: 1rem; letter-spacing: 0.04em; cursor: pointer;
+    }
+    .confirm-btn:disabled { opacity: 0.6; }
+
+    .feedback { margin-top: 12px; padding: 12px; border-radius: 12px; font-size: 0.88rem; display: none; }
+    .feedback.ok { display: block; background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .feedback.err { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
+
+    .verify-banner { padding: 12px 14px; border-radius: 13px; font-weight: 700; margin-bottom: 10px; }
+    .verify-banner.empty { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
+    .verify-banner.pending { background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; }
+    .verify-banner.active { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.48); color: #bbf7d0; }
+
+    .wa-float {
+      position: fixed; right: 16px; bottom: 84px; z-index: 60;
+      width: 54px; height: 54px; border-radius: 999px; background: #22c55e; color: #fff;
+      display: grid; place-items: center; text-decoration: none; font-size: 1.55rem;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.42);
+    }
+
+    .footer-brand {
+      margin-top: 24px; padding: 18px; border-radius: 20px;
+      background: rgba(16, 21, 34, 0.9); border: 1px solid var(--line);
+      text-align: center; font-size: 0.84rem; color: var(--muted);
+    }
+    .footer-brand strong { color: #fef08a; }
+    .footer-disclaimer { margin: 8px auto 0; max-width: 62ch; font-size: 0.76rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-pill">
+        <span>Larifadel</span>
+        <span>Pueblo RD</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btnHome" title="Inicio">⌂</button>
+        <button type="button" class="verify-pill" id="openVerify">🛡 Verificador</button>
+      </div>
+    </header>
+
+    <main class="main-card orbit-border">
+      <div class="hero-media">
+        <img src="./suzuki-address-125.jpg" alt="Suzuki Address 125 — Larifadel Pueblo RD" />
+        <div class="offer-stamp">
+          <small>Por tan solo</small>
+          <strong>200 Pesitos</strong>
+        </div>
+        <span class="premium-stamp">Premium</span>
+      </div>
+
+      <h1 class="raffle-title">Suzuki Address 125 × RD$ 200</h1>
+      <p class="raffle-sub">Debe comprar 1 en adelante · Fecha con el 80%</p>
+
+      <div class="date-pill orbit-border gold-orbit" id="drawBadge">⏳ Fecha pendiente de asignar</div>
+
+      <!-- Acordeón de 10 números bendecidos -->
+      <section class="blessed-accordion orbit-border gold-orbit" id="blessedAccordion" aria-label="Números bendecidos">
+        <button type="button" class="blessed-trigger" id="blessedToggle" aria-expanded="false">
+          <span class="blessed-trigger-center">
+            <span class="crown-wings" aria-hidden="true"><span>🪽</span><span>👑</span><span>🪽</span></span>
+            <span class="blessed-trigger-sub">Ver 10 números bendecidos · RD$ 1,000</span>
+          </span>
+          <span class="blessed-chevron">⌄</span>
+        </button>
+        <div class="blessed-panel">
+          <p class="blessed-banner-text">
+            Si te sale uno de estos números ganas
+            <span class="blessed-banner-amount">RD$ 1,000</span>
+          </p>
+          <div class="blessed-grid" id="blessedGrid"></div>
+        </div>
+      </section>
+
+      <button type="button" class="package-trigger orbit-border gold-orbit" id="openPackages">
+        <span>👑 Elige tu paquete de números</span>
+        <span>⌄</span>
+      </button>
+
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>Progreso</span>
+          <span id="pctText">0%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" id="pctBar"></div>
+        </div>
+      </div>
+
+      <button type="button" class="last-numbers-pill" id="btnLastNumbers">🔥 Últimos números disponibles</button>
+
+      <div class="buy-strip">
+        <div>
+          <div class="price-big">RD$ <span id="unitPriceView">200</span></div>
+          <div class="price-min">▤ Mín: 1 número</div>
+        </div>
+        <button type="button" class="btn-buy" id="openCheckout">Comprar</button>
+      </div>
+    </main>
+
+    <footer class="footer-brand">
+      <strong>Larifadel Pueblo RD</strong> · Plataforma Oficial de Boletos · Todos los derechos reservados.
+      <p class="footer-disclaimer">
+        Esta promoción no está patrocinada, avalada ni administrada por Meta Platforms, Inc. ni está asociada a Instagram, Facebook o WhatsApp. Solo para mayores de 18 años.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Modal Paquetes -->
+  <div class="modal" id="packagesModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-top">
+        <div>
+          <h2 class="sheet-title">Suzuki Address 125 — Paquetes</h2>
+          <p class="sheet-sub">Elige tu paquete de números (RD$ 200 c/u)</p>
+        </div>
+        <button type="button" class="x-btn" data-close="packagesModal">×</button>
+      </div>
+
+      <div class="pkg-grid">
+        <button type="button" class="pkg-card pkg-green orbit-border" data-qty="5">
+          <div class="pkg-icon">⛳</div><div class="pkg-tier">Amateur</div>
+          <div class="pkg-num">5</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 1,000</div>
+        </button>
+        <button type="button" class="pkg-card pkg-gold orbit-border gold-orbit" data-qty="10">
+          <span class="pkg-badge">★ POPULAR</span>
+          <div class="pkg-icon">🚀</div><div class="pkg-tier">Pro</div>
+          <div class="pkg-num">10</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 2,000</div>
+        </button>
+        <button type="button" class="pkg-card pkg-cyan orbit-border" data-qty="25">
+          <div class="pkg-icon">🏆</div><div class="pkg-tier">Elite</div>
+          <div class="pkg-num">25</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 5,000</div>
+        </button>
+        <button type="button" class="pkg-card pkg-indigo orbit-border" data-qty="50">
+          <div class="pkg-icon">👑</div><div class="pkg-tier">Campeón</div>
+          <div class="pkg-num">50</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 10,000</div>
+        </button>
+        <button type="button" class="pkg-card pkg-pink orbit-border" data-qty="100">
+          <div class="pkg-icon">⭐</div><div class="pkg-tier">VIP</div>
+          <div class="pkg-num">100</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 20,000</div>
+        </button>
+        <button type="button" class="pkg-card pkg-red orbit-border" data-qty="200">
+          <div class="pkg-icon">🔥</div><div class="pkg-tier">Máximo</div>
+          <div class="pkg-num">200</div><div class="pkg-lbl">Números</div><div class="pkg-price">RD$ 40,000</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Checkout -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-top">
+        <div>
+          <h2 class="sheet-title">Suzuki Address 125</h2>
+          <p class="sheet-sub">Completa tu compra en Larifadel Pueblo RD</p>
+        </div>
+        <button type="button" class="x-btn" data-close="checkoutModal">×</button>
+      </div>
+
+      <form id="orderForm">
+        <div class="qty-box">
+          <div style="font-size:0.8rem;font-weight:800;letter-spacing:0.08em;color:#cbd5e1;">▤ CANTIDAD DE NÚMEROS (1 – 200)</div>
+          <div class="qty-row">
+            <button type="button" class="step-btn" id="btnMinus">−</button>
+            <input type="number" class="qty-display" id="qtyInput" min="1" max="200" value="2" />
+            <button type="button" class="step-btn" id="btnPlus">+</button>
+          </div>
+          <div class="info-callout">
+            ℹ Los números se asignarán automáticamente tras validar tu pago. ¡Mayor cantidad = más oportunidades de ganar!
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="buyerName">Nombre Completo *</label>
+          <input type="text" id="buyerName" required placeholder="Ej: Juan Pérez" />
+        </div>
+
+        <div class="field">
+          <label for="buyerPhone">Teléfono (WhatsApp) *</label>
+          <input type="tel" id="buyerPhone" required placeholder="809 555 5555" />
+          <small style="color:var(--muted);font-size:0.78rem;">Los 10 dígitos de tu número: con él verás tus números en el Verificador.</small>
+        </div>
+
+        <div class="field">
+          <label>Método de Pago * (haz clic para elegir cuenta)</label>
+          <div class="bank-grid" id="bankGrid">
+            <button type="button" class="bank-tile orbit-border" data-bank="Banco Popular" data-acct="849913843">
+              <span class="bank-badge" style="background:#0055a5;">BP</span>
+              <span><strong>Banco Popular</strong><br><small style="color:var(--muted);">Ahorro</small></span>
+            </button>
+            <button type="button" class="bank-tile orbit-border" data-bank="Banco BHD" data-acct="33118370014">
+              <span class="bank-badge" style="background:#0f766e;">BHD</span>
+              <span><strong>Banco BHD</strong><br><small style="color:var(--muted);">Ahorro</small></span>
+            </button>
+            <button type="button" class="bank-tile orbit-border" data-bank="Banreservas" data-acct="9608179302">
+              <span class="bank-badge" style="background:#0284c7;">BR</span>
+              <span><strong>Banreservas</strong><br><small style="color:var(--muted);">Ahorro</small></span>
+            </button>
+            <button type="button" class="bank-tile orbit-border" data-bank="Qik Banco Digital" data-acct="1008401701">
+              <span class="bank-badge" style="background:#2563eb;">QIK</span>
+              <span><strong>Qik Digital</strong><br><small style="color:var(--muted);">Ahorro</small></span>
+            </button>
+            <button type="button" class="bank-tile orbit-border" data-bank="Banfondesa" data-acct="1006235732" style="grid-column:1 / -1;">
+              <span class="bank-badge" style="background:#b45309;">BF</span>
+              <span><strong>Banfondesa</strong><br><small style="color:var(--muted);">Ahorro</small></span>
+            </button>
+          </div>
+          <div class="bank-detail" id="bankDetail">
+            <div>Titular: <strong>Luis Miguel Paredes Ramírez</strong><br>Cuenta: <strong id="bankAcctText">—</strong></div>
+            <button type="button" class="copy-mini" id="copyAcctBtn">Copiar</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="voucherFile">Comprobante de Pago *</label>
+          <label class="upload-box" for="voucherFile">
+            ☁
+            <strong id="uploadLabel">Haz clic para subir tu comprobante</strong>
+            <span style="font-size:0.78rem;">JPG, PNG o WEBP (máx. 5MB)</span>
+          </label>
+          <input type="file" id="voucherFile" accept="image/jpeg,image/png,image/webp" required style="display:none;" />
+        </div>
+
+        <label class="terms-box">
+          <input type="checkbox" id="termsCheck" required />
+          <span>
+            Acepto los <strong>Términos y Condiciones</strong> y confirmo que los datos proporcionados (nombre completo, apellido y número de teléfono/WhatsApp) son correctos y verídicos. Entiendo que estos datos serán utilizados para la asignación de números y notificación de resultados. <strong>Larifadel Pueblo RD</strong> no se hace responsable por datos ingresados incorrectamente.
+          </span>
+        </label>
+
+        <div class="total-box">
+          <div style="font-size:0.78rem;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;">Total a pagar</div>
+          <div class="total-num" id="totalText">RD$ 400.00</div>
+        </div>
+
+        <button type="submit" class="confirm-btn" id="btnSubmit">✓ CONFIRMAR COMPRA</button>
+        <div class="feedback" id="feedback"></div>
+        <p style="text-align:center;color:var(--muted);font-size:0.8rem;margin:12px 0 0;">
+          ℹ Validamos tu pago entre 1 y 24 horas. Al aprobarse, verás tus números en el Verificador.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Verificador -->
+  <div class="modal" id="verifyModal" aria-hidden="true">
+    <div class="sheet" style="max-width:460px;">
+      <div class="sheet-top">
+        <div>
+          <h2 class="sheet-title">Verificador — Larifadel Pueblo RD</h2>
+          <p class="sheet-sub">Consulta el estado de tus boletos</p>
+        </div>
+        <button type="button" class="x-btn" data-close="verifyModal">×</button>
+      </div>
+      <div class="field">
+        <label for="verifyPhone">Teléfono usado en tu pedido</label>
+        <input type="tel" id="verifyPhone" placeholder="809 555 5555" />
+      </div>
+      <button type="button" class="confirm-btn" id="btnVerifySearch" style="padding:12px;">Verificar estado</button>
+      <div id="verifyOut" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/18093987187?s=p" target="_blank" rel="noopener" aria-label="Soporte WhatsApp">💬</a>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, doc, onSnapshot,
+      query, where, getDocs, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+  </script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, doc, onSnapshot,
+      query, where, getDocs, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyARZ0K-mTWiKYEGo4RYtcsEq2GHLHsr0ek",
+      authDomain: "larifadelpueblord.firebaseapp.com",
+      projectId: "larifadelpueblord",
+      storageBucket: "larifadelpueblord.firebasestorage.app",
+      messagingSenderId: "10696032441",
+      appId: "1:10696032441:web:b977780e91fec7e3fd9b68",
+      measurementId: "G-LVXD87X47E"
+    };
+
+    const RAFFLE_TITLE = "Suzuki Address 125";
+    const RAFFLE_SEED = "LARIFADEL-PUEBLO-RD-SUZUKI-ADDRESS-125-200";
+    const UNIT_PRICE = 200;
+    const MIN_QTY = 1;
+    const MAX_QTY = 200;
+
+    // Generador automático determinista de 10 combinaciones (no cambia al refrescar)
+    function generateBlessedCodes(seed, count = 10) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seed.length; i += 1) {
+        h ^= seed.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      const used = new Set();
+      const out = [];
+      while (out.length < count) {
+        h = (Math.imul(h ^ (h >>> 15), 2246822519) + 0x9e3779b9) >>> 0;
+        const num = String(h % 1000).padStart(3, "0");
+        if (!used.has(num)) {
+          used.add(num);
+          out.push(num);
+        }
+      }
+      return out;
+    }
+
+    const blessedAccordion = document.getElementById("blessedAccordion");
+    const blessedToggle = document.getElementById("blessedToggle");
+    blessedToggle.addEventListener("click", () => {
+      const isOpen = blessedAccordion.classList.toggle("open");
+      blessedToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    function renderBlessedNumbers(list) {
+      const items = (Array.isArray(list) && list.length ? list : generateBlessedCodes(RAFFLE_SEED, 10)).slice(0, 10);
+      document.getElementById("blessedGrid").innerHTML = items.map((num) => `
+        <div class="blessed-chip orbit-border gold-orbit">
+          <strong>${String(num)}</strong>
+          <small>RD$ 1,000</small>
+        </div>
+      `).join("");
+    }
+    renderBlessedNumbers();
+
+    const app = initializeApp(firebaseConfig);
+    try { getAnalytics(app); } catch (_) {}
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+    signInAnonymously(auth).catch((err) => console.error("Auth:", err));
+
+    const openModal = (id) => {
+      const el = document.getElementById(id);
+      el.classList.add("open");
+      el.setAttribute("aria-hidden", "false");
+    };
+    const closeModal = (id) => {
+      const el = document.getElementById(id);
+      el.classList.remove("open");
+      el.setAttribute("aria-hidden", "true");
+    };
+    document.querySelectorAll("[data-close]").forEach((btn) => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
+    document.querySelectorAll(".modal").forEach((m) => m.addEventListener("click", (e) => { if (e.target === m) closeModal(m.id); }));
+
+    document.getElementById("btnHome").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.getElementById("openPackages").addEventListener("click", () => openModal("packagesModal"));
+    document.getElementById("openCheckout").addEventListener("click", () => openModal("checkoutModal"));
+    document.getElementById("btnLastNumbers").addEventListener("click", () => { setQty(5); openModal("checkoutModal"); });
+    document.getElementById("openVerify").addEventListener("click", () => { openModal("verifyModal"); document.getElementById("verifyPhone").focus(); });
+
+    const qtyInput = document.getElementById("qtyInput");
+    const totalText = document.getElementById("totalText");
+    function setQty(v) {
+      let n = parseInt(v, 10);
+      if (Number.isNaN(n)) n = MIN_QTY;
+      n = Math.max(MIN_QTY, Math.min(MAX_QTY, n));
+      qtyInput.value = n;
+      totalText.textContent = `RD$ ${(n * UNIT_PRICE).toLocaleString("es-DO", { minimumFractionDigits: 2 })}`;
+    }
+    function bindHold(btn, delta) {
+      let timer = null, ticks = 0;
+      const stop = () => { clearTimeout(timer); timer = null; ticks = 0; };
+      const tick = () => {
+        ticks += 1;
+        const step = ticks > 18 ? 10 : ticks > 8 ? 5 : 1;
+        setQty(Number(qtyInput.value) + delta * step);
+        timer = setTimeout(tick, ticks > 18 ? 55 : ticks > 8 ? 85 : 140);
+      };
+      btn.addEventListener("contextmenu", (e) => e.preventDefault());
+      btn.addEventListener("pointerdown", (e) => { e.preventDefault(); stop(); setQty(Number(qtyInput.value) + delta); timer = setTimeout(tick, 250); });
+      ["pointerup", "pointerleave", "pointercancel", "blur"].forEach((ev) => btn.addEventListener(ev, stop));
+    }
+    bindHold(document.getElementById("btnMinus"), -1);
+    bindHold(document.getElementById("btnPlus"), 1);
+    qtyInput.addEventListener("input", () => setQty(qtyInput.value));
+    setQty(2);
+
+    document.querySelectorAll(".pkg-card").forEach((card) => {
+      card.addEventListener("click", () => { setQty(card.dataset.qty); closeModal("packagesModal"); openModal("checkoutModal"); });
+    });
+
+    let selectedBank = "", selectedAcct = "";
+    const bankDetail = document.getElementById("bankDetail");
+    const bankAcctText = document.getElementById("bankAcctText");
+    document.querySelectorAll(".bank-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        document.querySelectorAll(".bank-tile").forEach((t) => t.classList.remove("selected"));
+        tile.classList.add("selected");
+        selectedBank = tile.dataset.bank;
+        selectedAcct = tile.dataset.acct;
+        bankAcctText.textContent = `${selectedBank} · ${selectedAcct}`;
+        bankDetail.classList.add("show");
+      });
+    });
+    document.getElementById("copyAcctBtn").addEventListener("click", async () => {
+      if (!selectedAcct) return;
+      try {
+        await navigator.clipboard.writeText(selectedAcct);
+        const btn = document.getElementById("copyAcctBtn");
+        btn.textContent = "Copiado";
+        setTimeout(() => { btn.textContent = "Copiar"; }, 1400);
+      } catch (_) {}
+    });
+
+    const voucherInput = document.getElementById("voucherFile");
+    voucherInput.addEventListener("change", () => {
+      const f = voucherInput.files[0];
+      document.getElementById("uploadLabel").textContent = f ? f.name : "Haz clic para subir tu comprobante";
+    });
+
+    onSnapshot(doc(db, "configuracion", "rifa"), (snap) => {
+      if (!snap.exists()) return;
+      const data = snap.data();
+      const pct = Math.min(100, Math.max(0, Number(data.porcentajeVenta || 0)));
+      document.getElementById("pctText").textContent = `${pct}%`;
+      document.getElementById("pctBar").style.width = `${pct}%`;
+      document.getElementById("drawBadge").textContent = (pct >= 80 && data.fechaSorteo)
+        ? `📅 Fecha oficial del sorteo: ${data.fechaSorteo}`
+        : "⏳ Fecha pendiente de asignar";
+      if (Array.isArray(data.numerosBendecidos) && data.numerosBendecidos.length) {
+        renderBlessedNumbers(data.numerosBendecidos);
+      }
+    }, () => {});
+
+    const orderForm = document.getElementById("orderForm");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const feedback = document.getElementById("feedback");
+    const setFeedback = (type, msg) => { feedback.className = `feedback ${type}`; feedback.textContent = msg; };
+
+    orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const cantidad = Number(qtyInput.value);
+      const nombre = document.getElementById("buyerName").value.trim();
+      const telefono = document.getElementById("buyerPhone").value.trim();
+      const file = voucherInput.files[0];
+
+      if (!selectedBank) return setFeedback("err", "Haz clic para seleccionar la cuenta que deseas.");
+      if (!document.getElementById("termsCheck").checked) return setFeedback("err", "Debes aceptar los Términos y Condiciones.");
+      if (!file) return setFeedback("err", "Adjunta la imagen de tu comprobante.");
+
+      btnSubmit.disabled = true;
+      setFeedback("ok", "Subiendo comprobante y registrando pedido...");
+
+      try {
+        const cleanName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+        const storageRef = ref(storage, `vouchers/${cleanName}`);
+        await uploadBytes(storageRef, file);
+        const voucherUrl = await getDownloadURL(storageRef);
+
+        const docRef = await addDoc(collection(db, "pedidos"), {
+          rifa: RAFFLE_TITLE,
+          nombre,
+          telefono,
+          banco: selectedBank,
+          cantidadBoletos: cantidad,
+          precioUnitario: UNIT_PRICE,
+          totalRD: cantidad * UNIT_PRICE,
+          voucherUrl,
+          estado: "pendiente_aprobacion",
+          titularCuenta: "Luis Miguel Paredes Ramírez",
+          tipoCuenta: "Ahorro",
+          creadoEn: serverTimestamp()
+        });
+
+        setFeedback("ok", `Pedido registrado (${cantidad} boletos). Código: ${docRef.id}. Estado: pendiente_aprobacion.`);
+        orderForm.reset();
+        selectedBank = ""; selectedAcct = "";
+        bankDetail.classList.remove("show");
+        document.querySelectorAll(".bank-tile").forEach((t) => t.classList.remove("selected"));
+        document.getElementById("uploadLabel").textContent = "Haz clic para subir tu comprobante";
+        setQty(2);
+      } catch (err) {
+        console.error(err);
+        setFeedback("err", "No se pudo enviar el pedido. Revisa tu conexión o reglas de Firebase.");
+      } finally {
+        btnSubmit.disabled = false;
+      }
+    });
+
+    const verifyOut = document.getElementById("verifyOut");
+    const isApprovedEstado = (estado = "") =>
+      ["aprobado", "aprobados", "activo", "activos", "confirmado", "confirmados"].includes(String(estado).trim().toLowerCase());
+
+    document.getElementById("btnVerifySearch").addEventListener("click", async () => {
+      const phone = document.getElementById("verifyPhone").value.trim();
+      if (!phone) {
+        verifyOut.innerHTML = `<div class="verify-banner empty">Escribe el teléfono con el que hiciste el pedido.</div>`;
+        return;
+      }
+      verifyOut.innerHTML = `<div style="padding:8px 0;color:var(--muted);">Buscando...</div>`;
+      try {
+        const snap = await getDocs(query(collection(db, "pedidos"), where("telefono", "==", phone)));
+        if (snap.empty) {
+          verifyOut.innerHTML = `<div class="verify-banner empty">No hay boletos asociados a este número de teléfono.</div>`;
+          return;
+        }
+        let activeTickets = 0, pendingTickets = 0;
+        const rows = [];
+        snap.docs.forEach((d) => {
+          const item = d.data();
+          const qty = Number(item.cantidadBoletos || 0);
+          const approved = isApprovedEstado(item.estado);
+          if (approved) activeTickets += qty; else pendingTickets += qty;
+          rows.push(
+            `<div style="margin-bottom:8px;padding:10px;border-radius:12px;background:#0b0f19;border:1px solid var(--line);">• <strong>${qty}</strong> boletos (RD$ ${Number(item.totalRD || qty * UNIT_PRICE).toLocaleString("es-DO")}) — <strong style="color:${approved ? "#4ade80" : "#fde047"};">${approved ? "Activo" : "Pendiente de aprobación"}</strong></div>`
+          );
+        });
+        const banners = [];
+        if (activeTickets > 0) banners.push(`<div class="verify-banner active">Tienes ${activeTickets} boletos activos.</div>`);
+        if (pendingTickets > 0) banners.push(`<div class="verify-banner pending">Este número de teléfono tiene ${pendingTickets} boletos pendientes de aprobación.</div>`);
+        verifyOut.innerHTML = banners.join("") + rows.join("");
+      } catch (err) {
+        console.error(err);
+        verifyOut.innerHTML = `<div class="verify-banner empty">Error consultando pedidos.</div>`;
+      }
+    });
+  </script>
+</body>
+</html>
