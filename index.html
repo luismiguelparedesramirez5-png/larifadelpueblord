@@ -557,18 +557,19 @@
       <div class="trust-item"><span class="trust-dot"></span>Soporte oficial WhatsApp</div>
     </div>
 
+    <!-- ÚNICA RIFA VISIBLE PARA EL PÚBLICO -->
     <main class="main-card orbit-border">
       <div class="hero-media">
         <img id="heroImg" src="./suzuki-address-125.jpg" alt="Suzuki Address 125 — Larifadel Pueblo RD" />
         <div class="offer-stamp">
           <small>Por tan solo</small>
-          <strong>200 Pesitos</strong>
+          <strong id="offerStampPrice">200 Pesitos</strong>
         </div>
         <span class="premium-stamp" id="raffleBadge">Edición Oficial</span>
       </div>
 
       <h1 class="raffle-title" id="raffleTitleView">Suzuki Address 125 × RD$ 200</h1>
-      <p class="raffle-sub">Compra desde 1 boleto · Fecha oficial al alcanzar el 80%</p>
+      <p class="raffle-sub" id="raffleSubtitleView">Compra desde 1 boleto · Fecha oficial al alcanzar el 80%</p>
 
       <div class="date-pill orbit-border gold-orbit" id="drawBadge">⏳ Fecha pendiente de asignar</div>
 
@@ -808,7 +809,7 @@
       </div>
       <div class="legal-copy">
         <h3>1. Elegibilidad y Dinámica</h3>
-        <p>Participación válida para mayores de 18 años. Cada boleto tiene un valor de RD$ 200. La fecha oficial del sorteo se habilita al alcanzar el 80% de venta.</p>
+        <p>Participación válida para mayores de 18 años. Cada boleto tiene el valor indicado en la rifa activa. La fecha oficial del sorteo se habilita al alcanzar el 80% de venta.</p>
         <h3>2. Validación de Comprobantes</h3>
         <p>Los pedidos permanecen en estado pendiente hasta que el equipo administrativo confirme la acreditación bancaria en un plazo estimado de 1 a 24 horas.</p>
         <h3>3. Privacidad y Datos</h3>
@@ -842,13 +843,40 @@
       gestionarPedido: "https://gestionarpedido-ee2stompua-ue.a.run.app"
     };
 
+    // Catálogo interno para futuras rifas: solo se muestra la activa en pantalla.
+    const RIFAS_CATALOGO = {
+      rifa_1: {
+        titulo: "Suzuki Address 125",
+        etiqueta: "Edición Oficial",
+        imagen: "./suzuki-address-125.jpg",
+        precioUnitario: 200,
+        totalBoletos: 1000,
+        subtitulo: "Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
+      },
+      rifa_2: {
+        titulo: "Próxima Rifa #2",
+        etiqueta: "Edición Especial",
+        imagen: "./suzuki-address-125.jpg",
+        precioUnitario: 200,
+        totalBoletos: 1000,
+        subtitulo: "Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
+      },
+      rifa_3: {
+        titulo: "Próxima Rifa #3",
+        etiqueta: "Edición Especial",
+        imagen: "./suzuki-address-125.jpg",
+        precioUnitario: 200,
+        totalBoletos: 1000,
+        subtitulo: "Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
+      }
+    };
+
     const DEFAULT_RIFA_ID = "rifa_1";
-    const DEFAULT_UNIT_PRICE = 200;
     const MIN_QTY = 1;
     const MAX_QTY = 200;
-    const MAX_POOL = 1000;
 
-    let currentUnitPrice = DEFAULT_UNIT_PRICE;
+    let currentUnitPrice = RIFAS_CATALOGO[DEFAULT_RIFA_ID].precioUnitario;
+    let currentMaxPool = RIFAS_CATALOGO[DEFAULT_RIFA_ID].totalBoletos;
 
     function sanitizeRifaId(raw) {
       const clean = String(raw ?? "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
@@ -974,22 +1002,30 @@
       totalText.textContent = `RD$ ${(n * currentUnitPrice).toLocaleString("es-DO", { minimumFractionDigits: 2 })}`;
     }
 
-    function applyRifaMeta(data = {}) {
-      const title = String(data.titulo || "Suzuki Address 125");
-      const badge = String(data.etiqueta || "Edición Oficial");
-      const img = String(data.imagen || "./suzuki-address-125.jpg");
-      const price = Math.max(1, Number(data.precioUnitario || DEFAULT_UNIT_PRICE));
+    function applyRifaMeta(rifaId, data = {}) {
+      const preset = RIFAS_CATALOGO[rifaId] || RIFAS_CATALOGO[DEFAULT_RIFA_ID];
+      const title = String(data.titulo || preset.titulo);
+      const badge = String(data.etiqueta || preset.etiqueta);
+      const img = String(data.imagen || preset.imagen);
+      const subtitle = String(data.subtitulo || preset.subtitulo);
+      const price = Math.max(1, Number(data.precioUnitario || preset.precioUnitario));
+      const pool = Math.max(10, Number(data.totalBoletos || preset.totalBoletos));
 
       currentUnitPrice = price;
+      currentMaxPool = pool;
+
       document.getElementById("unitPriceView").textContent = String(price);
+      document.getElementById("offerStampPrice").textContent = `${price} Pesitos`;
       document.getElementById("raffleBadge").textContent = badge;
       document.getElementById("raffleTitleView").textContent = `${title} × RD$ ${price}`;
+      document.getElementById("raffleSubtitleView").textContent = subtitle;
       document.getElementById("pkgModalTitle").textContent = `${title} — Paquetes`;
       document.getElementById("checkoutTitle").textContent = title;
       document.getElementById("checkoutSubtitle").textContent = "Completa tu compra en Larifadel Pueblo RD";
       document.getElementById("verifySubtitle").textContent = "Consulta por teléfono o código de confirmación";
       document.getElementById("heroImg").src = img;
       document.getElementById("heroImg").alt = `${title} — Larifadel Pueblo RD`;
+
       updatePackagePrices(price);
       setQty(qtyInput.value);
     }
@@ -1001,13 +1037,13 @@
         unsubscribeRifa = null;
       }
 
-      applyRifaMeta({});
+      applyRifaMeta(currentRifaId, {});
       renderBlessedNumbers([], [], null, currentRifaId);
 
       unsubscribeRifa = onSnapshot(doc(db, "rifas", currentRifaId), (snap) => {
         if (!snap.exists()) return;
         const data = snap.data() || {};
-        applyRifaMeta(data);
+        applyRifaMeta(currentRifaId, data);
 
         const pct = Math.min(100, Math.max(0, Number(data.porcentajeVenta || 0)));
         document.getElementById("pctText").textContent = `${pct}%`;
@@ -1165,7 +1201,7 @@
       for (const b of extraBlocked) taken.add(String(b));
 
       const chosen = [];
-      for (let i = 1; i <= MAX_POOL && chosen.length < cantidad; i += 1) {
+      for (let i = 1; i <= currentMaxPool && chosen.length < cantidad; i += 1) {
         const padded = String(i).padStart(3, "0");
         const plain = String(i);
         if (!taken.has(padded) && !taken.has(plain)) {
