@@ -176,6 +176,18 @@
 
     .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
+    .raffle-select {
+      height: 40px;
+      padding: 0 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      background: var(--panel-2);
+      color: #fef08a;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
     .icon-btn {
       width: 40px; height: 40px; border-radius: 12px;
       border: 1px solid var(--line); background: var(--panel-2); color: #fff;
@@ -276,7 +288,6 @@
       color: #fde047; font-size: 0.92rem; font-weight: 800; text-align: center;
     }
 
-    /* Acordeón de Números Bendecidos con contador elegante */
     .blessed-accordion {
       margin-top: 16px;
       border-radius: 22px;
@@ -547,6 +558,13 @@
         <span>Pueblo RD</span>
       </div>
       <div class="top-actions">
+        <select class="raffle-select mono" id="raffleSelector" aria-label="Seleccionar rifa activa">
+          <option value="rifa_1">Rifa #1</option>
+          <option value="rifa_2">Rifa #2</option>
+          <option value="rifa_3">Rifa #3</option>
+          <option value="rifa_4">Rifa #4</option>
+          <option value="rifa_5">Rifa #5</option>
+        </select>
         <button type="button" class="icon-btn" id="btnHome" title="Inicio" aria-label="Ir al inicio">⌂</button>
         <button type="button" class="verify-pill" id="openVerify">🛡 Verificador</button>
       </div>
@@ -560,15 +578,15 @@
 
     <main class="main-card orbit-border">
       <div class="hero-media">
-        <img src="./suzuki-address-125.jpg" alt="Suzuki Address 125 — Larifadel Pueblo RD" />
+        <img id="heroImg" src="./suzuki-address-125.jpg" alt="Suzuki Address 125 — Larifadel Pueblo RD" />
         <div class="offer-stamp">
           <small>Por tan solo</small>
           <strong>200 Pesitos</strong>
         </div>
-        <span class="premium-stamp">Edición Oficial</span>
+        <span class="premium-stamp" id="raffleBadge">Edición Oficial · Rifa #1</span>
       </div>
 
-      <h1 class="raffle-title">Suzuki Address 125 × RD$ 200</h1>
+      <h1 class="raffle-title" id="raffleTitleView">Suzuki Address 125 × RD$ 200</h1>
       <p class="raffle-sub">Compra desde 1 boleto · Fecha oficial al alcanzar el 80%</p>
 
       <div class="date-pill orbit-border gold-orbit" id="drawBadge">⏳ Fecha pendiente de asignar</div>
@@ -643,7 +661,7 @@
     <div class="sheet">
       <div class="sheet-top">
         <div>
-          <h2 class="sheet-title">Suzuki Address 125 — Paquetes</h2>
+          <h2 class="sheet-title" id="pkgModalTitle">Suzuki Address 125 — Paquetes</h2>
           <p class="sheet-sub">Elige tu paquete de números (RD$ 200 c/u)</p>
         </div>
         <button type="button" class="x-btn" data-close="packagesModal" aria-label="Cerrar">×</button>
@@ -684,8 +702,8 @@
     <div class="sheet">
       <div class="sheet-top">
         <div>
-          <h2 class="sheet-title">Suzuki Address 125</h2>
-          <p class="sheet-sub">Completa tu compra en Larifadel Pueblo RD</p>
+          <h2 class="sheet-title" id="checkoutTitle">Suzuki Address 125</h2>
+          <p class="sheet-sub" id="checkoutSubtitle">Completa tu compra en Larifadel Pueblo RD · Rifa #1</p>
         </div>
         <button type="button" class="x-btn" data-close="checkoutModal" aria-label="Cerrar">×</button>
       </div>
@@ -699,7 +717,7 @@
             <button type="button" class="step-btn" id="btnPlus" aria-label="Sumar boleto">+</button>
           </div>
           <div class="info-callout">
-            ℹ Los números se asignan tras validar tu comprobante. Guarda tu código de pedido para consultarlo en el Verificador.
+            ℹ Los números libres se asignan automáticamente al validar tu pedido. Guarda tu código de confirmación para consultarlo en el Verificador.
           </div>
         </div>
 
@@ -784,13 +802,13 @@
       <div class="sheet-top">
         <div>
           <h2 class="sheet-title">Verificador — Larifadel Pueblo RD</h2>
-          <p class="sheet-sub">Consulta el estado de tus boletos</p>
+          <p class="sheet-sub" id="verifySubtitle">Consulta por teléfono o código de confirmación · Rifa #1</p>
         </div>
         <button type="button" class="x-btn" data-close="verifyModal" aria-label="Cerrar">×</button>
       </div>
       <div class="field">
-        <label for="verifyPhone">Teléfono usado en tu pedido</label>
-        <input type="tel" id="verifyPhone" placeholder="809 555 5555" />
+        <label for="verifyPhone">Teléfono (10 dígitos) o código RDP-...</label>
+        <input type="text" id="verifyPhone" placeholder="809 555 5555 o RDP-RIFA-9X4K2M" />
       </div>
       <button type="button" class="confirm-btn" id="btnVerifySearch" style="padding:12px;">Verificar estado</button>
       <div id="verifyOut" style="margin-top:14px;"></div>
@@ -837,12 +855,33 @@
       measurementId: "G-LVXD87X47E"
     };
 
-    const FUNCTIONS_BASE_URL = "https://us-central1-larifadelpueblord.cloudfunctions.net";
-    const RAFFLE_TITLE = "Suzuki Address 125";
-    const RAFFLE_SEED = "LARIFADEL-PUEBLO-RD-SUZUKI-ADDRESS-125-200";
+    const ENDPOINTS = {
+      crearPedido: "https://crearpedido-ee2stompua-ue.a.run.app",
+      verificarBoletos: "https://verificarboletos-ee2stompua-ue.a.run.app",
+      gestionarPedido: "https://gestionarpedido-ee2stompua-ue.a.run.app"
+    };
+
+    const RAFFLES_META = {
+      rifa_1: { label: "Rifa #1", title: "Suzuki Address 125", img: "./suzuki-address-125.jpg" },
+      rifa_2: { label: "Rifa #2", title: "Sorteo Especial #2", img: "./suzuki-address-125.jpg" },
+      rifa_3: { label: "Rifa #3", title: "Sorteo Especial #3", img: "./suzuki-address-125.jpg" },
+      rifa_4: { label: "Rifa #4", title: "Sorteo Especial #4", img: "./suzuki-address-125.jpg" },
+      rifa_5: { label: "Rifa #5", title: "Sorteo Especial #5", img: "./suzuki-address-125.jpg" }
+    };
+
     const UNIT_PRICE = 200;
     const MIN_QTY = 1;
     const MAX_QTY = 200;
+    const MAX_POOL = 1000;
+
+    function getInitialRifaId() {
+      const param = new URLSearchParams(window.location.search).get("rifa") || "";
+      const clean = param.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+      return RAFFLES_META[clean] ? clean : "rifa_1";
+    }
+
+    let currentRifaId = getInitialRifaId();
+    let unsubscribeRifa = null;
 
     document.getElementById("yearNow").textContent = String(Math.max(2026, new Date().getFullYear()));
 
@@ -883,8 +922,8 @@
       blessedToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-    function renderBlessedNumbers(list, claimedList = [], explicitRemaining = null) {
-      const items = (Array.isArray(list) && list.length ? list : generateBlessedCodes(RAFFLE_SEED, 10)).slice(0, 10);
+    function renderBlessedNumbers(list, claimedList = [], explicitRemaining = null, seed = currentRifaId) {
+      const items = (Array.isArray(list) && list.length ? list : generateBlessedCodes(`LARIFADEL-PUEBLO-RD-${seed}`, 10)).slice(0, 10);
       const claimedSet = new Set((Array.isArray(claimedList) ? claimedList : []).map((n) => String(n)));
 
       let remainingCount = items.filter((n) => !claimedSet.has(String(n))).length;
@@ -914,11 +953,67 @@
         `;
       }).join("");
     }
-    renderBlessedNumbers();
 
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
     const db = getFirestore(app);
+
+    const raffleSelector = document.getElementById("raffleSelector");
+
+    function applyRifaMeta(rifaId, customTitle = "") {
+      const meta = RAFFLES_META[rifaId] || RAFFLES_META.rifa_1;
+      const title = customTitle || meta.title;
+      document.getElementById("raffleBadge").textContent = `Edición Oficial · ${meta.label}`;
+      document.getElementById("raffleTitleView").textContent = `${title} × RD$ ${UNIT_PRICE}`;
+      document.getElementById("pkgModalTitle").textContent = `${title} — Paquetes`;
+      document.getElementById("checkoutTitle").textContent = title;
+      document.getElementById("checkoutSubtitle").textContent = `Completa tu compra en Larifadel Pueblo RD · ${meta.label}`;
+      document.getElementById("verifySubtitle").textContent = `Consulta por teléfono o código de confirmación · ${meta.label}`;
+      document.getElementById("heroImg").src = meta.img;
+      document.getElementById("heroImg").alt = `${title} — Larifadel Pueblo RD`;
+    }
+
+    function subscribeToRifa(rifaId) {
+      if (unsubscribeRifa) {
+        unsubscribeRifa();
+        unsubscribeRifa = null;
+      }
+
+      document.getElementById("pctText").textContent = "0%";
+      document.getElementById("pctBar").style.width = "0%";
+      document.getElementById("drawBadge").textContent = "⏳ Fecha pendiente de asignar";
+      applyRifaMeta(rifaId);
+      renderBlessedNumbers([], [], null, rifaId);
+
+      unsubscribeRifa = onSnapshot(doc(db, "rifas", rifaId), (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data() || {};
+        if (data.titulo) applyRifaMeta(rifaId, String(data.titulo));
+
+        const pct = Math.min(100, Math.max(0, Number(data.porcentajeVenta || 0)));
+        document.getElementById("pctText").textContent = `${pct}%`;
+        document.getElementById("pctBar").style.width = `${pct}%`;
+        document.getElementById("drawBadge").textContent = (pct >= 80 && data.fechaSorteo)
+          ? `📅 Fecha oficial del sorteo: ${String(data.fechaSorteo)}`
+          : "⏳ Fecha pendiente de asignar";
+
+        const claimed = data.bendecidosAgotados || data.numerosBendecidosAgotados || [];
+        const explicitRemaining = typeof data.bendecidosDisponibles === "number" ? data.bendecidosDisponibles : null;
+        renderBlessedNumbers(data.numerosBendecidos, claimed, explicitRemaining, rifaId);
+      }, () => {});
+    }
+
+    raffleSelector.value = currentRifaId;
+    subscribeToRifa(currentRifaId);
+
+    raffleSelector.addEventListener("change", () => {
+      currentRifaId = raffleSelector.value;
+      const url = new URL(window.location.href);
+      url.searchParams.set("rifa", currentRifaId);
+      window.history.replaceState({}, "", url.toString());
+      document.getElementById("verifyOut").innerHTML = "";
+      subscribeToRifa(currentRifaId);
+    });
 
     const openModal = (id) => {
       const el = document.getElementById(id);
@@ -1019,21 +1114,6 @@
       document.getElementById("uploadLabel").textContent = f ? f.name : "Haz clic para subir tu comprobante";
     });
 
-    onSnapshot(doc(db, "configuracion", "rifa"), (snap) => {
-      if (!snap.exists()) return;
-      const data = snap.data();
-      const pct = Math.min(100, Math.max(0, Number(data.porcentajeVenta || 0)));
-      document.getElementById("pctText").textContent = `${pct}%`;
-      document.getElementById("pctBar").style.width = `${pct}%`;
-      document.getElementById("drawBadge").textContent = (pct >= 80 && data.fechaSorteo)
-        ? `📅 Fecha oficial del sorteo: ${String(data.fechaSorteo)}`
-        : "⏳ Fecha pendiente de asignar";
-
-      const claimed = data.bendecidosAgotados || data.numerosBendecidosAgotados || [];
-      const explicitRemaining = typeof data.bendecidosDisponibles === "number" ? data.bendecidosDisponibles : null;
-      renderBlessedNumbers(data.numerosBendecidos, claimed, explicitRemaining);
-    }, () => {});
-
     const orderForm = document.getElementById("orderForm");
     const btnSubmit = document.getElementById("btnSubmit");
     const feedback = document.getElementById("feedback");
@@ -1046,6 +1126,47 @@
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
+    }
+
+    async function fetchTakenNumbers(rifaId) {
+      const taken = new Set();
+      try {
+        const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(rifaId)}`);
+        const data = await res.json();
+        const ocupados = Array.isArray(data.ocupados) ? data.ocupados : [];
+        for (const item of ocupados) {
+          const raw = String(item.numero || "").trim();
+          if (!raw) continue;
+          taken.add(raw);
+          const asNum = Number(raw);
+          if (Number.isFinite(asNum)) {
+            taken.add(String(asNum));
+            taken.add(String(asNum).padStart(3, "0"));
+          }
+        }
+      } catch (_) {}
+      return taken;
+    }
+
+    async function pickFreeNumbers(rifaId, cantidad, extraBlocked = new Set()) {
+      const taken = await fetchTakenNumbers(rifaId);
+      for (const b of extraBlocked) taken.add(String(b));
+
+      const chosen = [];
+      for (let i = 1; i <= MAX_POOL && chosen.length < cantidad; i += 1) {
+        const padded = String(i).padStart(3, "0");
+        const plain = String(i);
+        if (!taken.has(padded) && !taken.has(plain)) {
+          chosen.push(padded);
+          taken.add(padded);
+          taken.add(plain);
+        }
+      }
+
+      if (chosen.length < cantidad) {
+        throw new Error(`No hay suficientes boletos disponibles en ${rifaId}.`);
+      }
+      return chosen;
     }
 
     orderForm.addEventListener("submit", async (e) => {
@@ -1068,28 +1189,46 @@
       }
 
       btnSubmit.disabled = true;
-      setFeedback("ok", "Enviando comprobante de forma segura...");
+      setFeedback("ok", "Reservando boletos libres y enviando comprobante...");
 
       try {
         const voucherBase64 = await fileToBase64(file);
-        const res = await fetch(`${FUNCTIONS_BASE_URL}/crearPedido`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            rifa: RAFFLE_TITLE,
-            nombre,
-            telefono,
-            banco: selectedBank,
-            cantidadBoletos: cantidad,
-            mimeType: file.type,
-            fileName: file.name,
-            voucherBase64
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Error al registrar el pedido.");
+        const blockedInAttempt = new Set();
+        let data = null;
+        let lastError = null;
 
-        setFeedback("ok", `Pedido registrado (${cantidad} boletos). Código: ${data.id}. Estado: pendiente_aprobacion.`);
+        for (let attempt = 0; attempt < 4; attempt += 1) {
+          const numeros = await pickFreeNumbers(currentRifaId, cantidad, blockedInAttempt);
+          const res = await fetch(ENDPOINTS.crearPedido, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              rifaId: currentRifaId,
+              nombre,
+              telefono,
+              banco: selectedBank,
+              numeros,
+              precioUnitario: UNIT_PRICE,
+              mimeType: file.type,
+              fileName: file.name,
+              voucherBase64
+            })
+          });
+          const body = await res.json();
+          if (res.ok && body.ok !== false) {
+            data = body;
+            lastError = null;
+            break;
+          }
+          lastError = new Error(body.error || "Error al registrar el pedido.");
+          if (!/no está disponible/i.test(lastError.message)) break;
+          for (const n of numeros) blockedInAttempt.add(n);
+        }
+
+        if (lastError || !data) throw lastError || new Error("No se pudo registrar el pedido.");
+
+        const codigo = data.codigoConfirmacion || data.pedidoId || "PENDIENTE";
+        setFeedback("ok", `Pedido registrado (${cantidad} boletos) en ${currentRifaId}. Código único: ${codigo}. Estado: ${data.estado || "pendiente_aprobacion"}.`);
         orderForm.reset();
         selectedBank = ""; selectedAcct = "";
         bankDetail.classList.remove("show");
@@ -1107,33 +1246,46 @@
 
     const verifyOut = document.getElementById("verifyOut");
     document.getElementById("btnVerifySearch").addEventListener("click", async () => {
-      const phone = normalizePhone(document.getElementById("verifyPhone").value);
-      if (phone.length < 10) {
-        verifyOut.innerHTML = `<div class="verify-banner empty">Escribe el teléfono (10 dígitos) con el que hiciste el pedido.</div>`;
+      const rawQuery = document.getElementById("verifyPhone").value.trim();
+      const phone = normalizePhone(rawQuery);
+      const isCode = /^RDP-/i.test(rawQuery);
+
+      if (!isCode && phone.length < 10) {
+        verifyOut.innerHTML = `<div class="verify-banner empty">Escribe el teléfono (10 dígitos) o el código RDP-... con el que hiciste el pedido.</div>`;
         return;
       }
-      verifyOut.innerHTML = `<div style="padding:8px 0;color:var(--muted);">Buscando...</div>`;
+      verifyOut.innerHTML = `<div style="padding:8px 0;color:var(--muted);">Buscando en ${escapeHTML(currentRifaId)}...</div>`;
       try {
-        const res = await fetch(`${FUNCTIONS_BASE_URL}/verificarBoletos?telefono=${encodeURIComponent(phone)}`);
+        const param = isCode
+          ? `codigo=${encodeURIComponent(rawQuery.toUpperCase())}`
+          : `telefono=${encodeURIComponent(phone)}`;
+        const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(currentRifaId)}&${param}`);
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Error consultando pedidos.");
+        if (!res.ok || data.ok === false) throw new Error(data.error || "Error consultando pedidos.");
 
         const items = Array.isArray(data.pedidos) ? data.pedidos : [];
         if (!items.length) {
-          verifyOut.innerHTML = `<div class="verify-banner empty">No hay boletos asociados a este número de teléfono.</div>`;
+          verifyOut.innerHTML = `<div class="verify-banner empty">No hay boletos asociados en ${escapeHTML(currentRifaId)}.</div>`;
           return;
         }
         let activeTickets = 0, pendingTickets = 0;
         const rows = items.map((item) => {
-          const qty = Math.max(0, Number(item.cantidadBoletos || 0));
-          const total = Math.max(0, Number(item.totalRD || qty * UNIT_PRICE));
-          const approved = Boolean(item.aprobado);
-          if (approved) activeTickets += qty; else pendingTickets += qty;
-          return `<div style="margin-bottom:8px;padding:10px;border-radius:12px;background:#090d16;border:1px solid var(--line);">• <strong class="mono">${qty}</strong> boletos (<span class="mono">RD$ ${total.toLocaleString("es-DO")}</span>) — <strong style="color:${approved ? "#4ade80" : "#fde047"};">${approved ? "Activo" : "Pendiente de aprobación"}</strong></div>`;
+          const qty = Math.max(0, Number(item.cantidad || (Array.isArray(item.numeros) ? item.numeros.length : 0)));
+          const total = Math.max(0, Number(item.total || qty * UNIT_PRICE));
+          const estado = String(item.estado || "pendiente_aprobacion");
+          const approved = estado === "aprobado";
+          if (approved) activeTickets += qty; else if (estado === "pendiente_aprobacion") pendingTickets += qty;
+          return `
+            <div style="margin-bottom:8px;padding:10px;border-radius:12px;background:#090d16;border:1px solid var(--line);">
+              • Código: <strong class="mono">${escapeHTML(item.codigoConfirmacion || item.pedidoId || "")}</strong> ·
+              <strong class="mono">${qty}</strong> boletos (<span class="mono">RD$ ${total.toLocaleString("es-DO")}</span>) —
+              <strong style="color:${approved ? "#4ade80" : estado === "denegado" ? "#f87171" : "#fde047"};">${escapeHTML(estado)}</strong>
+            </div>
+          `;
         });
         const banners = [];
-        if (activeTickets > 0) banners.push(`<div class="verify-banner active">Tienes ${activeTickets} boletos activos.</div>`);
-        if (pendingTickets > 0) banners.push(`<div class="verify-banner pending">Este número tiene ${pendingTickets} boletos pendientes de aprobación.</div>`);
+        if (activeTickets > 0) banners.push(`<div class="verify-banner active">Tienes ${activeTickets} boletos activos en ${escapeHTML(currentRifaId)}.</div>`);
+        if (pendingTickets > 0) banners.push(`<div class="verify-banner pending">Tienes ${pendingTickets} boletos pendientes de aprobación en ${escapeHTML(currentRifaId)}.</div>`);
         verifyOut.innerHTML = banners.join("") + rows.join("");
       } catch (err) {
         console.error(err);
