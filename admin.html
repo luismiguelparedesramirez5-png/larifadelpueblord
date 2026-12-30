@@ -3,71 +3,182 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bóveda Prime — Panel Admin</title>
+  <meta name="theme-color" content="#05070e" />
+  <title>Panel Admin — Bóveda Prime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#070b14; --panel:#10182b; --line:rgba(148,163,184,.2); --text:#f8fafc; --muted:#94a3b8; --gold:#facc15; --ok:#22c55e; --bad:#ef4444; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:18px; }
-    .wrap { max-width:1050px; margin:0 auto; }
-    .top { display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-bottom:16px; }
-    .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:14px; }
-    .row { display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
-    label { display:block; font-size:.8rem; color:var(--muted); margin-bottom:4px; }
-    input, select, button { border-radius:10px; border:1px solid var(--line); padding:10px 12px; font-size:.92rem; }
-    input, select { background:#090f1d; color:var(--text); }
-    button { cursor:pointer; font-weight:700; background:#2563eb; color:#fff; border:none; }
-    .btn-ok { background:var(--ok); color:#052e16; }
-    .btn-bad { background:var(--bad); color:#fff; }
-    .btn-ghost { background:#1e293b; color:var(--text); }
-    table { width:100%; border-collapse:collapse; font-size:.88rem; }
-    th, td { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    .pill { display:inline-block; padding:3px 8px; border-radius:999px; font-size:.76rem; font-weight:700; background:#1e293b; }
-    .pill.aprobado { background:rgba(34,197,94,.2); color:#86efac; }
-    .pill.denegado { background:rgba(239,68,68,.2); color:#fca5a5; }
-    .pill.pendiente, .pill.pendiente_aprobacion { background:rgba(250,204,21,.2); color:#fde047; }
-    .msg { margin-top:10px; font-size:.88rem; color:#fde047; }
-    a { color:#7dd3fc; }
+    :root {
+      --bg: #05070e;
+      --panel: #0c1222;
+      --panel-2: #131c33;
+      --text: #f8fafc;
+      --muted: #9fb0cb;
+      --gold: #facc15;
+      --green: #22c55e;
+      --cyan: #38bdf8;
+      --red: #ef4444;
+      --line: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px;
+      background:
+        radial-gradient(ellipse 90% 40% at 50% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; }
+    .card {
+      background: linear-gradient(180deg, rgba(16, 22, 40, 0.96), rgba(8, 11, 22, 0.98));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+    }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .title { margin: 0; font-size: 1.4rem; font-weight: 900; }
+    .sub { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--line); background: #070b14; color: #fff; font-size: 0.92rem;
+    }
+    button {
+      padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--panel-2); color: #fff; font-weight: 800; cursor: pointer;
+    }
+    button.primary { background: linear-gradient(90deg, #2563eb, #7c3aed); border-color: transparent; }
+    button.ok { background: rgba(34, 197, 94, 0.18); border-color: rgba(74, 222, 128, 0.5); color: #86efac; }
+    button.warn { background: rgba(239, 68, 68, 0.18); border-color: rgba(248, 113, 113, 0.5); color: #fecaca; }
+    button.gold { background: rgba(250, 204, 21, 0.16); border-color: rgba(250, 204, 21, 0.5); color: #fef08a; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .status-msg {
+      padding: 12px 14px; border-radius: 14px; font-size: 0.88rem; font-weight: 700;
+      border: 1px solid var(--line); background: rgba(15, 23, 42, 0.8);
+    }
+    .status-msg.err { border-color: rgba(248, 113, 113, 0.55); background: rgba(127, 29, 29, 0.35); color: #fecaca; }
+    .status-msg.ok { border-color: rgba(74, 222, 128, 0.5); background: rgba(20, 83, 45, 0.35); color: #bbf7d0; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+    }
+    .b-pendiente { background: rgba(250, 204, 21, 0.18); color: #fde047; }
+    .b-aprobado { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .b-denegado { background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+    .nums { display: flex; flex-wrap: wrap; gap: 4px; max-width: 220px; }
+    .num-chip {
+      padding: 2px 6px; border-radius: 6px; background: #070b14;
+      border: 1px solid var(--line); font-size: 0.74rem; color: #fef08a;
+    }
+    .voucher-thumb {
+      width: 64px; height: 44px; object-fit: cover; border-radius: 8px;
+      border: 1px solid var(--line); cursor: pointer; display: block;
+    }
+    .modal {
+      position: fixed; inset: 0; z-index: 90; display: none;
+      align-items: center; justify-content: center; padding: 16px;
+      background: rgba(2, 5, 12, 0.86);
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      max-width: 720px; width: 100%; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 20px; padding: 16px;
+    }
+    .modal-box img { width: 100%; max-height: 75vh; object-fit: contain; border-radius: 12px; }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
+    <header class="card topbar">
       <div>
-        <h1 style="margin:0;font-size:1.3rem;">Panel Admin — Bóveda Prime</h1>
-        <small style="color:var(--muted);">Proyecto: larifadelpueblord</small>
+        <h1 class="title">Panel Admin — Bóveda Prime</h1>
+        <p class="sub">Proyecto <span class="mono">larifadelpueblord</span> · Pedidos, vouchers, sorteo y rifa activa</p>
       </div>
       <div class="row">
+        <select id="rifaSelect" style="width:auto;">
+          <option value="rifa_1">rifa_1</option>
+          <option value="rifa_2">rifa_2</option>
+          <option value="rifa_3">rifa_3</option>
+        </select>
+        <button type="button" id="btnRefresh">Actualizar</button>
+        <button type="button" id="btnSetActiveRifa" class="gold">Marcar activa</button>
+        <button type="button" id="btnLogout" class="warn hidden">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <!-- Login opcional con Firebase Auth (necesario si Firestore exige autenticación) -->
+    <section class="card" id="authCard">
+      <h2 style="margin:0 0 8px;font-size:1.05rem;">Acceso de administrador (Firebase Auth)</h2>
+      <div class="grid-3">
         <div>
-          <label for="rifaSelect">Rifa</label>
-          <select id="rifaSelect">
-            <option value="rifa_1" selected>rifa_1</option>
-            <option value="rifa_2">rifa_2</option>
-            <option value="rifa_3">rifa_3</option>
+          <label for="authEmail">Correo</label>
+          <input type="email" id="authEmail" placeholder="admin@tu-dominio.com" autocomplete="username" />
+        </div>
+        <div>
+          <label for="authPass">Contraseña</label>
+          <input type="password" id="authPass" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div class="row" style="align-items:flex-end;">
+          <button type="button" id="btnLogin" class="primary" style="flex:1;">Iniciar sesión</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="globalStatus" class="status-msg">Listo para cargar datos…</div>
+
+    <!-- Estado de la rifa + Boleto ganador -->
+    <section class="card">
+      <h2 style="margin:0 0 12px;font-size:1.08rem;">Estado de la rifa y boleto ganador</h2>
+      <div class="grid-3">
+        <div>
+          <label for="pctInput">% Venta (0 - 100)</label>
+          <input type="number" id="pctInput" min="0" max="100" value="0" />
+        </div>
+        <div>
+          <label for="drawDateInput">Fecha oficial del sorteo (al 80%)</label>
+          <input type="text" id="drawDateInput" placeholder="Ej: 15 de enero 2027" />
+        </div>
+        <div>
+          <label for="winnerInput">Boleto ganador</label>
+          <div class="row">
+            <input type="text" id="winnerInput" placeholder="Ej: 0042" style="flex:1;" />
+            <button type="button" id="btnSaveWinner" class="gold">Guardar ganador</button>
+          </div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px;">
+        <button type="button" id="btnSaveRifa" class="primary">Guardar rifa</button>
+        <span id="winnerBadge" class="sub mono">Ganador actual: —</span>
+      </div>
+    </section>
+
+    <!-- Filtros y pedidos -->
+    <section class="card">
+      <div class="topbar" style="margin-bottom:12px;">
+        <h2 style="margin:0;font-size:1.08rem;">Pedidos</h2>
+        <div class="row">
+          <select id="filterEstado" style="width:auto;">
+            <option value="todos">Todos</option>
+            <option value="pendiente">Pendientes</option>
+            <option value="aprobado">Aprobados</option>
+            <option value="denegado">Denegados</option>
           </select>
+          <input type="search" id="searchQuery" placeholder="Buscar teléfono, nombre, ref o #boleto" style="width:240px;" />
         </div>
-        <button type="button" class="btn-ghost" id="btnReload">Actualizar</button>
       </div>
-    </div>
 
-    <div class="card">
-      <h2 style="margin:0 0 10px;font-size:1rem;">Estado de la rifa</h2>
-      <div class="row">
-        <div>
-          <label for="pctInput">% Venta</label>
-          <input type="number" id="pctInput" min="0" max="100" value="0" style="width:100px;" />
-        </div>
-        <div>
-          <label for="fechaInput">Fecha sorteo (al 80%)</label>
-          <input type="text" id="fechaInput" placeholder="Ej: 15 de enero 2027" />
-        </div>
-        <button type="button" id="btnSaveRifa">Guardar rifa</button>
-      </div>
-      <div class="msg" id="rifaMsg"></div>
-    </div>
-
-    <div class="card">
-      <h2 style="margin:0 0 10px;font-size:1rem;">Pedidos</h2>
-      <div style="overflow-x:auto;">
+      <div class="table-wrap">
         <table>
           <thead>
             <tr>
@@ -82,17 +193,31 @@
             </tr>
           </thead>
           <tbody id="ordersBody">
-            <tr><td colspan="8" style="color:var(--muted);">Cargando...</td></tr>
+            <tr><td colspan="8" class="sub">Cargando pedidos…</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="msg" id="ordersMsg"></div>
+    </section>
+  </div>
+
+  <!-- Visor de voucher -->
+  <div class="modal" id="voucherModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="topbar" style="margin-bottom:10px;">
+        <strong id="voucherTitle">Comprobante</strong>
+        <button type="button" id="btnCloseVoucher">Cerrar</button>
+      </div>
+      <img id="voucherImg" alt="Comprobante de pago" />
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, updateDoc, collection, query, where,
+      onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyARZ0K-mTWiKYEGo4RYtcsEq2GHLHsr0ek",
@@ -104,124 +229,250 @@
       measurementId: "G-LVXD87X47E"
     };
 
-    const ENDPOINT_GESTIONAR = "https://gestionarpedido-ee2stompua-ue.a.run.app";
+    const ENDPOINTS = {
+      gestionarPedido: "https://gestionarpedido-ee2stompua-ue.a.run.app"
+    };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const rifaSelect = document.getElementById("rifaSelect");
-    const pctInput = document.getElementById("pctInput");
-    const fechaInput = document.getElementById("fechaInput");
-    const rifaMsg = document.getElementById("rifaMsg");
+    const statusEl = document.getElementById("globalStatus");
     const ordersBody = document.getElementById("ordersBody");
-    const ordersMsg = document.getElementById("ordersMsg");
+    const rifaSelect = document.getElementById("rifaSelect");
+    const filterEstado = document.getElementById("filterEstado");
+    const searchQuery = document.getElementById("searchQuery");
 
-    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    let currentRifaId = "rifa_1";
+    let ordersCache = [];
+    let unsubRifa = null;
+    let unsubOrders = null;
 
-    async function loadRifaMeta() {
-      const rifaId = rifaSelect.value;
-      const snap = await getDoc(doc(db, "rifas", rifaId));
-      if (snap.exists()) {
+    const esc = (s) => String(s ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+    function setStatus(type, msg) {
+      statusEl.className = `status-msg ${type || ""}`;
+      statusEl.textContent = msg;
+    }
+
+    function normalizeEstado(raw) {
+      const e = String(raw || "pendiente").toLowerCase();
+      if (e === "pendiente_aprobacion") return "pendiente";
+      if (e === "rechazado") return "denegado";
+      return e;
+    }
+
+    function renderOrders() {
+      const estadoFiltro = filterEstado.value;
+      const q = searchQuery.value.trim().toLowerCase();
+
+      const filtered = ordersCache.filter((p) => {
+        const est = normalizeEstado(p.estado);
+        if (estadoFiltro !== "todos" && est !== estadoFiltro) return false;
+        if (!q) return true;
+        const nums = Array.isArray(p.numeros) ? p.numeros.join(" ").toLowerCase() : "";
+        return (
+          String(p.nombre || "").toLowerCase().includes(q) ||
+          String(p.telefono || "").toLowerCase().includes(q) ||
+          String(p.referencia || "").toLowerCase().includes(q) ||
+          String(p.codigoConfirmacion || "").toLowerCase().includes(q) ||
+          nums.includes(q)
+        );
+      });
+
+      if (!filtered.length) {
+        ordersBody.innerHTML = `<tr><td colspan="8" class="sub">No hay pedidos que coincidan con el filtro.</td></tr>`;
+        return;
+      }
+
+      ordersBody.innerHTML = filtered.map((p) => {
+        const est = normalizeEstado(p.estado);
+        const nums = Array.isArray(p.numeros) ? p.numeros : [];
+        const total = Number(p.total ?? (Number(p.cantidad || nums.length) * Number(p.precioUnitario || 30)));
+        const badgeClass = est === "aprobado" ? "b-aprobado" : est === "denegado" ? "b-denegado" : "b-pendiente";
+        const voucherHtml = p.comprobanteUrl
+          ? `<img class="voucher-thumb" src="${esc(p.comprobanteUrl)}" alt="Voucher" data-voucher="${esc(p.comprobanteUrl)}" data-name="${esc(p.nombre || p.id)}" />`
+          : `<span class="sub">Sin voucher</span>`;
+
+        return `
+          <tr>
+            <td>
+              <strong>${esc(p.nombre || "—")}</strong><br>
+              <span class="sub mono">${esc(p.codigoConfirmacion || p.id)}</span>
+            </td>
+            <td class="mono">${esc(p.telefono || "—")}</td>
+            <td>
+              ${esc(p.banco || "—")}<br>
+              <span class="sub mono">${esc(p.referencia || "—")}</span>
+            </td>
+            <td>
+              <div class="nums">${nums.slice(0, 12).map((n) => `<span class="num-chip mono">#${esc(n)}</span>`).join("")}</div>
+              ${nums.length > 12 ? `<span class="sub">+${nums.length - 12} más</span>` : ""}
+            </td>
+            <td class="mono">RD$ ${total.toLocaleString("es-DO")}</td>
+            <td>${voucherHtml}</td>
+            <td><span class="badge ${badgeClass}">${esc(est)}</span></td>
+            <td>
+              <div class="row">
+                <button type="button" class="ok" data-action="aprobar" data-id="${esc(p.id)}" ${est === "aprobado" ? "disabled" : ""}>Aprobar</button>
+                <button type="button" class="warn" data-action="denegar" data-id="${esc(p.id)}" ${est === "denegado" ? "disabled" : ""}>Denegar</button>
+                <button type="button" class="gold" data-pick-winner="${esc(nums[0] || "")}" ${nums.length ? "" : "disabled"}>Ganador</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function subscribeRifaAndOrders(rifaId) {
+      currentRifaId = rifaId;
+      if (unsubRifa) unsubRifa();
+      if (unsubOrders) unsubOrders();
+
+      unsubRifa = onSnapshot(doc(db, "rifas", rifaId), (snap) => {
+        if (!snap.exists()) return;
         const d = snap.data() || {};
-        pctInput.value = Number(d.porcentajeVenta || 0);
-        fechaInput.value = d.fechaSorteo || "";
-      }
+        document.getElementById("pctInput").value = Number(d.porcentajeVenta || 0);
+        document.getElementById("drawDateInput").value = d.fechaSorteo || "";
+        document.getElementById("winnerInput").value = d.boletoGanador || "";
+        document.getElementById("winnerBadge").textContent = `Ganador actual: ${d.boletoGanador || "—"}`;
+      }, (err) => {
+        setStatus("err", `Error leyendo rifa (${rifaId}): ${err.message}`);
+      });
+
+      const qOrders = query(collection(db, "pedidos"), where("rifaId", "==", rifaId));
+      unsubOrders = onSnapshot(qOrders, (snap) => {
+        ordersCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        ordersCache.sort((a, b) => (b.creadoEn?.seconds || 0) - (a.creadoEn?.seconds || 0));
+        setStatus("ok", `Conectado a ${rifaId} · ${ordersCache.length} pedido(s) cargado(s).`);
+        renderOrders();
+      }, (err) => {
+        ordersBody.innerHTML = `<tr><td colspan="8" class="sub">Sin permisos para leer pedidos en Firestore.</td></tr>`;
+        setStatus("err", `Error leyendo Firestore (revisa reglas/sesión): ${err.message}`);
+      });
     }
 
-    async function loadOrders() {
-      const rifaId = rifaSelect.value;
-      ordersMsg.textContent = "";
-      ordersBody.innerHTML = `<tr><td colspan="8" style="color:var(--muted);">Cargando pedidos de ${esc(rifaId)}...</td></tr>`;
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("authCard").classList.toggle("hidden", Boolean(user));
+      document.getElementById("btnLogout").classList.toggle("hidden", !user);
+      subscribeRifaAndOrders(currentRifaId);
+    });
 
+    document.getElementById("btnLogin").addEventListener("click", async () => {
+      const email = document.getElementById("authEmail").value.trim();
+      const pass = document.getElementById("authPass").value;
+      if (!email || !pass) return setStatus("err", "Ingresa correo y contraseña.");
       try {
-        const colRef = collection(db, "rifas", rifaId, "pedidos");
-        let snap;
-        try {
-          snap = await getDocs(query(colRef, orderBy("creadoEn", "desc")));
-        } catch (_) {
-          snap = await getDocs(colRef);
-        }
-
-        if (snap.empty) {
-          ordersBody.innerHTML = `<tr><td colspan="8" style="color:var(--muted);">Sin pedidos en ${esc(rifaId)}.</td></tr>`;
-          return;
-        }
-
-        const rows = [];
-        snap.forEach((docSnap) => {
-          const p = docSnap.data() || {};
-          const id = docSnap.id;
-          const nums = Array.isArray(p.numeros) ? p.numeros.join(", ") : "";
-          const estado = String(p.estado || "pendiente");
-          const comp = p.comprobanteUrl
-            ? `<a href="${esc(p.comprobanteUrl)}" target="_blank" rel="noopener">Ver foto</a>`
-            : `<span style="color:var(--muted);">Sin foto</span>`;
-
-          rows.push(`
-            <tr>
-              <td><strong>${esc(p.nombre || "—")}</strong><br><small style="color:var(--muted);">${esc(id)}</small></td>
-              <td>${esc(p.telefono || "—")}</td>
-              <td>${esc(p.banco || "—")}<br><small style="color:var(--muted);">${esc(p.referencia || "")}</small></td>
-              <td><small>${esc(nums || p.cantidad || "")}</small></td>
-              <td>RD$ ${Number(p.total || 0).toLocaleString("es-DO")}</td>
-              <td>${comp}</td>
-              <td><span class="pill ${esc(estado)}">${esc(estado)}</span></td>
-              <td>
-                <button type="button" class="btn-ok" data-act="aprobar" data-id="${esc(id)}">Aprobar</button>
-                <button type="button" class="btn-bad" data-act="denegar" data-id="${esc(id)}">Denegar</button>
-              </td>
-            </tr>
-          `);
-        });
-        ordersBody.innerHTML = rows.join("");
+        await signInWithEmailAndPassword(auth, email, pass);
+        setStatus("ok", "Sesión iniciada.");
       } catch (err) {
-        ordersBody.innerHTML = `<tr><td colspan="8" style="color:#fca5a5;">Error leyendo Firestore (revisa reglas/sesión): ${esc(err.message)}</td></tr>`;
+        setStatus("err", `Error de login: ${err.message}`);
       }
-    }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => signOut(auth));
+
+    rifaSelect.addEventListener("change", () => subscribeRifaAndOrders(rifaSelect.value));
+    document.getElementById("btnRefresh").addEventListener("click", () => subscribeRifaAndOrders(rifaSelect.value));
+    filterEstado.addEventListener("change", renderOrders);
+    searchQuery.addEventListener("input", renderOrders);
+
+    document.getElementById("btnSetActiveRifa").addEventListener("click", async () => {
+      try {
+        await setDoc(doc(db, "configuracion", "rifa"), {
+          rifaActiva: currentRifaId,
+          actualizadoEn: serverTimestamp()
+        }, { merge: true });
+        setStatus("ok", `Rifa activa actualizada a ${currentRifaId}.`);
+      } catch (err) {
+        setStatus("err", `No se pudo marcar activa: ${err.message}`);
+      }
+    });
 
     document.getElementById("btnSaveRifa").addEventListener("click", async () => {
-      const rifaId = rifaSelect.value;
-      rifaMsg.textContent = "Guardando...";
+      const pct = Math.min(100, Math.max(0, Number(document.getElementById("pctInput").value || 0)));
+      const fechaSorteo = document.getElementById("drawDateInput").value.trim();
       try {
-        await setDoc(doc(db, "rifas", rifaId), {
-          porcentajeVenta: Math.max(0, Math.min(100, Number(pctInput.value || 0))),
-          fechaSorteo: fechaInput.value.trim()
+        await setDoc(doc(db, "rifas", currentRifaId), {
+          porcentajeVenta: pct,
+          fechaSorteo,
+          actualizadoEn: serverTimestamp()
         }, { merge: true });
-        rifaMsg.textContent = "Rifa actualizada.";
+        setStatus("ok", `Estado de ${currentRifaId} guardado (${pct}%).`);
       } catch (err) {
-        rifaMsg.textContent = "Error: " + err.message;
+        setStatus("err", `Error guardando rifa: ${err.message}`);
+      }
+    });
+
+    document.getElementById("btnSaveWinner").addEventListener("click", async () => {
+      const boletoGanador = document.getElementById("winnerInput").value.trim();
+      if (!boletoGanador) return setStatus("err", "Escribe un número ganador.");
+      try {
+        await updateDoc(doc(db, "rifas", currentRifaId), {
+          boletoGanador,
+          actualizadoEn: serverTimestamp()
+        });
+        setStatus("ok", `Boleto ganador #${boletoGanador} guardado en ${currentRifaId}.`);
+      } catch (err) {
+        setStatus("err", `Error guardando ganador: ${err.message}`);
       }
     });
 
     ordersBody.addEventListener("click", async (e) => {
-      const btn = e.target.closest("button[data-act]");
-      if (!btn) return;
-      const accion = btn.dataset.act;
-      const pedidoId = btn.dataset.id;
-      const rifaId = rifaSelect.value;
-      btn.disabled = true;
-      ordersMsg.textContent = `Procesando ${accion}...`;
+      const img = e.target.closest("[data-voucher]");
+      if (img) {
+        document.getElementById("voucherImg").src = img.dataset.voucher;
+        document.getElementById("voucherTitle").textContent = `Comprobante — ${img.dataset.name}`;
+        document.getElementById("voucherModal").classList.add("open");
+        return;
+      }
+
+      const pickWinnerBtn = e.target.closest("[data-pick-winner]");
+      if (pickWinnerBtn) {
+        document.getElementById("winnerInput").value = pickWinnerBtn.dataset.pickWinner;
+        document.getElementById("btnSaveWinner").click();
+        return;
+      }
+
+      const actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+
+      const pedidoId = actionBtn.dataset.id;
+      const accion = actionBtn.dataset.action;
+      actionBtn.disabled = true;
+      setStatus("", `Ejecutando ${accion} en ${pedidoId}…`);
+
       try {
-        const res = await fetch(ENDPOINT_GESTIONAR, {
+        const headers = { "Content-Type": "application/json" };
+        if (auth.currentUser) {
+          const token = await auth.currentUser.getIdToken();
+          headers.Authorization = `Bearer ${token}`;
+        }
+
+        const res = await fetch(ENDPOINTS.gestionarPedido, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ rifaId, pedidoId, accion })
+          headers,
+          body: JSON.stringify({ rifaId: currentRifaId, pedidoId, accion })
         });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP ${res.status}`);
-        ordersMsg.textContent = `Pedido ${pedidoId} marcado como ${accion}.`;
-        await loadOrders();
+        const text = await res.text();
+        let data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch (_) {}
+
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || `gestionarPedido respondió HTTP ${res.status}`);
+        }
+        setStatus("ok", `Pedido ${pedidoId} marcado como ${accion === "aprobar" ? "aprobado" : "denegado"}.`);
       } catch (err) {
-        ordersMsg.textContent = "Error al gestionar pedido: " + err.message;
-        btn.disabled = false;
+        setStatus("err", `Error en gestionarPedido: ${err.message}`);
+        actionBtn.disabled = false;
       }
     });
 
-    rifaSelect.addEventListener("change", async () => { await loadRifaMeta(); await loadOrders(); });
-    document.getElementById("btnReload").addEventListener("click", async () => { await loadRifaMeta(); await loadOrders(); });
-
-    await loadRifaMeta();
-    await loadOrders();
+    const voucherModal = document.getElementById("voucherModal");
+    document.getElementById("btnCloseVoucher").addEventListener("click", () => voucherModal.classList.remove("open"));
+    voucherModal.addEventListener("click", (e) => { if (e.target === voucherModal) voucherModal.classList.remove("open"); });
   </script>
 </body>
 </html>
