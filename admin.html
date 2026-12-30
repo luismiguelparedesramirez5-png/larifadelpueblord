@@ -117,7 +117,6 @@
       </div>
     </header>
 
-    <!-- Login opcional con Firebase Auth (necesario si Firestore exige autenticación) -->
     <section class="card" id="authCard">
       <h2 style="margin:0 0 8px;font-size:1.05rem;">Acceso de administrador (Firebase Auth)</h2>
       <div class="grid-3">
@@ -137,7 +136,6 @@
 
     <div id="globalStatus" class="status-msg">Listo para cargar datos…</div>
 
-    <!-- Estado de la rifa + Boleto ganador -->
     <section class="card">
       <h2 style="margin:0 0 12px;font-size:1.08rem;">Estado de la rifa y boleto ganador</h2>
       <div class="grid-3">
@@ -163,7 +161,6 @@
       </div>
     </section>
 
-    <!-- Filtros y pedidos -->
     <section class="card">
       <div class="topbar" style="margin-bottom:12px;">
         <h2 style="margin:0;font-size:1.08rem;">Pedidos</h2>
@@ -200,7 +197,6 @@
     </section>
   </div>
 
-  <!-- Visor de voucher -->
   <div class="modal" id="voucherModal" aria-hidden="true">
     <div class="modal-box">
       <div class="topbar" style="margin-bottom:10px;">
@@ -455,19 +451,23 @@
 
       const pedidoId = actionBtn.dataset.id;
       const accion = actionBtn.dataset.action;
+      const estadoDestino = accion === "aprobar" ? "aprobado" : "denegado";
+
+      if (!auth.currentUser) {
+        return setStatus("err", "Inicia sesión como administrador antes de aprobar o denegar.");
+      }
+
       actionBtn.disabled = true;
       setStatus("", `Ejecutando ${accion} en ${pedidoId}…`);
 
       try {
-        const headers = { "Content-Type": "application/json" };
-        if (auth.currentUser) {
-          const token = await auth.currentUser.getIdToken();
-          headers.Authorization = `Bearer ${token}`;
-        }
-
+        const token = await auth.currentUser.getIdToken();
         const res = await fetch(ENDPOINTS.gestionarPedido, {
           method: "POST",
-          headers,
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+          },
           body: JSON.stringify({ rifaId: currentRifaId, pedidoId, accion })
         });
         const text = await res.text();
@@ -477,9 +477,27 @@
         if (!res.ok || data.ok === false) {
           throw new Error(data.error || `gestionarPedido respondió HTTP ${res.status}`);
         }
-        setStatus("ok", `Pedido ${pedidoId} marcado como ${accion === "aprobar" ? "aprobado" : "denegado"}.`);
+        setStatus("ok", `Pedido ${pedidoId} marcado como ${estadoDestino}.`);
       } catch (err) {
-        setStatus("err", `Error en gestionarPedido: ${err.message}`);
+        const fallback = confirm(
+          `La función gestionarPedido falló (${err.message}).\n\n¿Quieres actualizar el estado directamente a "${estadoDestino}" en Firestore como respaldo?`
+        );
+        if (fallback) {
+          try {
+            const payload = {
+              estado: estadoDestino,
+              actualizadoEn: serverTimestamp()
+            };
+            if (estadoDestino === "denegado") payload.denegadoEn = serverTimestamp();
+            await updateDoc(doc(db, "rifas", currentRifaId, "pedidos", pedidoId), payload);
+            setStatus("ok", `Pedido ${pedidoId} actualizado a ${estadoDestino} por respaldo directo.`);
+            return;
+          } catch (fsErr) {
+            setStatus("err", `Respaldo directo también falló: ${fsErr.message}`);
+          }
+        } else {
+          setStatus("err", `Error en gestionarPedido: ${err.message}`);
+        }
         actionBtn.disabled = false;
       }
     });
