@@ -720,7 +720,7 @@
             <button type="button" class="step-btn" id="btnPlus" aria-label="Sumar boleto">+</button>
           </div>
           <div class="info-callout">
-            ℹ Los números libres se asignan automáticamente al validar tu pedido. Consúltalo luego con tu número de teléfono en el Verificador.
+            ℹ Los números libres se asignan aleatoriamente al enviar tu pedido y quedan pendientes hasta validar tu pago. Consúltalo luego con tu número de teléfono en el Verificador.
           </div>
         </div>
 
@@ -1296,25 +1296,60 @@
       return taken;
     }
 
+    function randomIntInclusive(min, max) {
+      const span = max - min + 1;
+      if (window.crypto && window.crypto.getRandomValues) {
+        const maxUnbiased = Math.floor(0x100000000 / span) * span;
+        const buf = new Uint32Array(1);
+        let r = 0;
+        do {
+          window.crypto.getRandomValues(buf);
+          r = buf[0];
+        } while (r >= maxUnbiased);
+        return min + (r % span);
+      }
+      return min + Math.floor(Math.random() * span);
+    }
+
     async function pickFreeNumbers(rifaId, cantidad, extraBlocked = new Set()) {
       const taken = await fetchTakenNumbers(rifaId);
       for (const b of extraBlocked) taken.add(String(b));
 
       const chosen = [];
-      for (let i = 1; i <= currentMaxPool && chosen.length < cantidad; i += 1) {
-        const padded = formatTicketNumber(i, currentMaxPool);
-        const plain = String(i);
-        if (!taken.has(padded) && !taken.has(plain)) {
-          chosen.push(padded);
-          taken.add(padded);
-          taken.add(plain);
+      const chosenSet = new Set();
+      let guard = 0;
+      const maxGuard = currentMaxPool * 25;
+
+      while (chosen.length < cantidad && guard < maxGuard) {
+        guard += 1;
+        const n = randomIntInclusive(1, currentMaxPool);
+        const padded = formatTicketNumber(n, currentMaxPool);
+        const plain = String(n);
+        if (!padded || taken.has(padded) || taken.has(plain) || chosenSet.has(padded)) continue;
+        chosen.push(padded);
+        chosenSet.add(padded);
+        taken.add(padded);
+        taken.add(plain);
+      }
+
+      if (chosen.length < cantidad) {
+        for (let i = 1; i <= currentMaxPool && chosen.length < cantidad; i += 1) {
+          const padded = formatTicketNumber(i, currentMaxPool);
+          const plain = String(i);
+          if (!taken.has(padded) && !taken.has(plain) && !chosenSet.has(padded)) {
+            chosen.push(padded);
+            chosenSet.add(padded);
+            taken.add(padded);
+            taken.add(plain);
+          }
         }
       }
 
       if (chosen.length < cantidad) {
         throw new Error("No hay suficientes boletos disponibles en la rifa activa.");
       }
-      return chosen;
+
+      return chosen.sort((a, b) => Number(a) - Number(b));
     }
 
     orderForm.addEventListener("submit", async (e) => {
@@ -1341,16 +1376,18 @@
 
       isSubmittingOrder = true;
       btnSubmit.disabled = true;
-      setFeedback("ok", "Reservando boletos libres y enviando comprobante...");
+      setFeedback("ok", "Reservando boletos aleatorios libres y enviando comprobante...");
 
       try {
         const voucherBase64 = await fileToBase64(file);
         const blockedInAttempt = new Set();
         let data = null;
         let lastError = null;
+        let numerosEnviados = [];
 
         for (let attempt = 0; attempt < 4; attempt += 1) {
           const numeros = await pickFreeNumbers(currentRifaId, cantidad, blockedInAttempt);
+          numerosEnviados = numeros;
           const res = await fetch(ENDPOINTS.crearPedido, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -1381,10 +1418,20 @@
 
         const estadoFinal = String(data.estado || "pendiente");
         const pedidoRef = data.pedidoId || data.id || "";
-        setFeedback(
-          "ok",
-          `Pedido registrado${pedidoRef ? ` (${pedidoRef})` : ""} · ${cantidad} boletos. Consúltalo en el Verificador con ${telefono}. Estado: ${estadoFinal}.`
-        );
+        const numerosFinales = (Array.isArray(data.numeros) && data.numeros.length) ? data.numeros : numerosEnviados;
+        const chipsHtml = numerosFinales
+          .map((n) => `<span class="mono" style="display:inline-block;margin:3px;padding:3px 8px;border-radius:8px;background:#090d16;border:1px solid rgba(250,204,21,0.45);color:#fef08a;font-size:0.78rem;">#${escapeHTML(n)}</span>`)
+          .join("");
+
+        feedback.className = "feedback ok";
+        feedback.innerHTML = `
+          <div>
+            <strong>Pedido registrado${pedidoRef ? ` (${escapeHTML(pedidoRef)})` : ""} · ${numerosFinales.length} boletos pendientes de aprobación.</strong><br>
+            <span style="font-size:0.84rem;">Estos números están <strong>pendientes de aprobación</strong> y le pertenecen al teléfono <strong>${escapeHTML(telefono)}</strong> (estado: <strong>${escapeHTML(estadoFinal)}</strong>).</span>
+          </div>
+          <div style="margin-top:8px;max-height:170px;overflow-y:auto;">${chipsHtml}</div>
+        `;
+
         orderForm.reset();
         voucherInput.value = "";
         selectedBank = ""; selectedAcct = "";
