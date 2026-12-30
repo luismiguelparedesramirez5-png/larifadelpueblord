@@ -207,7 +207,6 @@
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
     }
 
-    /* Portada estilo referencia con estrellas de fondo */
     .hero-stage {
       position: relative;
       padding: 6px;
@@ -588,12 +587,11 @@
       </div>
     </header>
 
-    <!-- ÚNICA RIFA VISIBLE PARA EL PÚBLICO -->
     <main class="main-card orbit-border">
       <div class="hero-stage">
         <div class="hero-stars" id="heroStars" aria-hidden="true"></div>
         <div class="hero-media">
-          <img id="heroImg" src="./suzuki-address-125.jpg" alt="" />
+          <img id="heroImg" src="./suzuki-address-125.jpg" alt="Suzuki Address 125" />
           <div class="offer-stamp">
             <small>Por tan solo</small>
             <strong id="offerStampPrice">30 Pesitos</strong>
@@ -880,7 +878,7 @@
     </div>
   </div>
 
-  <a class="wa-float" href="https://wa.me/18093987187?s=p" target="_blank" rel="noopener" aria-label="Soporte WhatsApp">💬</a>
+  <a class="wa-float" href="https://wa.me/18093987187?s=p" target="_blank" rel="noopener noreferrer" aria-label="Soporte WhatsApp">💬</a>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -899,8 +897,7 @@
 
     const ENDPOINTS = {
       crearPedido: "https://crearpedido-ee2stompua-ue.a.run.app",
-      verificarBoletos: "https://verificarboletos-ee2stompua-ue.a.run.app",
-      gestionarPedido: "https://gestionarpedido-ee2stompua-ue.a.run.app"
+      verificarBoletos: "https://verificarboletos-ee2stompua-ue.a.run.app"
     };
 
     const RIFAS_CATALOGO = {
@@ -937,6 +934,7 @@
 
     let currentUnitPrice = RIFAS_CATALOGO[DEFAULT_RIFA_ID].precioUnitario;
     let currentMaxPool = RIFAS_CATALOGO[DEFAULT_RIFA_ID].totalBoletos;
+    let isSubmittingOrder = false;
 
     (() => {
       const container = document.getElementById("heroStars");
@@ -985,6 +983,16 @@
       .replace(/'/g, "&#39;");
 
     const normalizePhone = (raw) => String(raw ?? "").replace(/\D/g, "");
+
+    async function parseJsonSafe(res) {
+      const rawText = await res.text();
+      if (!rawText) return {};
+      try {
+        return JSON.parse(rawText);
+      } catch (_) {
+        return { error: `Respuesta no válida del servidor (HTTP ${res.status}).` };
+      }
+    }
 
     function formatTicketNumber(raw, poolSize = currentMaxPool) {
       const digits = String(raw ?? "").replace(/\D/g, "");
@@ -1115,7 +1123,7 @@
       document.getElementById("checkoutTitle").textContent = title;
       document.getElementById("checkoutSubtitle").textContent = "Completa tu compra en Bóveda Prime";
       document.getElementById("heroImg").src = img;
-      document.getElementById("heroImg").alt = "";
+      document.getElementById("heroImg").alt = title;
 
       if (verifyRifaSelect && verifyRifaSelect.querySelector(`option[value="${rifaId}"]`)) {
         verifyRifaSelect.querySelector(`option[value="${rifaId}"]`).textContent = `🎯 ${title} × RD$ ${price} (${rifaId})`;
@@ -1157,15 +1165,17 @@
     subscribeToRifa(currentRifaId);
 
     if (!urlLockedRifaId) {
-      unsubscribeGlobalConfig = onSnapshot(doc(db, "configuracion", "rifa"), (snap) => {
-        if (!snap.exists()) return;
-        const cfg = snap.data() || {};
-        const nextId = sanitizeRifaId(cfg.rifaActiva || cfg.rifaId || DEFAULT_RIFA_ID);
-        if (nextId !== currentRifaId) {
-          document.getElementById("verifyOut").innerHTML = "";
-          subscribeToRifa(nextId);
-        }
-      }, () => {});
+      try {
+        unsubscribeGlobalConfig = onSnapshot(doc(db, "configuracion", "rifa"), (snap) => {
+          if (!snap.exists()) return;
+          const cfg = snap.data() || {};
+          const nextId = sanitizeRifaId(cfg.rifaActiva || cfg.rifaId || DEFAULT_RIFA_ID);
+          if (nextId !== currentRifaId) {
+            document.getElementById("verifyOut").innerHTML = "";
+            subscribeToRifa(nextId);
+          }
+        }, () => {});
+      } catch (_) {}
     }
 
     const openModal = (id) => {
@@ -1256,7 +1266,10 @@
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result).split(",")[1] || "");
+        reader.onload = () => {
+          const out = String(reader.result || "");
+          resolve(out.includes(",") ? out.split(",")[1] : out);
+        };
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
@@ -1266,10 +1279,10 @@
       const taken = new Set();
       try {
         const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(rifaId)}`);
-        const data = await res.json();
+        const data = await parseJsonSafe(res);
         const ocupados = Array.isArray(data.ocupados) ? data.ocupados : [];
         for (const item of ocupados) {
-          const raw = String(item.numero || "").trim();
+          const raw = String(item?.numero || "").trim();
           if (!raw) continue;
           taken.add(raw);
           const asNum = Number(raw);
@@ -1306,6 +1319,8 @@
 
     orderForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (isSubmittingOrder) return;
+
       const cantidad = Number(qtyInput.value);
       const nombre = document.getElementById("buyerName").value.trim();
       const telefono = normalizePhone(document.getElementById("buyerPhone").value);
@@ -1324,6 +1339,7 @@
         return setFeedback("err", "El comprobante no puede superar los 5 MB.");
       }
 
+      isSubmittingOrder = true;
       btnSubmit.disabled = true;
       setFeedback("ok", "Reservando boletos libres y enviando comprobante...");
 
@@ -1350,20 +1366,21 @@
               voucherBase64
             })
           });
-          const body = await res.json();
+          const body = await parseJsonSafe(res);
           if (res.ok && body.ok !== false) {
             data = body;
             lastError = null;
             break;
           }
-          lastError = new Error(body.error || "Error al registrar el pedido.");
-          if (!/no está disponible/i.test(lastError.message)) break;
+          lastError = new Error(body.error || `Error al registrar el pedido (HTTP ${res.status}).`);
+          if (!/no está disponible|ocupad|duplicad|conflicto/i.test(lastError.message)) break;
           for (const n of numeros) blockedInAttempt.add(n);
         }
 
         if (lastError || !data) throw lastError || new Error("No se pudo registrar el pedido.");
 
-        setFeedback("ok", `Pedido registrado (${cantidad} boletos). Consúltalo en el Verificador usando tu teléfono ${telefono}. Estado: ${data.estado || "pendiente_aprobacion"}.`);
+        const estadoFinal = String(data.estado || "pendiente");
+        setFeedback("ok", `Pedido registrado (${cantidad} boletos). Consúltalo en el Verificador usando tu teléfono ${telefono}. Estado: ${estadoFinal}.`);
         orderForm.reset();
         selectedBank = ""; selectedAcct = "";
         bankDetail.classList.remove("show");
@@ -1375,6 +1392,7 @@
         console.error(err);
         setFeedback("err", err.message || "No se pudo enviar el pedido.");
       } finally {
+        isSubmittingOrder = false;
         btnSubmit.disabled = false;
       }
     });
@@ -1414,19 +1432,32 @@
         let items = [];
         if (digits.length >= 7) {
           const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(targetRifaId)}&telefono=${encodeURIComponent(digits)}`);
-          const data = await res.json();
-          if (!res.ok || data.ok === false) throw new Error(data.error || "Error consultando pedidos.");
+          const data = await parseJsonSafe(res);
+          if (!res.ok || data.ok === false) throw new Error(data.error || `Error consultando pedidos (HTTP ${res.status}).`);
           items = Array.isArray(data.pedidos) ? data.pedidos : [];
         } else {
           const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(targetRifaId)}`);
-          const data = await res.json();
+          const data = await parseJsonSafe(res);
+          if (!res.ok || data.ok === false) throw new Error(data.error || `Error consultando boletos (HTTP ${res.status}).`);
           const ocupados = Array.isArray(data.ocupados) ? data.ocupados : [];
           const targetNum = String(Number(digits));
-          const match = ocupados.find((o) => String(Number(String(o.numero || "").replace(/\D/g, ""))) === targetNum);
-          if (match && match.telefono) {
-            const subRes = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(targetRifaId)}&telefono=${encodeURIComponent(normalizePhone(match.telefono))}`);
-            const subData = await subRes.json();
-            items = Array.isArray(subData.pedidos) ? subData.pedidos : [];
+          const matches = ocupados.filter((o) => String(Number(String(o?.numero || "").replace(/\D/g, ""))) === targetNum);
+          const phones = [...new Set(matches.map((m) => normalizePhone(m?.telefono)).filter((p) => p.length >= 7))];
+
+          if (phones.length) {
+            const results = await Promise.all(phones.map(async (p) => {
+              const subRes = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(targetRifaId)}&telefono=${encodeURIComponent(p)}`);
+              const subData = await parseJsonSafe(subRes);
+              return Array.isArray(subData.pedidos) ? subData.pedidos : [];
+            }));
+            items = results.flat();
+          } else if (matches.length) {
+            items = matches.map((m) => ({
+              numeros: [m.numero],
+              cantidad: 1,
+              total: currentUnitPrice,
+              estado: m.estado || "aprobado"
+            }));
           }
         }
 
@@ -1442,10 +1473,10 @@
           const nums = Array.isArray(item.numeros) ? item.numeros : [];
           const qty = Math.max(0, Number(item.cantidad || nums.length));
           const total = Math.max(0, Number(item.total || qty * currentUnitPrice));
-          const estado = String(item.estado || "pendiente_aprobacion");
+          const estado = String(item.estado || "pendiente");
           const approved = estado === "aprobado";
           if (approved) activeTickets += qty;
-          else if (estado === "pendiente_aprobacion") pendingTickets += qty;
+          else if (estado === "pendiente" || estado === "pendiente_aprobacion") pendingTickets += qty;
 
           const numsHtml = nums.length
             ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">${nums.map((n) => `<span class="mono" style="padding:3px 8px;border-radius:8px;background:#131c33;border:1px solid var(--line);font-size:0.78rem;color:#fef08a;">#${escapeHTML(n)}</span>`).join("")}</div>`
