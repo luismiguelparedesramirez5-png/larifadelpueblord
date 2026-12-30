@@ -215,7 +215,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
-      getFirestore, doc, setDoc, updateDoc, collection, query, where,
+      getFirestore, doc, setDoc, updateDoc, collection,
       onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -264,6 +264,18 @@
       return e;
     }
 
+    function getVoucherSrc(p) {
+      if (p.comprobanteUrl) return p.comprobanteUrl;
+      if (p.voucherUrl) return p.voucherUrl;
+      if (p.comprobanteBase64) {
+        const mime = p.mimeType || "image/png";
+        return p.comprobanteBase64.startsWith("data:")
+          ? p.comprobanteBase64
+          : `data:${mime};base64,${p.comprobanteBase64}`;
+      }
+      return "";
+    }
+
     function renderOrders() {
       const estadoFiltro = filterEstado.value;
       const q = searchQuery.value.trim().toLowerCase();
@@ -278,6 +290,7 @@
           String(p.telefono || "").toLowerCase().includes(q) ||
           String(p.referencia || "").toLowerCase().includes(q) ||
           String(p.codigoConfirmacion || "").toLowerCase().includes(q) ||
+          String(p.id || "").toLowerCase().includes(q) ||
           nums.includes(q)
         );
       });
@@ -292,8 +305,9 @@
         const nums = Array.isArray(p.numeros) ? p.numeros : [];
         const total = Number(p.total ?? (Number(p.cantidad || nums.length) * Number(p.precioUnitario || 30)));
         const badgeClass = est === "aprobado" ? "b-aprobado" : est === "denegado" ? "b-denegado" : "b-pendiente";
-        const voucherHtml = p.comprobanteUrl
-          ? `<img class="voucher-thumb" src="${esc(p.comprobanteUrl)}" alt="Voucher" data-voucher="${esc(p.comprobanteUrl)}" data-name="${esc(p.nombre || p.id)}" />`
+        const voucherSrc = getVoucherSrc(p);
+        const voucherHtml = voucherSrc
+          ? `<img class="voucher-thumb" src="${esc(voucherSrc)}" alt="Voucher" data-voucher="${esc(voucherSrc)}" data-name="${esc(p.nombre || p.id)}" />`
           : `<span class="sub">Sin voucher</span>`;
 
         return `
@@ -342,8 +356,8 @@
         setStatus("err", `Error leyendo rifa (${rifaId}): ${err.message}`);
       });
 
-      const qOrders = query(collection(db, "pedidos"), where("rifaId", "==", rifaId));
-      unsubOrders = onSnapshot(qOrders, (snap) => {
+      const ordersCol = collection(db, "rifas", rifaId, "pedidos");
+      unsubOrders = onSnapshot(ordersCol, (snap) => {
         ordersCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         ordersCache.sort((a, b) => (b.creadoEn?.seconds || 0) - (a.creadoEn?.seconds || 0));
         setStatus("ok", `Conectado a ${rifaId} · ${ordersCache.length} pedido(s) cargado(s).`);
