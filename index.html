@@ -30,7 +30,7 @@
       --blue: #3b82f6;
       --red: #ef4444;
       --line: rgba(148, 163, 184, 0.16);
-      --glass: rgba(9, 14, 28, 0.86);
+      --glass: rgba(9, 14, 28, 0.88);
     }
 
     * { box-sizing: border-box; }
@@ -39,9 +39,9 @@
       margin: 0;
       padding: 0;
       background:
-        radial-gradient(ellipse 95% 42% at 50% -8%, rgba(56, 189, 248, 0.16), transparent 62%),
-        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.14), transparent 44%),
-        radial-gradient(circle at 12% 72%, rgba(250, 204, 21, 0.08), transparent 45%),
+        radial-gradient(ellipse 95% 42% at 50% -8%, rgba(56, 189, 248, 0.14), transparent 62%),
+        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.12), transparent 44%),
+        radial-gradient(circle at 12% 72%, rgba(250, 204, 21, 0.07), transparent 45%),
         var(--bg);
       color: var(--text);
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -56,13 +56,13 @@
       to { --angle: 360deg; }
     }
     @keyframes twinkleStar {
-      0%, 100% { opacity: 0.15; transform: scale(0.75); }
+      0%, 100% { opacity: 0.18; transform: scale(0.75); }
       50% { opacity: 0.95; transform: scale(1.25); }
     }
     @keyframes driftStar {
-      0% { transform: translateY(0px) scale(0.8); opacity: 0.2; }
+      0% { transform: translateY(0px) scale(0.8); opacity: 0.22; }
       50% { opacity: 0.9; }
-      100% { transform: translateY(-28px) scale(1.15); opacity: 0.15; }
+      100% { transform: translateY(-24px) scale(1.15); opacity: 0.18; }
     }
 
     .orbit-border {
@@ -80,9 +80,9 @@
         from var(--angle),
         transparent 0deg,
         transparent 262deg,
-        rgba(56, 189, 248, 0.78) 298deg,
-        rgba(250, 204, 21, 0.9) 330deg,
-        rgba(244, 114, 182, 0.68) 354deg,
+        rgba(56, 189, 248, 0.72) 298deg,
+        rgba(250, 204, 21, 0.88) 330deg,
+        rgba(244, 114, 182, 0.62) 354deg,
         transparent 360deg
       );
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -97,8 +97,8 @@
         from var(--angle),
         transparent 0deg,
         transparent 268deg,
-        rgba(250, 204, 21, 0.92) 312deg,
-        rgba(125, 211, 252, 0.65) 344deg,
+        rgba(250, 204, 21, 0.9) 312deg,
+        rgba(125, 211, 252, 0.55) 344deg,
         transparent 360deg
       );
       animation-duration: 8.5s;
@@ -115,8 +115,8 @@
       pointer-events: none;
       z-index: 1;
       background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
       background-size: 40px 40px;
       mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
     }
@@ -124,7 +124,7 @@
     .wrap {
       position: relative;
       z-index: 3;
-      max-width: 700px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 14px 14px 112px;
     }
@@ -137,10 +137,10 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 9px 13px;
       border-radius: 20px;
       background: var(--glass);
-      border: 1px solid rgba(250, 204, 21, 0.24);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       backdrop-filter: blur(18px);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
@@ -150,16 +150,16 @@
       display: inline-flex;
       flex-direction: column;
       justify-content: center;
-      padding: 7px 14px;
+      padding: 6px 14px;
       border-radius: 14px;
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.65));
       font-weight: 900;
-      line-height: 1.08;
+      line-height: 1.06;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       isolation: isolate;
     }
-    .brand-pill span:first-child { font-size: 0.86rem; color: #fff; }
+    .brand-pill span:first-child { font-size: 0.85rem; color: #fff; }
     .brand-pill span:last-child  { font-size: 0.72rem; color: #fde047; }
     .brand-pill::before {
       content: "";
@@ -194,48 +194,25 @@
     .verify-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px;
       border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.48);
-      background: linear-gradient(90deg, rgba(37, 99, 235, 0.88), rgba(124, 58, 237, 0.88));
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.92), rgba(124, 58, 237, 0.92));
       color: #fff; font-weight: 800; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
       box-shadow: 0 8px 22px rgba(59, 130, 246, 0.28);
     }
 
-    .trust-strip {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    @media (max-width: 560px) { .trust-strip { grid-template-columns: 1fr; } }
-    .trust-item {
-      padding: 9px 12px;
-      border-radius: 14px;
-      background: rgba(13, 19, 34, 0.76);
-      border: 1px solid var(--line);
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .trust-dot {
-      width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0;
-      background: var(--green); box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
-    }
-
     .main-card {
       margin-top: 14px;
-      padding: 18px 18px 22px;
+      padding: 16px 16px 22px;
       border-radius: 28px;
-      background: linear-gradient(180deg, rgba(16, 24, 44, 0.96), rgba(7, 11, 22, 0.99));
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68);
+      background: linear-gradient(180deg, rgba(16, 22, 40, 0.97), rgba(7, 10, 20, 0.99));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
     }
 
-    /* Contenedor con estrellas pequeñas por detrás de la foto de la rifa */
+    /* Portada estilo referencia con estrellas de fondo */
     .hero-stage {
       position: relative;
-      padding: 10px;
-      border-radius: 26px;
-      background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.14), rgba(56, 189, 248, 0.08) 58%, transparent 78%);
+      padding: 6px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.12), rgba(56, 189, 248, 0.06) 60%, transparent 80%);
       margin-bottom: 18px;
       overflow: hidden;
     }
@@ -249,7 +226,7 @@
       position: absolute;
       border-radius: 999px;
       background: #fff;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 0 16px rgba(250, 204, 21, 0.55);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 0 16px rgba(250, 204, 21, 0.5);
       animation: twinkleStar var(--dur, 3s) ease-in-out var(--delay, 0s) infinite,
                  driftStar calc(var(--dur, 3s) * 2.2) ease-in-out var(--delay, 0s) infinite alternate;
     }
@@ -259,61 +236,61 @@
       z-index: 1;
       border-radius: 20px;
       overflow: hidden;
-      border: 1px solid rgba(250, 204, 21, 0.28);
+      border: 1px solid rgba(250, 204, 21, 0.24);
       background: #090d16;
-      aspect-ratio: 16 / 11;
+      aspect-ratio: 16 / 10.5;
     }
-    .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; color: transparent; }
     .hero-media::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(5, 8, 15, 0.72) 0%, rgba(5, 8, 15, 0.08) 48%, rgba(5, 8, 15, 0.84) 100%);
+      background: linear-gradient(180deg, rgba(4, 7, 14, 0.78) 0%, rgba(4, 7, 14, 0.06) 52%, rgba(4, 7, 14, 0.65) 100%);
       pointer-events: none;
     }
     .offer-stamp {
-      position: absolute; top: 14px; left: 14px; z-index: 2;
-      line-height: 1.05; text-shadow: 0 6px 18px rgba(0, 0, 0, 0.85);
+      position: absolute; top: 14px; left: 16px; z-index: 2;
+      line-height: 1.02; text-shadow: 0 6px 20px rgba(0, 0, 0, 0.9);
     }
     .offer-stamp small {
-      display: block; font-size: 0.74rem; font-weight: 800;
+      display: block; font-size: 0.78rem; font-weight: 800;
       letter-spacing: 0.1em; color: #f8fafc; text-transform: uppercase;
     }
     .offer-stamp strong {
-      display: block; font-size: clamp(1.25rem, 4vw, 1.75rem);
+      display: block; font-size: clamp(1.45rem, 4.8vw, 2.05rem);
       font-weight: 900; color: var(--gold); text-transform: uppercase;
     }
     .premium-stamp {
       position: absolute; top: 14px; right: 14px; z-index: 2;
-      padding: 6px 13px; border-radius: 999px;
-      background: linear-gradient(90deg, #fde047, #f59e0b); color: #090d16;
-      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.08em;
+      padding: 6px 14px; border-radius: 10px;
+      background: linear-gradient(90deg, #facc15, #eab308); color: #090d16;
+      font-size: 0.74rem; font-weight: 900; letter-spacing: 0.08em;
       text-transform: uppercase; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
     }
 
     .raffle-title {
       margin: 0; text-align: center;
-      font-size: clamp(1.38rem, 4.6vw, 2.02rem); font-weight: 900;
-      letter-spacing: 0.02em; text-transform: uppercase;
-      background: linear-gradient(90deg, #fef08a, #bae6fd, #ddd6fe);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: clamp(1.38rem, 4.8vw, 2.05rem); font-weight: 900;
+      letter-spacing: 0.03em; text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 4px 22px rgba(56, 189, 248, 0.22);
     }
 
     .raffle-sub {
-      margin: 8px 0 0; text-align: center; color: var(--muted);
-      font-size: 0.92rem; font-weight: 600;
+      margin: 8px 0 0; text-align: center; color: #cbd5e1;
+      font-size: 0.94rem; font-weight: 600;
     }
 
     .date-pill {
       margin: 14px auto 0; display: flex; align-items: center; justify-content: center; gap: 8px;
-      width: 100%; padding: 12px 16px; border-radius: 16px;
-      background: rgba(24, 20, 10, 0.72); border: 1px solid rgba(250, 204, 21, 0.3);
+      width: fit-content; max-width: 100%; padding: 8px 16px; border-radius: 14px;
+      background: rgba(24, 20, 10, 0.55);
       color: #fde047; font-size: 0.92rem; font-weight: 800; text-align: center;
     }
 
     .blessed-accordion {
       margin-top: 16px;
       border-radius: 22px;
-      background: linear-gradient(180deg, rgba(34, 30, 16, 0.48), rgba(11, 15, 26, 0.97));
+      background: linear-gradient(180deg, rgba(36, 31, 14, 0.42), rgba(11, 15, 26, 0.97));
       overflow: hidden;
     }
     .blessed-trigger {
@@ -323,7 +300,7 @@
     .blessed-trigger-center { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .crown-wings {
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      font-size: 1.65rem; filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.5));
+      font-size: 1.85rem; filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.55));
     }
     .blessed-trigger-sub {
       font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em;
@@ -347,7 +324,7 @@
       border-color: rgba(248, 113, 113, 0.45);
       color: #fecaca;
     }
-    .blessed-chevron { font-size: 1.35rem; color: var(--gold); transition: transform 0.25s ease; }
+    .blessed-chevron { font-size: 1.45rem; color: var(--gold); transition: transform 0.25s ease; }
     .blessed-accordion.open .blessed-chevron { transform: rotate(180deg); }
     .blessed-panel { display: none; padding: 0 16px 18px; }
     .blessed-accordion.open .blessed-panel { display: block; }
@@ -355,7 +332,7 @@
       margin: 0 0 12px; text-align: center; font-size: 0.84rem; font-weight: 800;
       letter-spacing: 0.05em; text-transform: uppercase; color: #e2e8f0;
     }
-    .blessed-banner-amount { display: block; margin-top: 2px; font-size: 1.32rem; font-weight: 900; color: var(--gold); }
+    .blessed-banner-amount { display: block; margin-top: 2px; font-size: 1.38rem; font-weight: 900; color: var(--gold); }
     .blessed-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     @media (max-width: 520px) { .blessed-grid { grid-template-columns: repeat(2, 1fr); } }
     .blessed-chip {
@@ -380,7 +357,7 @@
 
     .progress-wrap { margin-top: 18px; }
     .progress-head {
-      display: flex; justify-content: space-between; font-size: 0.8rem;
+      display: flex; justify-content: space-between; font-size: 0.84rem;
       font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
     }
     .progress-head span:first-child { color: #4ade80; }
@@ -389,38 +366,17 @@
     .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #16a34a, #22c55e, #4ade80); transition: width 0.35s ease; }
 
     .buy-strip {
-      margin-top: 18px; padding: 15px 16px; border-radius: 20px;
+      margin-top: 18px; padding: 14px 16px; border-radius: 20px;
       background: rgba(9, 13, 22, 0.92); border: 1px solid var(--line);
       display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
     }
-    .price-big { font-size: 1.55rem; font-weight: 900; color: #fff; line-height: 1.1; }
+    .price-big { font-size: 1.6rem; font-weight: 900; color: #fff; line-height: 1.1; }
     .price-min { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
     .btn-buy {
       padding: 14px 28px; border-radius: 16px; border: none;
       background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
       color: #fff; font-weight: 900; font-size: 0.96rem; letter-spacing: 0.06em;
       text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 30px rgba(139, 92, 246, 0.36);
-    }
-
-    .support-card {
-      margin-top: 16px;
-      padding: 18px;
-      border-radius: 22px;
-      background: rgba(13, 19, 34, 0.86);
-      border: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 14px;
-      align-items: center;
-    }
-    @media (max-width: 560px) { .support-card { grid-template-columns: 1fr; } }
-    .support-card h2 { margin: 0 0 4px; font-size: 1rem; font-weight: 800; color: #fff; }
-    .support-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
-    .support-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-ghost {
-      padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
-      background: var(--panel-2); color: #e2e8f0; font-weight: 700; font-size: 0.84rem;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
     }
 
     .modal {
@@ -540,58 +496,24 @@
     .feedback.ok { display: block; background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45); color: #bbf7d0; }
     .feedback.err { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
 
-    /* Estilos del Verificador */
-    .verifier-hero {
-      text-align: center;
-      padding: 6px 0 12px;
-    }
-    .verifier-loupe {
-      font-size: 2.2rem;
-      line-height: 1;
-      margin-bottom: 6px;
-      filter: drop-shadow(0 0 14px rgba(244, 63, 94, 0.45));
-    }
+    .verifier-hero { text-align: center; padding: 6px 0 12px; }
+    .verifier-loupe { font-size: 2.2rem; line-height: 1; margin-bottom: 6px; filter: drop-shadow(0 0 14px rgba(244, 63, 94, 0.45)); }
     .verifier-heading {
-      margin: 0;
-      font-size: 1.6rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+      margin: 0; font-size: 1.6rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
       background: linear-gradient(90deg, #93c5fd, #e9d5ff, #f9a8d4);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .verifier-sub {
-      margin: 6px 0 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
+    .verifier-sub { margin: 6px 0 0; font-size: 0.86rem; color: var(--muted); }
     .verifier-alert {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: rgba(127, 29, 29, 0.34);
-      border: 1px solid rgba(248, 113, 113, 0.45);
-      color: #fecaca;
-      font-weight: 800;
-      font-size: 0.86rem;
-      text-align: center;
+      margin-top: 12px; padding: 10px 14px; border-radius: 14px;
+      background: rgba(127, 29, 29, 0.34); border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca; font-weight: 800; font-size: 0.86rem; text-align: center;
     }
     .verifier-steps {
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 18px;
-      background: rgba(9, 13, 22, 0.92);
-      border: 1px solid var(--line);
-      display: grid;
-      gap: 12px;
+      margin-top: 12px; padding: 14px; border-radius: 18px;
+      background: rgba(9, 13, 22, 0.92); border: 1px solid var(--line); display: grid; gap: 12px;
     }
-    .verifier-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 0.84rem;
-    }
+    .verifier-step { display: flex; align-items: flex-start; gap: 12px; font-size: 0.84rem; }
     .step-badge {
       width: 28px; height: 28px; border-radius: 999px; flex-shrink: 0;
       display: grid; place-items: center; font-weight: 900; font-size: 0.8rem;
@@ -600,60 +522,24 @@
     .step-badge.wait { background: rgba(250, 204, 21, 0.18); border: 1px solid rgba(250, 204, 21, 0.5); color: #fde047; }
     .step-badge.find { background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.5); color: #bae6fd; }
     .verifier-box {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 20px;
-      background: rgba(9, 13, 22, 0.95);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-top: 14px; padding: 16px; border-radius: 20px;
+      background: rgba(9, 13, 22, 0.95); border: 1px solid rgba(56, 189, 248, 0.25);
     }
     .step-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
     }
     .step-pill.p1 { background: rgba(59, 130, 246, 0.22); border: 1px solid rgba(96, 165, 250, 0.45); color: #bfdbfe; }
     .step-pill.p2 { background: rgba(239, 68, 68, 0.22); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
     .btn-buscar {
-      width: 100%;
-      padding: 14px;
-      border-radius: 15px;
-      border: none;
+      width: 100%; padding: 14px; border-radius: 15px; border: none;
       background: linear-gradient(90deg, #2563eb, #9333ea, #ef4444);
-      color: #fff;
-      font-weight: 900;
-      font-size: 0.98rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
+      color: #fff; font-weight: 900; font-size: 0.98rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
     }
-    .verifier-tip {
-      margin-top: 10px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-    }
-    .empty-state-card {
-      text-align: center;
-      padding: 20px 14px;
-      border-radius: 18px;
-      background: rgba(9, 13, 22, 0.92);
-      border: 1px solid var(--line);
-    }
+    .verifier-tip { margin-top: 10px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+    .empty-state-card { text-align: center; padding: 20px 14px; border-radius: 18px; background: rgba(9, 13, 22, 0.92); border: 1px solid var(--line); }
     .empty-state-card h4 { margin: 8px 0 12px; font-size: 1.15rem; color: #fff; }
-    .help-box {
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 14px;
-      margin-top: 10px;
-      font-size: 0.82rem;
-    }
+    .help-box { text-align: left; padding: 12px 14px; border-radius: 14px; margin-top: 10px; font-size: 0.82rem; }
     .help-box.gold { background: rgba(250, 204, 21, 0.09); border: 1px solid rgba(250, 204, 21, 0.35); color: #fef08a; }
     .help-box.slate { background: rgba(148, 163, 184, 0.09); border: 1px solid rgba(148, 163, 184, 0.28); color: #cbd5e1; }
 
@@ -702,36 +588,30 @@
       </div>
     </header>
 
-    <div class="trust-strip" aria-label="Garantías de la plataforma">
-      <div class="trust-item"><span class="trust-dot"></span>Validación en 1–24h</div>
-      <div class="trust-item"><span class="trust-dot"></span>Cuentas bancarias RD</div>
-      <div class="trust-item"><span class="trust-dot"></span>Soporte oficial WhatsApp</div>
-    </div>
-
     <!-- ÚNICA RIFA VISIBLE PARA EL PÚBLICO -->
     <main class="main-card orbit-border">
       <div class="hero-stage">
         <div class="hero-stars" id="heroStars" aria-hidden="true"></div>
         <div class="hero-media">
-          <img id="heroImg" src="./suzuki-address-125.jpg" alt="Suzuki Address 125 — Bóveda Prime" />
+          <img id="heroImg" src="./suzuki-address-125.jpg" alt="" />
           <div class="offer-stamp">
             <small>Por tan solo</small>
-            <strong id="offerStampPrice">200 Pesitos</strong>
+            <strong id="offerStampPrice">30 Pesitos</strong>
           </div>
-          <span class="premium-stamp" id="raffleBadge">Edición Prime</span>
+          <span class="premium-stamp" id="raffleBadge">Prime</span>
         </div>
       </div>
 
-      <h1 class="raffle-title" id="raffleTitleView">Suzuki Address 125 × RD$ 200</h1>
-      <p class="raffle-sub" id="raffleSubtitleView">10,000 boletos · Compra desde 1 boleto · Fecha oficial al alcanzar el 80%</p>
+      <h1 class="raffle-title" id="raffleTitleView">Suzuki Address 125 × 30</h1>
+      <p class="raffle-sub" id="raffleSubtitleView">Compra desde 10 boletos · Fecha oficial al alcanzar el 80%</p>
 
-      <div class="date-pill orbit-border gold-orbit" id="drawBadge">⏳ Fecha pendiente de asignar</div>
+      <div class="date-pill" id="drawBadge">📅 ⏳ Fecha de asignación al 80%</div>
 
       <section class="blessed-accordion orbit-border gold-orbit" id="blessedAccordion" aria-label="Números bendecidos">
         <button type="button" class="blessed-trigger" id="blessedToggle" aria-expanded="false">
           <span class="blessed-trigger-center">
             <span class="crown-wings" aria-hidden="true"><span>🪽</span><span>👑</span><span>🪽</span></span>
-            <span class="blessed-trigger-sub">Ver 10 números bendecidos · RD$ 1,000</span>
+            <span class="blessed-trigger-sub">10 números bendecidos · RD$ 3,000</span>
             <span class="blessed-status-pill" id="blessedAvailabilityPill">Últimos números disponibles</span>
           </span>
           <span class="blessed-chevron">⌄</span>
@@ -739,7 +619,7 @@
         <div class="blessed-panel">
           <p class="blessed-banner-text">
             Si te sale uno de estos números ganas
-            <span class="blessed-banner-amount mono">RD$ 1,000</span>
+            <span class="blessed-banner-amount mono">RD$ 3,000</span>
           </p>
           <div class="blessed-grid" id="blessedGrid"></div>
         </div>
@@ -752,8 +632,8 @@
 
       <div class="progress-wrap">
         <div class="progress-head">
-          <span>Progreso de venta</span>
-          <span id="pctText" class="mono">0%</span>
+          <span>Progreso: <span id="pctText" class="mono">0%</span></span>
+          <span class="mono">80% FECHA</span>
         </div>
         <div class="bar-track">
           <div class="bar-fill" id="pctBar"></div>
@@ -762,23 +642,12 @@
 
       <div class="buy-strip">
         <div>
-          <div class="price-big mono">RD$ <span id="unitPriceView">200</span></div>
-          <div class="price-min">▤ Pool: 10,000 boletos · Mín: 1 · Máx: 200</div>
+          <div class="price-big mono">RD$ <span id="unitPriceView">30</span></div>
+          <div class="price-min">Mínimo: 10 boletos · Máximo: 200</div>
         </div>
         <button type="button" class="btn-buy" id="openCheckout">Comprar</button>
       </div>
     </main>
-
-    <section class="support-card" aria-label="Centro de soporte">
-      <div>
-        <h2>Soporte Oficial Bóveda Prime</h2>
-        <p>¿Dudas con tu comprobante, transferencia o número de teléfono? Escríbenos o copia el número directo de atención.</p>
-      </div>
-      <div class="support-actions">
-        <a class="btn-ghost" href="https://wa.me/18093987187?s=p" target="_blank" rel="noopener">💬 WhatsApp</a>
-        <button type="button" class="btn-ghost mono" id="copySupportBtn">Copiar 809-398-7187</button>
-      </div>
-    </section>
 
     <footer class="footer-brand">
       <strong>Bóveda Prime</strong> · Plataforma Oficial de Boletos · © <span id="yearNow">2026</span> Todos los derechos reservados.
@@ -804,30 +673,30 @@
       </div>
 
       <div class="pkg-grid">
-        <button type="button" class="pkg-card pkg-green orbit-border" data-qty="5">
+        <button type="button" class="pkg-card pkg-green orbit-border" data-qty="10">
           <div class="pkg-icon">⛳</div><div class="pkg-tier">Amateur</div>
-          <div class="pkg-num mono">5</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="5">RD$ 1,000</div>
+          <div class="pkg-num mono">10</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="10">RD$ 300</div>
         </button>
-        <button type="button" class="pkg-card pkg-gold orbit-border gold-orbit" data-qty="10">
+        <button type="button" class="pkg-card pkg-gold orbit-border gold-orbit" data-qty="20">
           <span class="pkg-badge">★ POPULAR</span>
           <div class="pkg-icon">🚀</div><div class="pkg-tier">Pro</div>
-          <div class="pkg-num mono">10</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="10">RD$ 2,000</div>
+          <div class="pkg-num mono">20</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="20">RD$ 600</div>
         </button>
-        <button type="button" class="pkg-card pkg-cyan orbit-border" data-qty="25">
+        <button type="button" class="pkg-card pkg-cyan orbit-border" data-qty="35">
           <div class="pkg-icon">🏆</div><div class="pkg-tier">Elite</div>
-          <div class="pkg-num mono">25</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="25">RD$ 5,000</div>
+          <div class="pkg-num mono">35</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="35">RD$ 1,050</div>
         </button>
         <button type="button" class="pkg-card pkg-indigo orbit-border" data-qty="50">
           <div class="pkg-icon">👑</div><div class="pkg-tier">Campeón</div>
-          <div class="pkg-num mono">50</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="50">RD$ 10,000</div>
+          <div class="pkg-num mono">50</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="50">RD$ 1,500</div>
         </button>
         <button type="button" class="pkg-card pkg-pink orbit-border" data-qty="100">
           <div class="pkg-icon">⭐</div><div class="pkg-tier">VIP</div>
-          <div class="pkg-num mono">100</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="100">RD$ 20,000</div>
+          <div class="pkg-num mono">100</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="100">RD$ 3,000</div>
         </button>
         <button type="button" class="pkg-card pkg-red orbit-border" data-qty="200">
           <div class="pkg-icon">🔥</div><div class="pkg-tier">Máximo</div>
-          <div class="pkg-num mono">200</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="200">RD$ 40,000</div>
+          <div class="pkg-num mono">200</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="200">RD$ 6,000</div>
         </button>
       </div>
     </div>
@@ -846,14 +715,14 @@
 
       <form id="orderForm" novalidate>
         <div class="qty-box">
-          <div style="font-size:0.8rem;font-weight:800;letter-spacing:0.08em;color:#cbd5e1;">▤ CANTIDAD DE NÚMEROS (1 – 200)</div>
+          <div style="font-size:0.8rem;font-weight:800;letter-spacing:0.08em;color:#cbd5e1;">▤ CANTIDAD DE NÚMEROS (10 – 200)</div>
           <div class="qty-row">
             <button type="button" class="step-btn" id="btnMinus" aria-label="Restar boleto">−</button>
-            <input type="number" class="qty-display mono" id="qtyInput" min="1" max="200" value="2" />
+            <input type="number" class="qty-display mono" id="qtyInput" min="10" max="200" value="10" />
             <button type="button" class="step-btn" id="btnPlus" aria-label="Sumar boleto">+</button>
           </div>
           <div class="info-callout">
-            ℹ Los números libres (0001–10000) se asignan automáticamente al validar tu pedido. Consúltalo luego con tu número de teléfono en el Verificador.
+            ℹ Los números libres se asignan automáticamente al validar tu pedido. Consúltalo luego con tu número de teléfono en el Verificador.
           </div>
         </div>
 
@@ -918,7 +787,7 @@
         <div class="total-box">
           <div>
             <div style="font-size:0.76rem;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;">Total a pagar</div>
-            <div class="total-num mono" id="totalText">RD$ 400.00</div>
+            <div class="total-num mono" id="totalText">RD$ 300.00</div>
           </div>
           <div style="text-align:right;font-size:0.8rem;color:var(--muted);" id="checkoutBankSummary">Cuenta: Sin seleccionar</div>
         </div>
@@ -932,7 +801,7 @@
     </div>
   </div>
 
-  <!-- Modal Verificador (Estilo moderno por teléfono o #Número) -->
+  <!-- Modal Verificador -->
   <div class="modal" id="verifyModal" aria-hidden="true">
     <div class="sheet" style="max-width:540px;">
       <div class="sheet-top">
@@ -970,7 +839,7 @@
           <span class="step-pill p1">▼ Paso 1 de 2</span>
           <label for="verifyRifaSelect">Selecciona la Dinámica</label>
           <select id="verifyRifaSelect">
-            <option value="rifa_1" selected>🎯 Suzuki Address 125 × RD$ 200 (rifa_1)</option>
+            <option value="rifa_1" selected>🎯 Suzuki Address 125 × RD$ 30 (rifa_1)</option>
           </select>
         </div>
 
@@ -1000,7 +869,7 @@
       </div>
       <div class="legal-copy">
         <h3>1. Elegibilidad y Dinámica</h3>
-        <p>Participación válida para mayores de 18 años. Pool de 10,000 boletos; cada boleto tiene el valor indicado en la rifa activa. La fecha oficial del sorteo se habilita al alcanzar el 80% de venta.</p>
+        <p>Participación válida para mayores de 18 años. Compra mínima de 10 boletos; cada boleto tiene el valor indicado en la rifa activa. La fecha oficial de asignación y sorteo se habilita al alcanzar el 80% de venta.</p>
         <h3>2. Validación de Comprobantes</h3>
         <p>Los pedidos permanecen en estado pendiente hasta que el equipo administrativo confirme la acreditación bancaria en un plazo estimado de 1 a 24 horas.</p>
         <h3>3. Privacidad y Datos</h3>
@@ -1034,42 +903,41 @@
       gestionarPedido: "https://gestionarpedido-ee2stompua-ue.a.run.app"
     };
 
-    // Catálogo interno: pool de 10,000 boletos por defecto
     const RIFAS_CATALOGO = {
       rifa_1: {
         titulo: "Suzuki Address 125",
-        etiqueta: "Edición Prime",
+        etiqueta: "Prime",
         imagen: "./suzuki-address-125.jpg",
-        precioUnitario: 200,
+        precioUnitario: 30,
         totalBoletos: 10000,
-        subtitulo: "10,000 boletos · Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
+        subtitulo: "Compra desde 10 boletos · Fecha oficial al alcanzar el 80%"
       },
       rifa_2: {
         titulo: "Próxima Rifa #2",
-        etiqueta: "Edición Prime",
+        etiqueta: "Prime",
         imagen: "./suzuki-address-125.jpg",
-        precioUnitario: 200,
+        precioUnitario: 30,
         totalBoletos: 10000,
-        subtitulo: "10,000 boletos · Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
+        subtitulo: "Compra desde 10 boletos · Fecha oficial al alcanzar el 80%"
       },
       rifa_3: {
         titulo: "Próxima Rifa #3",
-        etiqueta: "Edición Prime",
+        etiqueta: "Prime",
         imagen: "./suzuki-address-125.jpg",
-        precioUnitario: 200,
+        precioUnitario: 30,
         totalBoletos: 10000,
-        subtitulo: "10,000 boletos · Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
+        subtitulo: "Compra desde 10 boletos · Fecha oficial al alcanzar el 80%"
       }
     };
 
     const DEFAULT_RIFA_ID = "rifa_1";
-    const MIN_QTY = 1;
+    const MIN_QTY = 10;
     const MAX_QTY = 200;
+    const BLESSED_PRIZE = 3000;
 
     let currentUnitPrice = RIFAS_CATALOGO[DEFAULT_RIFA_ID].precioUnitario;
     let currentMaxPool = RIFAS_CATALOGO[DEFAULT_RIFA_ID].totalBoletos;
 
-    // Generar estrellas pequeñas animadas por detrás de la foto de la rifa
     (() => {
       const container = document.getElementById("heroStars");
       if (!container) return;
@@ -1085,11 +953,8 @@
         star.style.top = `${(i * 53) % 94 + 3}%`;
         star.style.setProperty("--dur", `${2.2 + (i % 5) * 0.7}s`);
         star.style.setProperty("--delay", `${(i % 7) * 0.35}s`);
-        if (i % 3 === 0) {
-          star.style.background = "#fde047";
-        } else if (i % 5 === 0) {
-          star.style.background = "#7dd3fc";
-        }
+        if (i % 3 === 0) star.style.background = "#fde047";
+        else if (i % 5 === 0) star.style.background = "#7dd3fc";
         frag.appendChild(star);
       }
       container.appendChild(frag);
@@ -1200,7 +1065,7 @@
         return `
           <div class="blessed-chip orbit-border gold-orbit ${isClaimed ? "is-claimed" : ""}">
             <strong class="mono">${escapeHTML(num)}</strong>
-            <small>${isClaimed ? "Agotado" : "RD$ 1,000"}</small>
+            <small>${isClaimed ? "Agotado" : `RD$ ${BLESSED_PRIZE.toLocaleString("es-DO")}`}</small>
           </div>
         `;
       }).join("");
@@ -1235,7 +1100,7 @@
       const badge = String(data.etiqueta || preset.etiqueta);
       const img = String(data.imagen || preset.imagen);
       const subtitle = String(data.subtitulo || preset.subtitulo);
-      const price = Math.max(1, Number(data.precioUnitario || preset.precioUnitario));
+      const price = Math.max(1, Number(data.precioUnitario ?? data.precioBoleto ?? preset.precioUnitario));
       const pool = Math.max(100, Number(data.totalBoletos || preset.totalBoletos));
 
       currentUnitPrice = price;
@@ -1244,13 +1109,13 @@
       document.getElementById("unitPriceView").textContent = String(price);
       document.getElementById("offerStampPrice").textContent = `${price} Pesitos`;
       document.getElementById("raffleBadge").textContent = badge;
-      document.getElementById("raffleTitleView").textContent = `${title} × RD$ ${price}`;
+      document.getElementById("raffleTitleView").textContent = `${title} × ${price}`;
       document.getElementById("raffleSubtitleView").textContent = subtitle;
       document.getElementById("pkgModalTitle").textContent = `${title} — Paquetes`;
       document.getElementById("checkoutTitle").textContent = title;
       document.getElementById("checkoutSubtitle").textContent = "Completa tu compra en Bóveda Prime";
       document.getElementById("heroImg").src = img;
-      document.getElementById("heroImg").alt = `${title} — Bóveda Prime`;
+      document.getElementById("heroImg").alt = "";
 
       if (verifyRifaSelect && verifyRifaSelect.querySelector(`option[value="${rifaId}"]`)) {
         verifyRifaSelect.querySelector(`option[value="${rifaId}"]`).textContent = `🎯 ${title} × RD$ ${price} (${rifaId})`;
@@ -1281,7 +1146,7 @@
         document.getElementById("pctBar").style.width = `${pct}%`;
         document.getElementById("drawBadge").textContent = (pct >= 80 && data.fechaSorteo)
           ? `📅 Fecha oficial del sorteo: ${String(data.fechaSorteo)}`
-          : "⏳ Fecha pendiente de asignar";
+          : "📅 ⏳ Fecha de asignación al 80%";
 
         const claimed = data.bendecidosAgotados || data.numerosBendecidosAgotados || [];
         const explicitRemaining = typeof data.bendecidosDisponibles === "number" ? data.bendecidosDisponibles : null;
@@ -1330,16 +1195,6 @@
     document.getElementById("openVerifyFooter").addEventListener("click", () => { openModal("verifyModal"); document.getElementById("verifyPhone").focus(); });
     document.getElementById("openLegal").addEventListener("click", () => openModal("legalModal"));
 
-    document.getElementById("copySupportBtn").addEventListener("click", async (e) => {
-      const btn = e.currentTarget;
-      try {
-        await navigator.clipboard.writeText("8093987187");
-        const prev = btn.textContent;
-        btn.textContent = "Copiado ✓";
-        setTimeout(() => { btn.textContent = prev; }, 1500);
-      } catch (_) {}
-    });
-
     function bindHold(btn, delta) {
       let timer = null, ticks = 0;
       const stop = () => { clearTimeout(timer); timer = null; ticks = 0; };
@@ -1356,7 +1211,7 @@
     bindHold(document.getElementById("btnMinus"), -1);
     bindHold(document.getElementById("btnPlus"), 1);
     qtyInput.addEventListener("input", () => setQty(qtyInput.value));
-    setQty(2);
+    setQty(MIN_QTY);
 
     document.querySelectorAll(".pkg-card").forEach((card) => {
       card.addEventListener("click", () => { setQty(card.dataset.qty); closeModal("packagesModal"); openModal("checkoutModal"); });
@@ -1456,6 +1311,7 @@
       const telefono = normalizePhone(document.getElementById("buyerPhone").value);
       const file = voucherInput.files[0];
 
+      if (cantidad < MIN_QTY) return setFeedback("err", `La compra mínima es de ${MIN_QTY} boletos.`);
       if (nombre.length < 3) return setFeedback("err", "Escribe tu nombre completo.");
       if (telefono.length < 10) return setFeedback("err", "Escribe un número de teléfono válido (mínimo 10 dígitos).");
       if (!selectedBank) return setFeedback("err", "Selecciona la cuenta bancaria donde realizaste el pago.");
@@ -1469,7 +1325,7 @@
       }
 
       btnSubmit.disabled = true;
-      setFeedback("ok", "Reservando boletos libres (1–10,000) y enviando comprobante...");
+      setFeedback("ok", "Reservando boletos libres y enviando comprobante...");
 
       try {
         const voucherBase64 = await fileToBase64(file);
@@ -1514,7 +1370,7 @@
         checkoutBankSummary.textContent = "Cuenta: Sin seleccionar";
         document.querySelectorAll(".bank-tile").forEach((t) => t.classList.remove("selected"));
         document.getElementById("uploadLabel").textContent = "Haz clic para subir tu comprobante";
-        setQty(2);
+        setQty(MIN_QTY);
       } catch (err) {
         console.error(err);
         setFeedback("err", err.message || "No se pudo enviar el pedido.");
@@ -1562,7 +1418,6 @@
           if (!res.ok || data.ok === false) throw new Error(data.error || "Error consultando pedidos.");
           items = Array.isArray(data.pedidos) ? data.pedidos : [];
         } else {
-          // Búsqueda por #Número (filtra entre los ocupados devueltos por verificarBoletos)
           const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(targetRifaId)}`);
           const data = await res.json();
           const ocupados = Array.isArray(data.ocupados) ? data.ocupados : [];
