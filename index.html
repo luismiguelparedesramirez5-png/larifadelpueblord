@@ -1372,7 +1372,7 @@
             lastError = null;
             break;
           }
-          lastError = new Error(body.error || `Error al registrar el pedido (HTTP ${res.status}).`);
+          lastError = new Error(body.error || body.message || `Error al registrar el pedido (HTTP ${res.status}).`);
           if (!/no está disponible|ocupad|duplicad|conflicto/i.test(lastError.message)) break;
           for (const n of numeros) blockedInAttempt.add(n);
         }
@@ -1380,8 +1380,13 @@
         if (lastError || !data) throw lastError || new Error("No se pudo registrar el pedido.");
 
         const estadoFinal = String(data.estado || "pendiente");
-        setFeedback("ok", `Pedido registrado (${cantidad} boletos). Consúltalo en el Verificador usando tu teléfono ${telefono}. Estado: ${estadoFinal}.`);
+        const pedidoRef = data.pedidoId || data.id || "";
+        setFeedback(
+          "ok",
+          `Pedido registrado${pedidoRef ? ` (${pedidoRef})` : ""} · ${cantidad} boletos. Consúltalo en el Verificador con ${telefono}. Estado: ${estadoFinal}.`
+        );
         orderForm.reset();
+        voucherInput.value = "";
         selectedBank = ""; selectedAcct = "";
         bankDetail.classList.remove("show");
         checkoutBankSummary.textContent = "Cuenta: Sin seleccionar";
