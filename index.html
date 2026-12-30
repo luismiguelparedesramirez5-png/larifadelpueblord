@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#05070d" />
-  <meta name="description" content="Larifadel Pueblo RD — Plataforma Oficial de Boletos. Participa por la Suzuki Address 125, consulta tus boletos y valida tu pago de forma segura." />
-  <title>Larifadel Pueblo RD — Plataforma Oficial</title>
+  <meta name="theme-color" content="#05070e" />
+  <meta name="description" content="Bóveda Prime — Plataforma Oficial de Boletos. Participa por la Suzuki Address 125, consulta tus boletos por teléfono y valida tu pago de forma segura." />
+  <title>Bóveda Prime — Plataforma Oficial</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -17,9 +17,9 @@
     }
 
     :root {
-      --bg: #05070d;
-      --panel: #0d1322;
-      --panel-2: #141d33;
+      --bg: #05070e;
+      --panel: #0c1222;
+      --panel-2: #131c33;
       --text: #f8fafc;
       --muted: #9fb0cb;
       --gold: #facc15;
@@ -30,7 +30,7 @@
       --blue: #3b82f6;
       --red: #ef4444;
       --line: rgba(148, 163, 184, 0.16);
-      --glass: rgba(10, 15, 28, 0.84);
+      --glass: rgba(9, 14, 28, 0.86);
     }
 
     * { box-sizing: border-box; }
@@ -40,8 +40,8 @@
       padding: 0;
       background:
         radial-gradient(ellipse 95% 42% at 50% -8%, rgba(56, 189, 248, 0.16), transparent 62%),
-        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.12), transparent 44%),
-        radial-gradient(circle at 12% 72%, rgba(250, 204, 21, 0.06), transparent 45%),
+        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.14), transparent 44%),
+        radial-gradient(circle at 12% 72%, rgba(250, 204, 21, 0.08), transparent 45%),
         var(--bg);
       color: var(--text);
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -54,6 +54,15 @@
 
     @keyframes spinBorder {
       to { --angle: 360deg; }
+    }
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.15; transform: scale(0.75); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+    @keyframes driftStar {
+      0% { transform: translateY(0px) scale(0.8); opacity: 0.2; }
+      50% { opacity: 0.9; }
+      100% { transform: translateY(-28px) scale(1.15); opacity: 0.15; }
     }
 
     .orbit-border {
@@ -71,9 +80,9 @@
         from var(--angle),
         transparent 0deg,
         transparent 262deg,
-        rgba(56, 189, 248, 0.75) 298deg,
-        rgba(250, 204, 21, 0.85) 330deg,
-        rgba(244, 114, 182, 0.65) 354deg,
+        rgba(56, 189, 248, 0.78) 298deg,
+        rgba(250, 204, 21, 0.9) 330deg,
+        rgba(244, 114, 182, 0.68) 354deg,
         transparent 360deg
       );
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -88,15 +97,15 @@
         from var(--angle),
         transparent 0deg,
         transparent 268deg,
-        rgba(250, 204, 21, 0.88) 312deg,
-        rgba(125, 211, 252, 0.62) 344deg,
+        rgba(250, 204, 21, 0.92) 312deg,
+        rgba(125, 211, 252, 0.65) 344deg,
         transparent 360deg
       );
       animation-duration: 8.5s;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .orbit-border::before, .brand-pill::before { animation: none; }
+      .orbit-border::before, .brand-pill::before, .hero-star { animation: none; }
       .bar-fill, .blessed-chevron, .pkg-card { transition: none; }
     }
 
@@ -131,7 +140,7 @@
       padding: 10px 14px;
       border-radius: 20px;
       background: var(--glass);
-      border: 1px solid rgba(56, 189, 248, 0.24);
+      border: 1px solid rgba(250, 204, 21, 0.24);
       backdrop-filter: blur(18px);
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
@@ -143,10 +152,10 @@
       justify-content: center;
       padding: 7px 14px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(30, 58, 138, 0.55), rgba(10, 15, 28, 0.96));
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.65));
       font-weight: 900;
       line-height: 1.08;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       isolation: isolate;
     }
@@ -184,9 +193,10 @@
 
     .verify-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px;
-      border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.42);
-      background: rgba(15, 23, 42, 0.92); color: #e2e8f0;
-      font-weight: 800; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+      border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.48);
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.88), rgba(124, 58, 237, 0.88));
+      color: #fff; font-weight: 800; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.28);
     }
 
     .trust-strip {
@@ -199,7 +209,7 @@
     .trust-item {
       padding: 9px 12px;
       border-radius: 14px;
-      background: rgba(13, 19, 34, 0.72);
+      background: rgba(13, 19, 34, 0.76);
       border: 1px solid var(--line);
       font-size: 0.78rem;
       color: #cbd5e1;
@@ -216,24 +226,48 @@
       margin-top: 14px;
       padding: 18px 18px 22px;
       border-radius: 28px;
-      background: linear-gradient(180deg, rgba(17, 25, 44, 0.94), rgba(8, 12, 22, 0.99));
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(180deg, rgba(16, 24, 44, 0.96), rgba(7, 11, 22, 0.99));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.68);
+    }
+
+    /* Contenedor con estrellas pequeñas por detrás de la foto de la rifa */
+    .hero-stage {
+      position: relative;
+      padding: 10px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.14), rgba(56, 189, 248, 0.08) 58%, transparent 78%);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .hero-stars {
+      position: absolute;
+      inset: -12px;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-star {
+      position: absolute;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 0 16px rgba(250, 204, 21, 0.55);
+      animation: twinkleStar var(--dur, 3s) ease-in-out var(--delay, 0s) infinite,
+                 driftStar calc(var(--dur, 3s) * 2.2) ease-in-out var(--delay, 0s) infinite alternate;
     }
 
     .hero-media {
       position: relative;
-      border-radius: 22px;
+      z-index: 1;
+      border-radius: 20px;
       overflow: hidden;
-      border: 1px solid rgba(250, 204, 21, 0.22);
+      border: 1px solid rgba(250, 204, 21, 0.28);
       background: #090d16;
       aspect-ratio: 16 / 11;
-      margin-bottom: 18px;
     }
     .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hero-media::after {
       content: "";
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(5, 8, 15, 0.7) 0%, rgba(5, 8, 15, 0.08) 48%, rgba(5, 8, 15, 0.82) 100%);
+      background: linear-gradient(180deg, rgba(5, 8, 15, 0.72) 0%, rgba(5, 8, 15, 0.08) 48%, rgba(5, 8, 15, 0.84) 100%);
       pointer-events: none;
     }
     .offer-stamp {
@@ -260,7 +294,7 @@
       margin: 0; text-align: center;
       font-size: clamp(1.38rem, 4.6vw, 2.02rem); font-weight: 900;
       letter-spacing: 0.02em; text-transform: uppercase;
-      background: linear-gradient(90deg, #bae6fd, #ddd6fe, #fbcfe8);
+      background: linear-gradient(90deg, #fef08a, #bae6fd, #ddd6fe);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
@@ -392,18 +426,18 @@
     .modal {
       position: fixed; inset: 0; z-index: 80; display: none;
       align-items: flex-end; justify-content: center;
-      background: rgba(2, 5, 12, 0.84); backdrop-filter: blur(10px);
+      background: rgba(2, 5, 12, 0.86); backdrop-filter: blur(10px);
     }
     .modal.open { display: flex; }
     .sheet {
       width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto;
       border-radius: 26px 26px 0 0; background: var(--panel); border: 1px solid var(--line);
-      padding: 20px 18px 34px; box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.75);
+      padding: 20px 18px 34px; box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.78);
     }
     .sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
     .sheet-title {
       margin: 0; font-size: 1.05rem; font-weight: 900; text-transform: uppercase;
-      background: linear-gradient(90deg, #bae6fd, #f472b6);
+      background: linear-gradient(90deg, #fef08a, #bae6fd, #f472b6);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .sheet-sub { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
@@ -449,7 +483,7 @@
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
-    .field input {
+    .field input, .field select {
       width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
       background: #090d16; color: #fff; font-size: 0.96rem;
     }
@@ -506,6 +540,123 @@
     .feedback.ok { display: block; background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45); color: #bbf7d0; }
     .feedback.err { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
 
+    /* Estilos del Verificador */
+    .verifier-hero {
+      text-align: center;
+      padding: 6px 0 12px;
+    }
+    .verifier-loupe {
+      font-size: 2.2rem;
+      line-height: 1;
+      margin-bottom: 6px;
+      filter: drop-shadow(0 0 14px rgba(244, 63, 94, 0.45));
+    }
+    .verifier-heading {
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #93c5fd, #e9d5ff, #f9a8d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .verifier-sub {
+      margin: 6px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .verifier-alert {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(127, 29, 29, 0.34);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      font-weight: 800;
+      font-size: 0.86rem;
+      text-align: center;
+    }
+    .verifier-steps {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(9, 13, 22, 0.92);
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 12px;
+    }
+    .verifier-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+    .step-badge {
+      width: 28px; height: 28px; border-radius: 999px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 900; font-size: 0.8rem;
+    }
+    .step-badge.ok { background: rgba(34, 197, 94, 0.18); border: 1px solid rgba(74, 222, 128, 0.5); color: #86efac; }
+    .step-badge.wait { background: rgba(250, 204, 21, 0.18); border: 1px solid rgba(250, 204, 21, 0.5); color: #fde047; }
+    .step-badge.find { background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.5); color: #bae6fd; }
+    .verifier-box {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(9, 13, 22, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .step-pill.p1 { background: rgba(59, 130, 246, 0.22); border: 1px solid rgba(96, 165, 250, 0.45); color: #bfdbfe; }
+    .step-pill.p2 { background: rgba(239, 68, 68, 0.22); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
+    .btn-buscar {
+      width: 100%;
+      padding: 14px;
+      border-radius: 15px;
+      border: none;
+      background: linear-gradient(90deg, #2563eb, #9333ea, #ef4444);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.98rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .verifier-tip {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .empty-state-card {
+      text-align: center;
+      padding: 20px 14px;
+      border-radius: 18px;
+      background: rgba(9, 13, 22, 0.92);
+      border: 1px solid var(--line);
+    }
+    .empty-state-card h4 { margin: 8px 0 12px; font-size: 1.15rem; color: #fff; }
+    .help-box {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+    }
+    .help-box.gold { background: rgba(250, 204, 21, 0.09); border: 1px solid rgba(250, 204, 21, 0.35); color: #fef08a; }
+    .help-box.slate { background: rgba(148, 163, 184, 0.09); border: 1px solid rgba(148, 163, 184, 0.28); color: #cbd5e1; }
+
     .verify-banner { padding: 12px 14px; border-radius: 13px; font-weight: 700; margin-bottom: 10px; }
     .verify-banner.empty { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
     .verify-banner.pending { background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; }
@@ -542,8 +693,8 @@
   <div class="wrap">
     <header class="topbar">
       <div class="brand-pill">
-        <span>Larifadel</span>
-        <span>Pueblo RD</span>
+        <span>Bóveda</span>
+        <span>Prime</span>
       </div>
       <div class="top-actions">
         <button type="button" class="icon-btn" id="btnHome" title="Inicio" aria-label="Ir al inicio">⌂</button>
@@ -559,17 +710,20 @@
 
     <!-- ÚNICA RIFA VISIBLE PARA EL PÚBLICO -->
     <main class="main-card orbit-border">
-      <div class="hero-media">
-        <img id="heroImg" src="./suzuki-address-125.jpg" alt="Suzuki Address 125 — Larifadel Pueblo RD" />
-        <div class="offer-stamp">
-          <small>Por tan solo</small>
-          <strong id="offerStampPrice">200 Pesitos</strong>
+      <div class="hero-stage">
+        <div class="hero-stars" id="heroStars" aria-hidden="true"></div>
+        <div class="hero-media">
+          <img id="heroImg" src="./suzuki-address-125.jpg" alt="Suzuki Address 125 — Bóveda Prime" />
+          <div class="offer-stamp">
+            <small>Por tan solo</small>
+            <strong id="offerStampPrice">200 Pesitos</strong>
+          </div>
+          <span class="premium-stamp" id="raffleBadge">Edición Prime</span>
         </div>
-        <span class="premium-stamp" id="raffleBadge">Edición Oficial</span>
       </div>
 
       <h1 class="raffle-title" id="raffleTitleView">Suzuki Address 125 × RD$ 200</h1>
-      <p class="raffle-sub" id="raffleSubtitleView">Compra desde 1 boleto · Fecha oficial al alcanzar el 80%</p>
+      <p class="raffle-sub" id="raffleSubtitleView">10,000 boletos · Compra desde 1 boleto · Fecha oficial al alcanzar el 80%</p>
 
       <div class="date-pill orbit-border gold-orbit" id="drawBadge">⏳ Fecha pendiente de asignar</div>
 
@@ -609,7 +763,7 @@
       <div class="buy-strip">
         <div>
           <div class="price-big mono">RD$ <span id="unitPriceView">200</span></div>
-          <div class="price-min">▤ Mínimo: 1 boleto · Máximo: 200</div>
+          <div class="price-min">▤ Pool: 10,000 boletos · Mín: 1 · Máx: 200</div>
         </div>
         <button type="button" class="btn-buy" id="openCheckout">Comprar</button>
       </div>
@@ -617,8 +771,8 @@
 
     <section class="support-card" aria-label="Centro de soporte">
       <div>
-        <h2>Soporte Oficial al Participante</h2>
-        <p>¿Dudas con tu comprobante, transferencia o código de pedido? Escríbenos o copia el número directo de atención.</p>
+        <h2>Soporte Oficial Bóveda Prime</h2>
+        <p>¿Dudas con tu comprobante, transferencia o número de teléfono? Escríbenos o copia el número directo de atención.</p>
       </div>
       <div class="support-actions">
         <a class="btn-ghost" href="https://wa.me/18093987187?s=p" target="_blank" rel="noopener">💬 WhatsApp</a>
@@ -627,7 +781,7 @@
     </section>
 
     <footer class="footer-brand">
-      <strong>Larifadel Pueblo RD</strong> · Plataforma Oficial de Boletos · © <span id="yearNow">2026</span> Todos los derechos reservados.
+      <strong>Bóveda Prime</strong> · Plataforma Oficial de Boletos · © <span id="yearNow">2026</span> Todos los derechos reservados.
       <div class="footer-links">
         <button type="button" id="openLegal">Términos, Privacidad y Reglas</button>
         <button type="button" id="openVerifyFooter">Verificar Boletos</button>
@@ -685,7 +839,7 @@
       <div class="sheet-top">
         <div>
           <h2 class="sheet-title" id="checkoutTitle">Suzuki Address 125</h2>
-          <p class="sheet-sub" id="checkoutSubtitle">Completa tu compra en Larifadel Pueblo RD</p>
+          <p class="sheet-sub" id="checkoutSubtitle">Completa tu compra en Bóveda Prime</p>
         </div>
         <button type="button" class="x-btn" data-close="checkoutModal" aria-label="Cerrar">×</button>
       </div>
@@ -699,7 +853,7 @@
             <button type="button" class="step-btn" id="btnPlus" aria-label="Sumar boleto">+</button>
           </div>
           <div class="info-callout">
-            ℹ Los números libres se asignan automáticamente al validar tu pedido. Guarda tu código de confirmación para consultarlo en el Verificador.
+            ℹ Los números libres (0001–10000) se asignan automáticamente al validar tu pedido. Consúltalo luego con tu número de teléfono en el Verificador.
           </div>
         </div>
 
@@ -778,21 +932,58 @@
     </div>
   </div>
 
-  <!-- Modal Verificador -->
+  <!-- Modal Verificador (Estilo moderno por teléfono o #Número) -->
   <div class="modal" id="verifyModal" aria-hidden="true">
-    <div class="sheet" style="max-width:480px;">
+    <div class="sheet" style="max-width:540px;">
       <div class="sheet-top">
-        <div>
-          <h2 class="sheet-title">Verificador — Larifadel Pueblo RD</h2>
-          <p class="sheet-sub" id="verifySubtitle">Consulta por teléfono o código de confirmación</p>
+        <div class="brand-pill" style="padding:5px 11px;">
+          <span>Bóveda</span>
+          <span>Prime</span>
         </div>
         <button type="button" class="x-btn" data-close="verifyModal" aria-label="Cerrar">×</button>
       </div>
-      <div class="field">
-        <label for="verifyPhone">Teléfono (10 dígitos) o código RDP-...</label>
-        <input type="text" id="verifyPhone" placeholder="809 555 5555 o RDP-RIFA-9X4K2M" />
+
+      <div class="verifier-hero">
+        <div class="verifier-loupe" aria-hidden="true">🔎</div>
+        <h2 class="verifier-heading">Verificador de Números</h2>
+        <p class="verifier-sub" id="verifySubtitle">Ingresa tu número de teléfono o tu número asignado para consultar tus compras</p>
+        <div class="verifier-alert">🚫 No enviamos números por WhatsApp</div>
       </div>
-      <button type="button" class="confirm-btn" id="btnVerifySearch" style="padding:12px;">Verificar estado</button>
+
+      <div class="verifier-steps">
+        <div class="verifier-step">
+          <span class="step-badge ok">✓</span>
+          <div><strong>Compraste y subiste tu comprobante</strong></div>
+        </div>
+        <div class="verifier-step">
+          <span class="step-badge wait">⏳</span>
+          <div><strong>Validamos tu pago</strong><br><span style="color:var(--muted);">Entre 1 y 24 horas.</span></div>
+        </div>
+        <div class="verifier-step">
+          <span class="step-badge find">🔎</span>
+          <div><strong>Tus números aparecen aquí</strong><br><span style="color:var(--muted);">Búscalos con el mismo teléfono que pusiste al comprar.</span></div>
+        </div>
+      </div>
+
+      <div class="verifier-box">
+        <div class="field">
+          <span class="step-pill p1">▼ Paso 1 de 2</span>
+          <label for="verifyRifaSelect">Selecciona la Dinámica</label>
+          <select id="verifyRifaSelect">
+            <option value="rifa_1" selected>🎯 Suzuki Address 125 × RD$ 200 (rifa_1)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="step-pill p2">● Paso 2 de 2</span>
+          <label for="verifyPhone">🎟 Número de Teléfono o #Número</label>
+          <input type="text" id="verifyPhone" inputmode="numeric" placeholder="Ej: 8091234567 o 0001" />
+        </div>
+
+        <button type="button" class="btn-buscar" id="btnVerifySearch">🔎 BUSCAR</button>
+        <p class="verifier-tip">ℹ Puedes buscar por tu número de teléfono completo o por uno de tus números asignados</p>
+      </div>
+
       <div id="verifyOut" style="margin-top:14px;"></div>
     </div>
   </div>
@@ -803,19 +994,19 @@
       <div class="sheet-top">
         <div>
           <h2 class="sheet-title">Términos, Privacidad y Reglas</h2>
-          <p class="sheet-sub">Larifadel Pueblo RD</p>
+          <p class="sheet-sub">Bóveda Prime</p>
         </div>
         <button type="button" class="x-btn" data-close="legalModal" aria-label="Cerrar">×</button>
       </div>
       <div class="legal-copy">
         <h3>1. Elegibilidad y Dinámica</h3>
-        <p>Participación válida para mayores de 18 años. Cada boleto tiene el valor indicado en la rifa activa. La fecha oficial del sorteo se habilita al alcanzar el 80% de venta.</p>
+        <p>Participación válida para mayores de 18 años. Pool de 10,000 boletos; cada boleto tiene el valor indicado en la rifa activa. La fecha oficial del sorteo se habilita al alcanzar el 80% de venta.</p>
         <h3>2. Validación de Comprobantes</h3>
         <p>Los pedidos permanecen en estado pendiente hasta que el equipo administrativo confirme la acreditación bancaria en un plazo estimado de 1 a 24 horas.</p>
         <h3>3. Privacidad y Datos</h3>
         <p>El nombre, teléfono y comprobante se utilizan exclusivamente para validar pagos, asignar boletos y contactar a los ganadores.</p>
         <h3>4. Propiedad Intelectual</h3>
-        <p>Diseño, marca y operación de Larifadel Pueblo RD. Prohibida la reproducción no autorizada.</p>
+        <p>Diseño, marca y operación de Bóveda Prime. Prohibida la reproducción no autorizada.</p>
       </div>
     </div>
   </div>
@@ -843,31 +1034,31 @@
       gestionarPedido: "https://gestionarpedido-ee2stompua-ue.a.run.app"
     };
 
-    // Catálogo interno para futuras rifas: solo se muestra la activa en pantalla.
+    // Catálogo interno: pool de 10,000 boletos por defecto
     const RIFAS_CATALOGO = {
       rifa_1: {
         titulo: "Suzuki Address 125",
-        etiqueta: "Edición Oficial",
+        etiqueta: "Edición Prime",
         imagen: "./suzuki-address-125.jpg",
         precioUnitario: 200,
-        totalBoletos: 1000,
-        subtitulo: "Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
+        totalBoletos: 10000,
+        subtitulo: "10,000 boletos · Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
       },
       rifa_2: {
         titulo: "Próxima Rifa #2",
-        etiqueta: "Edición Especial",
+        etiqueta: "Edición Prime",
         imagen: "./suzuki-address-125.jpg",
         precioUnitario: 200,
-        totalBoletos: 1000,
-        subtitulo: "Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
+        totalBoletos: 10000,
+        subtitulo: "10,000 boletos · Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
       },
       rifa_3: {
         titulo: "Próxima Rifa #3",
-        etiqueta: "Edición Especial",
+        etiqueta: "Edición Prime",
         imagen: "./suzuki-address-125.jpg",
         precioUnitario: 200,
-        totalBoletos: 1000,
-        subtitulo: "Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
+        totalBoletos: 10000,
+        subtitulo: "10,000 boletos · Compra desde 1 boleto · Fecha oficial al alcanzar el 80%"
       }
     };
 
@@ -877,6 +1068,32 @@
 
     let currentUnitPrice = RIFAS_CATALOGO[DEFAULT_RIFA_ID].precioUnitario;
     let currentMaxPool = RIFAS_CATALOGO[DEFAULT_RIFA_ID].totalBoletos;
+
+    // Generar estrellas pequeñas animadas por detrás de la foto de la rifa
+    (() => {
+      const container = document.getElementById("heroStars");
+      if (!container) return;
+      const starCount = 34;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < starCount; i += 1) {
+        const star = document.createElement("span");
+        star.className = "hero-star";
+        const size = (i % 4 === 0) ? 3.5 : (i % 2 === 0 ? 2.4 : 1.7);
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${(i * 37) % 98 + 1}%`;
+        star.style.top = `${(i * 53) % 94 + 3}%`;
+        star.style.setProperty("--dur", `${2.2 + (i % 5) * 0.7}s`);
+        star.style.setProperty("--delay", `${(i % 7) * 0.35}s`);
+        if (i % 3 === 0) {
+          star.style.background = "#fde047";
+        } else if (i % 5 === 0) {
+          star.style.background = "#7dd3fc";
+        }
+        frag.appendChild(star);
+      }
+      container.appendChild(frag);
+    })();
 
     function sanitizeRifaId(raw) {
       const clean = String(raw ?? "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
@@ -904,6 +1121,15 @@
 
     const normalizePhone = (raw) => String(raw ?? "").replace(/\D/g, "");
 
+    function formatTicketNumber(raw, poolSize = currentMaxPool) {
+      const digits = String(raw ?? "").replace(/\D/g, "");
+      if (!digits) return null;
+      const width = Math.max(4, String(poolSize).length);
+      const n = Number(digits);
+      if (!Number.isFinite(n) || n <= 0) return null;
+      return String(n).padStart(width, "0");
+    }
+
     function getSantoDomingoDateKey() {
       return new Intl.DateTimeFormat("en-CA", {
         timeZone: "America/Santo_Domingo",
@@ -920,7 +1146,7 @@
     }
 
     function generateDailyBlessedCodes(rifaId, count = 10) {
-      const seed = `LARIFADEL-PUEBLO-RD-${rifaId}-${getSantoDomingoDateKey()}`;
+      const seed = `BOVEDA-PRIME-${rifaId}-${getSantoDomingoDateKey()}`;
       let h = 2166136261 >>> 0;
       for (let i = 0; i < seed.length; i += 1) {
         h ^= seed.charCodeAt(i);
@@ -986,6 +1212,7 @@
 
     const qtyInput = document.getElementById("qtyInput");
     const totalText = document.getElementById("totalText");
+    const verifyRifaSelect = document.getElementById("verifyRifaSelect");
 
     function updatePackagePrices(price) {
       document.querySelectorAll("[data-pkg-qty]").forEach((el) => {
@@ -1009,7 +1236,7 @@
       const img = String(data.imagen || preset.imagen);
       const subtitle = String(data.subtitulo || preset.subtitulo);
       const price = Math.max(1, Number(data.precioUnitario || preset.precioUnitario));
-      const pool = Math.max(10, Number(data.totalBoletos || preset.totalBoletos));
+      const pool = Math.max(100, Number(data.totalBoletos || preset.totalBoletos));
 
       currentUnitPrice = price;
       currentMaxPool = pool;
@@ -1021,10 +1248,13 @@
       document.getElementById("raffleSubtitleView").textContent = subtitle;
       document.getElementById("pkgModalTitle").textContent = `${title} — Paquetes`;
       document.getElementById("checkoutTitle").textContent = title;
-      document.getElementById("checkoutSubtitle").textContent = "Completa tu compra en Larifadel Pueblo RD";
-      document.getElementById("verifySubtitle").textContent = "Consulta por teléfono o código de confirmación";
+      document.getElementById("checkoutSubtitle").textContent = "Completa tu compra en Bóveda Prime";
       document.getElementById("heroImg").src = img;
-      document.getElementById("heroImg").alt = `${title} — Larifadel Pueblo RD`;
+      document.getElementById("heroImg").alt = `${title} — Bóveda Prime`;
+
+      if (verifyRifaSelect && verifyRifaSelect.querySelector(`option[value="${rifaId}"]`)) {
+        verifyRifaSelect.querySelector(`option[value="${rifaId}"]`).textContent = `🎯 ${title} × RD$ ${price} (${rifaId})`;
+      }
 
       updatePackagePrices(price);
       setQty(qtyInput.value);
@@ -1032,6 +1262,7 @@
 
     function subscribeToRifa(rifaId) {
       currentRifaId = sanitizeRifaId(rifaId);
+      if (verifyRifaSelect) verifyRifaSelect.value = currentRifaId;
       if (unsubscribeRifa) {
         unsubscribeRifa();
         unsubscribeRifa = null;
@@ -1190,6 +1421,7 @@
           if (Number.isFinite(asNum)) {
             taken.add(String(asNum));
             taken.add(String(asNum).padStart(3, "0"));
+            taken.add(String(asNum).padStart(4, "0"));
           }
         }
       } catch (_) {}
@@ -1202,7 +1434,7 @@
 
       const chosen = [];
       for (let i = 1; i <= currentMaxPool && chosen.length < cantidad; i += 1) {
-        const padded = String(i).padStart(3, "0");
+        const padded = formatTicketNumber(i, currentMaxPool);
         const plain = String(i);
         if (!taken.has(padded) && !taken.has(plain)) {
           chosen.push(padded);
@@ -1237,7 +1469,7 @@
       }
 
       btnSubmit.disabled = true;
-      setFeedback("ok", "Reservando boletos libres y enviando comprobante...");
+      setFeedback("ok", "Reservando boletos libres (1–10,000) y enviando comprobante...");
 
       try {
         const voucherBase64 = await fileToBase64(file);
@@ -1275,8 +1507,7 @@
 
         if (lastError || !data) throw lastError || new Error("No se pudo registrar el pedido.");
 
-        const codigo = data.codigoConfirmacion || data.pedidoId || "PENDIENTE";
-        setFeedback("ok", `Pedido registrado (${cantidad} boletos). Código único: ${codigo}. Estado: ${data.estado || "pendiente_aprobacion"}.`);
+        setFeedback("ok", `Pedido registrado (${cantidad} boletos). Consúltalo en el Verificador usando tu teléfono ${telefono}. Estado: ${data.estado || "pendiente_aprobacion"}.`);
         orderForm.reset();
         selectedBank = ""; selectedAcct = "";
         bankDetail.classList.remove("show");
@@ -1293,44 +1524,87 @@
     });
 
     const verifyOut = document.getElementById("verifyOut");
-    document.getElementById("btnVerifySearch").addEventListener("click", async () => {
-      const rawQuery = document.getElementById("verifyPhone").value.trim();
-      const phone = normalizePhone(rawQuery);
-      const isCode = /^RDP-/i.test(rawQuery);
 
-      if (!isCode && phone.length < 10) {
-        verifyOut.innerHTML = `<div class="verify-banner empty">Escribe el teléfono (10 dígitos) o el código RDP-... con el que hiciste el pedido.</div>`;
+    function renderEmptyVerifierState() {
+      verifyOut.innerHTML = `
+        <div class="empty-state-card">
+          <div style="font-size:2.1rem;" aria-hidden="true">⏳</div>
+          <h4>Todavía no vemos tus números</h4>
+          <div class="help-box gold">
+            <strong>¿Compraste hace menos de 24 horas?</strong><br>
+            Tu compra puede estar aún en validación. Los números aparecerán aquí en cuanto se apruebe.
+          </div>
+          <div class="help-box slate">
+            <strong>¿Ya pasaron más de 24 horas?</strong><br>
+            Comprueba que el teléfono sea el mismo que pusiste al comprar.
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById("btnVerifySearch").addEventListener("click", async () => {
+      const targetRifaId = sanitizeRifaId(verifyRifaSelect?.value || currentRifaId);
+      const rawQuery = document.getElementById("verifyPhone").value.trim();
+      const digits = normalizePhone(rawQuery);
+
+      if (digits.length < 1) {
+        verifyOut.innerHTML = `<div class="verify-banner empty">Escribe tu número de teléfono (10 dígitos) o un #Número asignado.</div>`;
         return;
       }
-      verifyOut.innerHTML = `<div style="padding:8px 0;color:var(--muted);">Buscando...</div>`;
-      try {
-        const param = isCode
-          ? `codigo=${encodeURIComponent(rawQuery.toUpperCase())}`
-          : `telefono=${encodeURIComponent(phone)}`;
-        const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(currentRifaId)}&${param}`);
-        const data = await res.json();
-        if (!res.ok || data.ok === false) throw new Error(data.error || "Error consultando pedidos.");
 
-        const items = Array.isArray(data.pedidos) ? data.pedidos : [];
+      verifyOut.innerHTML = `<div style="padding:8px 0;color:var(--muted);text-align:center;">Buscando en ${escapeHTML(targetRifaId)}...</div>`;
+
+      try {
+        let items = [];
+        if (digits.length >= 7) {
+          const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(targetRifaId)}&telefono=${encodeURIComponent(digits)}`);
+          const data = await res.json();
+          if (!res.ok || data.ok === false) throw new Error(data.error || "Error consultando pedidos.");
+          items = Array.isArray(data.pedidos) ? data.pedidos : [];
+        } else {
+          // Búsqueda por #Número (filtra entre los ocupados devueltos por verificarBoletos)
+          const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(targetRifaId)}`);
+          const data = await res.json();
+          const ocupados = Array.isArray(data.ocupados) ? data.ocupados : [];
+          const targetNum = String(Number(digits));
+          const match = ocupados.find((o) => String(Number(String(o.numero || "").replace(/\D/g, ""))) === targetNum);
+          if (match && match.telefono) {
+            const subRes = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(targetRifaId)}&telefono=${encodeURIComponent(normalizePhone(match.telefono))}`);
+            const subData = await subRes.json();
+            items = Array.isArray(subData.pedidos) ? subData.pedidos : [];
+          }
+        }
+
         if (!items.length) {
-          verifyOut.innerHTML = `<div class="verify-banner empty">No hay boletos asociados a este dato.</div>`;
+          renderEmptyVerifierState();
           return;
         }
-        let activeTickets = 0, pendingTickets = 0;
+
+        let activeTickets = 0;
+        let pendingTickets = 0;
+
         const rows = items.map((item) => {
-          const qty = Math.max(0, Number(item.cantidad || (Array.isArray(item.numeros) ? item.numeros.length : 0)));
+          const nums = Array.isArray(item.numeros) ? item.numeros : [];
+          const qty = Math.max(0, Number(item.cantidad || nums.length));
           const total = Math.max(0, Number(item.total || qty * currentUnitPrice));
           const estado = String(item.estado || "pendiente_aprobacion");
           const approved = estado === "aprobado";
-          if (approved) activeTickets += qty; else if (estado === "pendiente_aprobacion") pendingTickets += qty;
+          if (approved) activeTickets += qty;
+          else if (estado === "pendiente_aprobacion") pendingTickets += qty;
+
+          const numsHtml = nums.length
+            ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">${nums.map((n) => `<span class="mono" style="padding:3px 8px;border-radius:8px;background:#131c33;border:1px solid var(--line);font-size:0.78rem;color:#fef08a;">#${escapeHTML(n)}</span>`).join("")}</div>`
+            : "";
+
           return `
-            <div style="margin-bottom:8px;padding:10px;border-radius:12px;background:#090d16;border:1px solid var(--line);">
-              • Código: <strong class="mono">${escapeHTML(item.codigoConfirmacion || item.pedidoId || "")}</strong> ·
-              <strong class="mono">${qty}</strong> boletos (<span class="mono">RD$ ${total.toLocaleString("es-DO")}</span>) —
+            <div style="margin-bottom:8px;padding:12px;border-radius:14px;background:#090d16;border:1px solid var(--line);">
+              • <strong class="mono">${qty}</strong> boletos (<span class="mono">RD$ ${total.toLocaleString("es-DO")}</span>) —
               <strong style="color:${approved ? "#4ade80" : estado === "denegado" ? "#f87171" : "#fde047"};">${escapeHTML(estado)}</strong>
+              ${numsHtml}
             </div>
           `;
         });
+
         const banners = [];
         if (activeTickets > 0) banners.push(`<div class="verify-banner active">Tienes ${activeTickets} boletos activos.</div>`);
         if (pendingTickets > 0) banners.push(`<div class="verify-banner pending">Tienes ${pendingTickets} boletos pendientes de aprobación.</div>`);
