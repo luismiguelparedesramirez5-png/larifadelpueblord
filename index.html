@@ -827,7 +827,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyARZ0K-mTWiKYEGo4RYtcsEq2GHLHsr0ek",
@@ -884,7 +884,6 @@
     let currentMaxPool = TOTAL_BOLETOS;
     let isSubmittingOrder = false;
     let isRifaClosed = false;
-    let didInitBlessed = false;
 
     (() => {
       const container = document.getElementById("heroStars");
@@ -948,56 +947,6 @@
       return `Error al registrar el pedido (HTTP ${status}).`;
     }
 
-    window.evaluarBendecidosPedido = function ({ boletosPedido = [], telefonoCliente = "", rifaData = {}, pedidosAprobados = [] }) {
-      const bendecidos = Array.isArray(rifaData.numerosBendecidos) ? rifaData.numerosBendecidos.map(normalizeBlessedCode).filter(Boolean) : [];
-      const agotados = new Set((Array.isArray(rifaData.bendecidosAgotados) ? rifaData.bendecidosAgotados : []).map(normalizeBlessedCode).filter(Boolean));
-      const telCliente = normalizePhone(telefonoCliente);
-
-      const coincidencias = boletosPedido
-        .map((b) => formatTicketNumber(b, TOTAL_BOLETOS))
-        .filter((b) => b && bendecidos.includes(b));
-
-      if (coincidencias.length === 0) {
-        return { tieneBendecido: false, alertas: [], elegibles: [] };
-      }
-
-      const yaTieneBendecidoAprobado = pedidosAprobados.some((p) => {
-        if (p.estado !== "aprobado") return false;
-        if (normalizePhone(p.telefono) !== telCliente) return false;
-        const bol = Array.isArray(p.boletos || p.numeros) ? (p.boletos || p.numeros).map((x) => formatTicketNumber(x, TOTAL_BOLETOS)) : [];
-        return bol.some((b) => b && bendecidos.includes(b));
-      });
-
-      const alertas = [];
-      const elegibles = [];
-
-      for (const num of coincidencias) {
-        if (agotados.has(num)) {
-          alertas.push(`El número bendecido #${num} ya está AGOTADO.`);
-        } else if (yaTieneBendecidoAprobado) {
-          alertas.push(`Alerta: el teléfono ${telefonoCliente} ya tiene 1 bendecido aprobado (límite 1 por teléfono).`);
-        } else {
-          elegibles.push(num);
-        }
-      }
-
-      if (elegibles.length > 1) {
-        alertas.push(`Alerta: este pedido trae ${elegibles.length} bendecidos (${elegibles.join(", ")}); aprueba solo 1.`);
-      }
-
-      return { tieneBendecido: true, alertas, elegibles };
-    };
-
-    async function parseJsonSafe(res) {
-      const rawText = await res.text();
-      if (!rawText) return {};
-      try {
-        return JSON.parse(rawText);
-      } catch (_) {
-        return { error: `Respuesta no válida del servidor (HTTP ${res.status}).` };
-      }
-    }
-
     function formatTicketNumber(raw, poolSize = currentMaxPool) {
       const digits = String(raw ?? "").replace(/\D/g, "");
       if (!digits) return null;
@@ -1012,13 +961,14 @@
       return String(Number(digits) % TOTAL_BOLETOS).padStart(TICKET_WIDTH, "0");
     }
 
-    function generarDiezBendecidosAleatorios() {
-      const set = new Set();
-      while (set.size < 10) {
-        const n = randomIntInclusive(0, TOTAL_BOLETOS - 1);
-        set.add(String(n).padStart(TICKET_WIDTH, "0"));
+    async function parseJsonSafe(res) {
+      const rawText = await res.text();
+      if (!rawText) return {};
+      try {
+        return JSON.parse(rawText);
+      } catch (_) {
+        return { error: rawText.slice(0, 220) || `Respuesta no válida del servidor (HTTP ${res.status}).` };
       }
-      return Array.from(set).sort((a, b) => Number(a) - Number(b));
     }
 
     const blessedAccordion = document.getElementById("blessedAccordion");
@@ -1130,8 +1080,8 @@
 
     function applyRifaMeta(rifaId, data = {}) {
       const preset = RIFAS_CATALOGO[rifaId] || RIFAS_CATALOGO[DEFAULT_RIFA_ID];
-      const title = String(data.titulo || preset.titulo);
-      const badge = String(data.etiqueta || preset.etiqueta);
+      const title = String(data.titulo || preset.titulo).trim();
+      const badge = String(data.etiqueta || preset.etiqueta).trim();
       const img = String(data.imagen || preset.imagen);
       const subtitle = String(data.subtitulo || preset.subtitulo);
       const price = Math.max(1, Number(data.precioUnitario ?? data.precioBoleto ?? preset.precioUnitario));
@@ -1171,7 +1121,7 @@
       applyRifaMeta(currentRifaId, {});
       const rifaRef = doc(db, "rifas", currentRifaId);
 
-      unsubscribeRifa = onSnapshot(rifaRef, async (snap) => {
+      unsubscribeRifa = onSnapshot(rifaRef, (snap) => {
         if (!snap.exists()) return;
         const data = snap.data() || {};
         applyRifaMeta(currentRifaId, data);
@@ -1192,25 +1142,8 @@
         const bendecidosValidos = Array.isArray(data.numerosBendecidos)
           ? data.numerosBendecidos.map(String).filter((x) => /^\d{4}$/.test(x))
           : [];
-
-        if (bendecidosValidos.length !== 10 && !didInitBlessed) {
-          didInitBlessed = true;
-          const nuevos = generarDiezBendecidosAleatorios();
-          try {
-            await setDoc(rifaRef, {
-              numerosBendecidos: nuevos,
-              bendecidosPremio: typeof data.bendecidosPremio === "number" ? data.bendecidosPremio : BLESSED_PRIZE,
-              bendecidosAgotados: Array.isArray(data.bendecidosAgotados) ? data.bendecidosAgotados : [],
-              bendecidosGanadores: data.bendecidosGanadores && typeof data.bendecidosGanadores === "object" ? data.bendecidosGanadores : {}
-            }, { merge: true });
-          } catch (e) {
-            console.warn("No se pudieron guardar los bendecidos iniciales en Firestore:", e);
-            renderBlessedNumbers(nuevos, data.bendecidosAgotados || [], data.bendecidosGanadores || {}, null);
-          }
-          return;
-        }
-
-        const claimed = data.bendecidosAgotados || data.numerosBendecidosAgotados || [];
+        const claimed = (Array.isArray(data.bendecidosAgotados) ? data.bendecidosAgotados : [])
+          .filter((x) => String(x || "").trim() !== "");
         const ganadores = data.bendecidosGanadores || {};
         const explicitRemaining = typeof data.bendecidosDisponibles === "number" ? data.bendecidosDisponibles : null;
         renderBlessedNumbers(bendecidosValidos, claimed, ganadores, explicitRemaining);
@@ -1226,7 +1159,6 @@
           const cfg = snap.data() || {};
           const nextId = sanitizeRifaId(cfg.rifaActiva || cfg.rifaId || DEFAULT_RIFA_ID);
           if (nextId !== currentRifaId) {
-            didInitBlessed = false;
             document.getElementById("verifyOut").innerHTML = "";
             subscribeToRifa(nextId);
           }
@@ -1478,20 +1410,27 @@
         for (let attempt = 0; attempt < 4; attempt += 1) {
           const numeros = await pickFreeNumbers(currentRifaId, cantidad, blockedInAttempt);
           numerosEnviados = numeros;
+          const payload = {
+            rifaId: currentRifaId,
+            nombre,
+            telefono,
+            banco: selectedBank,
+            cuenta: selectedAcct,
+            cantidad,
+            numeros,
+            precioUnitario: currentUnitPrice,
+            total: cantidad * currentUnitPrice,
+            mimeType: voucher.mimeType,
+            fileName: voucher.fileName,
+            voucherBase64: voucher.base64,
+            comprobanteBase64: voucher.base64
+          };
+
           const res = await fetch(ENDPOINTS.crearPedido, {
             method: "POST",
+            mode: "cors",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              rifaId: currentRifaId,
-              nombre,
-              telefono,
-              banco: selectedBank,
-              numeros,
-              precioUnitario: currentUnitPrice,
-              mimeType: voucher.mimeType,
-              fileName: voucher.fileName,
-              voucherBase64: voucher.base64
-            })
+            body: JSON.stringify(payload)
           });
           const body = await parseJsonSafe(res);
           if (res.ok && body.ok !== false) {
