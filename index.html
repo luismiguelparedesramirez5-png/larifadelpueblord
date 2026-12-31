@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#05070e" />
-  <meta name="description" content="Bóveda Prime — Plataforma Oficial de Boletos. Participa por la Suzuki Address 125, consulta tus boletos por teléfono y valida tu pago de forma segura." />
-  <title>Bóveda Prime — Plataforma Oficial</title>
+  <meta name="description" content="Bóveda Prime — Plataforma Oficial de Boletos. Participa por la HAOJUE EXPRESS 125 2027 el original, consulta tus boletos por teléfono y valida tu pago de forma segura." />
+  <title>Bóveda Prime — HAOJUE EXPRESS 125 2027 el original</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -235,6 +235,7 @@
       background: rgba(24, 20, 10, 0.55); color: #fde047; font-size: 0.92rem; font-weight: 800; text-align: center;
     }
 
+    /* Números Bendecidos — Estilo Cuadrícula Oscura / Dorado */
     .blessed-accordion {
       margin-top: 16px; border-radius: 22px;
       background: linear-gradient(180deg, rgba(36, 31, 14, 0.42), rgba(11, 15, 26, 0.97)); overflow: hidden;
@@ -261,12 +262,52 @@
     .blessed-banner-amount { display: block; margin-top: 2px; font-size: 1.38rem; font-weight: 900; color: var(--gold); }
     .blessed-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
     @media (max-width: 520px) { .blessed-grid { grid-template-columns: repeat(2, 1fr); } }
-    .blessed-chip { position: relative; padding: 10px 8px; border-radius: 14px; background: #090d16; text-align: center; }
-    .blessed-chip strong { display: block; font-size: 1.05rem; font-weight: 900; color: #fef08a; }
-    .blessed-chip small { display: block; font-size: 0.68rem; color: #86efac; font-weight: 700; margin-top: 2px; }
-    .blessed-chip.is-claimed { opacity: 0.56; background: rgba(15, 23, 42, 0.72); }
-    .blessed-chip.is-claimed strong { text-decoration: line-through; color: #94a3b8; }
-    .blessed-chip.is-claimed small { color: #fca5a5; }
+
+    .blessed-chip {
+      position: relative;
+      padding: 12px 8px;
+      border-radius: 14px;
+      background: #0d111a;
+      border: 1.5px solid rgba(250, 204, 21, 0.35);
+      text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .blessed-chip strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.06em;
+    }
+    .blessed-chip small {
+      display: block;
+      font-size: 0.68rem;
+      color: #86efac;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+    .blessed-chip.is-claimed {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      border: 1.5px solid #fef08a;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+    }
+    .blessed-chip.is-claimed strong {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      color: #090d16;
+    }
+    .blessed-chip.is-claimed small {
+      color: #090d16;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .blessed-chip .winner-tag {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
 
     .package-trigger {
       margin-top: 16px; width: 100%; padding: 15px 18px; border-radius: 18px;
@@ -503,7 +544,7 @@
       <div class="hero-stage">
         <div class="hero-stars" id="heroStars" aria-hidden="true"></div>
         <div class="hero-media">
-          <img id="heroImg" src="./suzuki-address-125.jpg" alt="Suzuki Address 125" />
+          <img id="heroImg" src="./suzuki-address-125.jpg" alt="HAOJUE EXPRESS 125 2027 el original" />
           <div class="offer-stamp">
             <small>Por tan solo</small>
             <strong id="offerStampPrice">30 Pesitos</strong>
@@ -512,7 +553,7 @@
         </div>
       </div>
 
-      <h1 class="raffle-title" id="raffleTitleView">Suzuki Address 125 × 30</h1>
+      <h1 class="raffle-title" id="raffleTitleView">HAOJUE EXPRESS 125 2027 el original × 30</h1>
       <p class="raffle-sub" id="raffleSubtitleView">10,000 boletos · Compra desde 10 · Fecha oficial al alcanzar el 80%</p>
 
       <div class="date-pill" id="drawBadge">📅 ⏳ Fecha de asignación al 80%</div>
@@ -574,7 +615,7 @@
     <div class="sheet">
       <div class="sheet-top">
         <div>
-          <h2 class="sheet-title" id="pkgModalTitle">Suzuki Address 125 — Paquetes</h2>
+          <h2 class="sheet-title" id="pkgModalTitle">HAOJUE EXPRESS 125 2027 el original — Paquetes</h2>
           <p class="sheet-sub">Elige tu paquete de números (RD$ 30 c/u)</p>
         </div>
         <button type="button" class="x-btn" data-close="packagesModal" aria-label="Cerrar">×</button>
@@ -615,7 +656,7 @@
     <div class="sheet">
       <div class="sheet-top">
         <div>
-          <h2 class="sheet-title" id="checkoutTitle">Suzuki Address 125</h2>
+          <h2 class="sheet-title" id="checkoutTitle">HAOJUE EXPRESS 125 2027 el original</h2>
           <p class="sheet-sub" id="checkoutSubtitle">Completa tu compra en Bóveda Prime</p>
         </div>
         <button type="button" class="x-btn" data-close="checkoutModal" aria-label="Cerrar">×</button>
@@ -735,7 +776,7 @@
           <span class="step-pill p1">▼ Paso 1 de 2</span>
           <label for="verifyRifaSelect">Selecciona la Dinámica</label>
           <select id="verifyRifaSelect">
-            <option value="rifa_1" selected>🎯 Suzuki Address 125 × RD$ 30 (rifa_1)</option>
+            <option value="rifa_1" selected>🎯 HAOJUE EXPRESS 125 2027 el original × RD$ 30 (rifa_1)</option>
           </select>
         </div>
 
@@ -765,7 +806,7 @@
       </div>
       <div class="legal-copy">
         <h3>1. Elegibilidad y Dinámica</h3>
-        <p>Participación válida para mayores de 18 años. Rifa de 10,000 boletos (0000–9999) a RD$ 30 c/u, con 10 números bendecidos de RD$ 3,000. Compra mínima de 10 boletos. La fecha oficial se habilita al alcanzar el 80% de venta.</p>
+        <p>Participación válida para mayores de 18 años. Rifa de 10,000 boletos (0000–9999) a RD$ 30 c/u, con 10 números bendecidos de RD$ 3,000 (máximo 1 número bendecido por teléfono). Compra mínima de 10 boletos. La fecha oficial se habilita al alcanzar el 80% de venta.</p>
         <h3>2. Validación de Comprobantes</h3>
         <p>Los pedidos permanecen en estado pendiente hasta que el equipo administrativo confirme la acreditación bancaria en un plazo estimado de 1 a 24 horas.</p>
         <h3>3. Privacidad y Datos</h3>
@@ -781,7 +822,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyARZ0K-mTWiKYEGo4RYtcsEq2GHLHsr0ek",
@@ -807,7 +848,7 @@
 
     const RIFAS_CATALOGO = {
       rifa_1: {
-        titulo: "Suzuki Address 125",
+        titulo: "HAOJUE EXPRESS 125 2027 el original",
         etiqueta: "Prime",
         imagen: "./suzuki-address-125.jpg",
         precioUnitario: PRECIO_BOLETO,
@@ -837,6 +878,7 @@
     let currentUnitPrice = PRECIO_BOLETO;
     let currentMaxPool = TOTAL_BOLETOS;
     let isSubmittingOrder = false;
+    let didInitBlessed = false;
 
     (() => {
       const container = document.getElementById("heroStars");
@@ -886,6 +928,55 @@
 
     const normalizePhone = (raw) => String(raw ?? "").replace(/\D/g, "");
 
+    // Abrevia nombre para vista pública ("Juan Pérez" -> "Juan P.")
+    function abreviarNombre(nombreCompleto = "") {
+      const partes = String(nombreCompleto).trim().split(/\s+/).filter(Boolean);
+      if (partes.length === 0) return "";
+      if (partes.length === 1) return partes[0];
+      return `${partes[0]} ${partes[partes.length - 1][0].toUpperCase()}.`;
+    }
+
+    // Evalúa si un pedido tiene números bendecidos y aplica tope de 1 por teléfono (utilizable en admin)
+    window.evaluarBendecidosPedido = function ({ boletosPedido = [], telefonoCliente = "", rifaData = {}, pedidosAprobados = [] }) {
+      const bendecidos = Array.isArray(rifaData.numerosBendecidos) ? rifaData.numerosBendecidos.map(normalizeBlessedCode).filter(Boolean) : [];
+      const agotados = new Set((Array.isArray(rifaData.bendecidosAgotados) ? rifaData.bendecidosAgotados : []).map(normalizeBlessedCode).filter(Boolean));
+      const telCliente = normalizePhone(telefonoCliente);
+
+      const coincidencias = boletosPedido
+        .map((b) => formatTicketNumber(b, TOTAL_BOLETOS))
+        .filter((b) => b && bendecidos.includes(b));
+
+      if (coincidencias.length === 0) {
+        return { tieneBendecido: false, alertas: [], elegibles: [] };
+      }
+
+      const yaTieneBendecidoAprobado = pedidosAprobados.some((p) => {
+        if (p.estado !== "aprobado") return false;
+        if (normalizePhone(p.telefono) !== telCliente) return false;
+        const bol = Array.isArray(p.boletos || p.numeros) ? (p.boletos || p.numeros).map((x) => formatTicketNumber(x, TOTAL_BOLETOS)) : [];
+        return bol.some((b) => b && bendecidos.includes(b));
+      });
+
+      const alertas = [];
+      const elegibles = [];
+
+      for (const num of coincidencias) {
+        if (agotados.has(num)) {
+          alertas.push(`El número bendecido #${num} ya está AGOTADO.`);
+        } else if (yaTieneBendecidoAprobado) {
+          alertas.push(`Alerta: el teléfono ${telefonoCliente} ya tiene 1 bendecido aprobado (límite 1 por teléfono).`);
+        } else {
+          elegibles.push(num);
+        }
+      }
+
+      if (elegibles.length > 1) {
+        alertas.push(`Alerta: este pedido trae ${elegibles.length} bendecidos (${elegibles.join(", ")}); aprueba solo 1.`);
+      }
+
+      return { tieneBendecido: true, alertas, elegibles };
+    };
+
     async function parseJsonSafe(res) {
       const rawText = await res.text();
       if (!rawText) return {};
@@ -904,40 +995,21 @@
       return String(n).padStart(TICKET_WIDTH, "0");
     }
 
-    function getSantoDomingoDateKey() {
-      return new Intl.DateTimeFormat("en-CA", {
-        timeZone: "America/Santo_Domingo",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-      }).format(new Date());
-    }
-
-    // Formato unificado de 4 dígitos (0000 - 9999) para bendecidos y boletos
+    // Formato unificado de 4 dígitos (0000 - 9999)
     function normalizeBlessedCode(raw) {
       const digits = String(raw ?? "").replace(/\D/g, "");
       if (!digits) return null;
       return String(Number(digits) % TOTAL_BOLETOS).padStart(TICKET_WIDTH, "0");
     }
 
-    function generateDailyBlessedCodes(rifaId, count = 10) {
-      const seed = `BOVEDA-PRIME-${rifaId}-${getSantoDomingoDateKey()}`;
-      let h = 2166136261 >>> 0;
-      for (let i = 0; i < seed.length; i += 1) {
-        h ^= seed.charCodeAt(i);
-        h = Math.imul(h, 16777619) >>> 0;
+    // Genera 10 números bendecidos aleatorios únicos de 4 dígitos ("0000" - "9999")
+    function generarDiezBendecidosAleatorios() {
+      const set = new Set();
+      while (set.size < 10) {
+        const n = randomIntInclusive(0, TOTAL_BOLETOS - 1);
+        set.add(String(n).padStart(TICKET_WIDTH, "0"));
       }
-      const used = new Set();
-      const out = [];
-      while (out.length < count) {
-        h = (Math.imul(h ^ (h >>> 15), 2246822519) + 0x9e3779b9) >>> 0;
-        const num = String(h % TOTAL_BOLETOS).padStart(TICKET_WIDTH, "0");
-        if (!used.has(num)) {
-          used.add(num);
-          out.push(num);
-        }
-      }
-      return out;
+      return Array.from(set).sort((a, b) => Number(a) - Number(b));
     }
 
     const blessedAccordion = document.getElementById("blessedAccordion");
@@ -949,10 +1021,19 @@
       blessedToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-    function renderBlessedNumbers(list, claimedList = [], explicitRemaining = null, rifaId = currentRifaId) {
-      const cleanedFromDb = Array.isArray(list) ? list.map(normalizeBlessedCode).filter(Boolean) : [];
-      const items = (cleanedFromDb.length === 10 ? cleanedFromDb : generateDailyBlessedCodes(rifaId, 10)).slice(0, 10);
+    function renderBlessedNumbers(list, claimedList = [], ganadoresMap = {}, explicitRemaining = null) {
+      const cleanedFromDb = Array.isArray(list)
+        ? list.map(String).filter((x) => /^\d{4}$/.test(x))
+        : [];
+      const items = (cleanedFromDb.length === 10 ? cleanedFromDb : []).slice(0, 10);
       const claimedSet = new Set((Array.isArray(claimedList) ? claimedList : []).map(normalizeBlessedCode).filter(Boolean));
+      const ganadores = ganadoresMap && typeof ganadoresMap === "object" ? ganadoresMap : {};
+
+      if (items.length === 0) {
+        blessedAvailabilityPill.textContent = "Cargando números...";
+        document.getElementById("blessedGrid").innerHTML = "";
+        return;
+      }
 
       let remainingCount = items.filter((n) => !claimedSet.has(n)).length;
       if (typeof explicitRemaining === "number" && !Number.isNaN(explicitRemaining)) {
@@ -967,15 +1048,20 @@
         blessedAvailabilityPill.textContent = `Quedan ${remainingCount} ${remainingCount === 1 ? "número disponible" : "números disponibles"}`;
         blessedAvailabilityPill.classList.add("low");
       } else {
-        blessedAvailabilityPill.textContent = "Últimos números disponibles";
+        blessedAvailabilityPill.textContent = "10 números disponibles";
       }
 
       document.getElementById("blessedGrid").innerHTML = items.map((num) => {
         const isClaimed = claimedSet.has(num);
+        const rawGanador = ganadores[num] || "";
+        const nombreCorto = rawGanador && rawGanador !== "pendiente" ? abreviarNombre(rawGanador) : "";
         return `
-          <div class="blessed-chip orbit-border gold-orbit ${isClaimed ? "is-claimed" : ""}">
-            <strong class="mono">#${escapeHTML(num)}</strong>
-            <small>${isClaimed ? "Agotado" : `RD$ ${BLESSED_PRIZE.toLocaleString("es-DO")}`}</small>
+          <div class="blessed-chip ${isClaimed ? "is-claimed" : ""}">
+            <strong class="mono">${escapeHTML(num)}</strong>
+            ${isClaimed
+              ? `<small>👑 ¡SALIÓ!</small>${nombreCorto ? `<span class="winner-tag">${escapeHTML(nombreCorto)}</span>` : `<span class="winner-tag">Agotado</span>`}`
+              : `<small>RD$ ${BLESSED_PRIZE.toLocaleString("es-DO")}</small>`
+            }
           </div>
         `;
       }).join("");
@@ -1006,7 +1092,7 @@
 
     function applyRifaMeta(rifaId, data = {}) {
       const preset = RIFAS_CATALOGO[rifaId] || RIFAS_CATALOGO[DEFAULT_RIFA_ID];
-      const title = String(data.titulo || preset.titulo);
+      const title = String(data.titulo && data.titulo !== "Suzuki Address 125" ? data.titulo : preset.titulo);
       const badge = String(data.etiqueta || preset.etiqueta);
       const img = String(data.imagen || preset.imagen);
       const subtitle = String(data.subtitulo || preset.subtitulo);
@@ -1044,9 +1130,9 @@
       }
 
       applyRifaMeta(currentRifaId, {});
-      renderBlessedNumbers([], [], null, currentRifaId);
+      const rifaRef = doc(db, "rifas", currentRifaId);
 
-      unsubscribeRifa = onSnapshot(doc(db, "rifas", currentRifaId), (snap) => {
+      unsubscribeRifa = onSnapshot(rifaRef, async (snap) => {
         if (!snap.exists()) return;
         const data = snap.data() || {};
         applyRifaMeta(currentRifaId, data);
@@ -1058,9 +1144,32 @@
           ? `📅 Fecha oficial del sorteo: ${String(data.fechaSorteo)}`
           : "📅 ⏳ Fecha de asignación al 80%";
 
+        // Verifica si Firestore ya tiene los 10 bendecidos de 4 dígitos; si no, los genera y guarda una sola vez
+        const bendecidosValidos = Array.isArray(data.numerosBendecidos)
+          ? data.numerosBendecidos.map(String).filter((x) => /^\d{4}$/.test(x))
+          : [];
+
+        if (bendecidosValidos.length !== 10 && !didInitBlessed) {
+          didInitBlessed = true;
+          const nuevos = generarDiezBendecidosAleatorios();
+          try {
+            await setDoc(rifaRef, {
+              numerosBendecidos: nuevos,
+              bendecidosPremio: typeof data.bendecidosPremio === "number" ? data.bendecidosPremio : BLESSED_PRIZE,
+              bendecidosAgotados: Array.isArray(data.bendecidosAgotados) ? data.bendecidosAgotados : [],
+              bendecidosGanadores: data.bendecidosGanadores && typeof data.bendecidosGanadores === "object" ? data.bendecidosGanadores : {}
+            }, { merge: true });
+          } catch (e) {
+            console.warn("No se pudieron guardar los bendecidos iniciales en Firestore:", e);
+            renderBlessedNumbers(nuevos, data.bendecidosAgotados || [], data.bendecidosGanadores || {}, null);
+          }
+          return;
+        }
+
         const claimed = data.bendecidosAgotados || data.numerosBendecidosAgotados || [];
+        const ganadores = data.bendecidosGanadores || {};
         const explicitRemaining = typeof data.bendecidosDisponibles === "number" ? data.bendecidosDisponibles : null;
-        renderBlessedNumbers(data.numerosBendecidos, claimed, explicitRemaining, currentRifaId);
+        renderBlessedNumbers(bendecidosValidos, claimed, ganadores, explicitRemaining);
       }, () => {});
     }
 
@@ -1073,6 +1182,7 @@
           const cfg = snap.data() || {};
           const nextId = sanitizeRifaId(cfg.rifaActiva || cfg.rifaId || DEFAULT_RIFA_ID);
           if (nextId !== currentRifaId) {
+            didInitBlessed = false;
             document.getElementById("verifyOut").innerHTML = "";
             subscribeToRifa(nextId);
           }
