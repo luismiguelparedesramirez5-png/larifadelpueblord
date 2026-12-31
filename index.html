@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#05070e" />
-  <meta name="description" content="Bóveda Prime — Plataforma Oficial de Boletos. Participa por la HAOJUE EXPRESS 125 2027 el original, fecha al 80% (cierre al 100%), referencia Florida Lottery Pick 3 + Fireball y consulta tus boletos por teléfono." />
-  <title>Bóveda Prime — HAOJUE EXPRESS 125 2027 el original</title>
+  <meta name="description" content="Bóveda Prime — Plataforma Oficial de Boletos. Participa por la Suzuki Address 125, fecha al 80% (cierre al 100%), referencia Florida Lottery Pick 3 + Fireball y consulta tus boletos por teléfono." />
+  <title>Bóveda Prime — Suzuki Address 125</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -314,6 +314,10 @@
       color: #fef08a; display: flex; align-items: center; justify-content: space-between;
       font-size: 0.96rem; font-weight: 800; cursor: pointer;
     }
+    .package-trigger:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
 
     .progress-wrap { margin-top: 18px; }
     .progress-head {
@@ -338,6 +342,12 @@
       background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
       color: #fff; font-weight: 900; font-size: 0.96rem; letter-spacing: 0.06em;
       text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 30px rgba(139, 92, 246, 0.36);
+    }
+    .btn-buy:disabled {
+      background: #334155;
+      color: #cbd5e1;
+      box-shadow: none;
+      cursor: not-allowed;
     }
 
     .modal {
@@ -370,6 +380,7 @@
       text-align: center; cursor: pointer; transition: transform 0.15s ease;
     }
     .pkg-card:hover { transform: translateY(-2px); }
+    .pkg-card:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
     .pkg-badge {
       position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
       padding: 2px 10px; border-radius: 999px; background: var(--gold); color: #090d16;
@@ -549,16 +560,16 @@
       <div class="hero-stage">
         <div class="hero-stars" id="heroStars" aria-hidden="true"></div>
         <div class="hero-media">
-          <img id="heroImg" src="./E521AF08-F6B1-44D8-894E-AC90B2B625AC.png" alt="HAOJUE EXPRESS 125 2027 el original" />
+          <img id="heroImg" src="./suzuki-address-125.jpg" alt="Suzuki Address 125" />
           <div class="offer-stamp">
             <small>Por tan solo</small>
-            <strong id="offerStampPrice">30 Pesitos</strong>
+            <strong id="offerStampPrice">35 Pesitos</strong>
           </div>
           <span class="premium-stamp" id="raffleBadge">Prime</span>
         </div>
       </div>
 
-      <h1 class="raffle-title" id="raffleTitleView">HAOJUE EXPRESS 125 2027 el original × 30</h1>
+      <h1 class="raffle-title" id="raffleTitleView">Suzuki Address 125 × 35</h1>
       <p class="raffle-sub" id="raffleSubtitleView">10,000 boletos · Compra desde 10 · Fecha al 80% · Cierre al 100% · Ref. Florida P3 + Fireball</p>
 
       <div class="date-pill" id="drawBadge">📅 ⏳ Fecha al 80% (cierre al 100%) · Ref. Florida P3 + Fireball</div>
@@ -596,7 +607,7 @@
 
       <div class="buy-strip">
         <div>
-          <div class="price-big mono">RD$ <span id="unitPriceView">30</span></div>
+          <div class="price-big mono">RD$ <span id="unitPriceView">35</span></div>
           <div class="price-min">10,000 boletos · Mínimo: 10 · Máximo: 200</div>
         </div>
         <button type="button" class="btn-buy" id="openCheckout">Comprar</button>
@@ -620,8 +631,8 @@
     <div class="sheet">
       <div class="sheet-top">
         <div>
-          <h2 class="sheet-title" id="pkgModalTitle">HAOJUE EXPRESS 125 2027 el original — Paquetes</h2>
-          <p class="sheet-sub">Elige tu paquete de números (RD$ 30 c/u)</p>
+          <h2 class="sheet-title" id="pkgModalTitle">Suzuki Address 125 — Paquetes</h2>
+          <p class="sheet-sub">Elige tu paquete de números (RD$ 35 c/u)</p>
         </div>
         <button type="button" class="x-btn" data-close="packagesModal" aria-label="Cerrar">×</button>
       </div>
@@ -629,28 +640,28 @@
       <div class="pkg-grid">
         <button type="button" class="pkg-card pkg-green orbit-border" data-qty="10">
           <div class="pkg-icon">⛳</div><div class="pkg-tier">Amateur</div>
-          <div class="pkg-num mono">10</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="10">RD$ 300</div>
+          <div class="pkg-num mono">10</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="10">RD$ 350</div>
         </button>
         <button type="button" class="pkg-card pkg-gold orbit-border gold-orbit" data-qty="20">
           <span class="pkg-badge">★ POPULAR</span>
           <div class="pkg-icon">🚀</div><div class="pkg-tier">Pro</div>
-          <div class="pkg-num mono">20</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="20">RD$ 600</div>
+          <div class="pkg-num mono">20</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="20">RD$ 700</div>
         </button>
         <button type="button" class="pkg-card pkg-cyan orbit-border" data-qty="35">
           <div class="pkg-icon">🏆</div><div class="pkg-tier">Elite</div>
-          <div class="pkg-num mono">35</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="35">RD$ 1,050</div>
+          <div class="pkg-num mono">35</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="35">RD$ 1,225</div>
         </button>
         <button type="button" class="pkg-card pkg-indigo orbit-border" data-qty="50">
           <div class="pkg-icon">👑</div><div class="pkg-tier">Campeón</div>
-          <div class="pkg-num mono">50</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="50">RD$ 1,500</div>
+          <div class="pkg-num mono">50</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="50">RD$ 1,750</div>
         </button>
         <button type="button" class="pkg-card pkg-pink orbit-border" data-qty="100">
           <div class="pkg-icon">⭐</div><div class="pkg-tier">VIP</div>
-          <div class="pkg-num mono">100</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="100">RD$ 3,000</div>
+          <div class="pkg-num mono">100</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="100">RD$ 3,500</div>
         </button>
         <button type="button" class="pkg-card pkg-red orbit-border" data-qty="200">
           <div class="pkg-icon">🔥</div><div class="pkg-tier">Máximo</div>
-          <div class="pkg-num mono">200</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="200">RD$ 6,000</div>
+          <div class="pkg-num mono">200</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="200">RD$ 7,000</div>
         </button>
       </div>
     </div>
@@ -661,7 +672,7 @@
     <div class="sheet">
       <div class="sheet-top">
         <div>
-          <h2 class="sheet-title" id="checkoutTitle">HAOJUE EXPRESS 125 2027 el original</h2>
+          <h2 class="sheet-title" id="checkoutTitle">Suzuki Address 125</h2>
           <p class="sheet-sub" id="checkoutSubtitle">Completa tu compra en Bóveda Prime</p>
         </div>
         <button type="button" class="x-btn" data-close="checkoutModal" aria-label="Cerrar">×</button>
@@ -741,7 +752,7 @@
         <div class="total-box">
           <div>
             <div style="font-size:0.76rem;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;">Total a pagar</div>
-            <div class="total-num mono" id="totalText">RD$ 300.00</div>
+            <div class="total-num mono" id="totalText">RD$ 350.00</div>
           </div>
           <div style="text-align:right;font-size:0.8rem;color:var(--muted);" id="checkoutBankSummary">Cuenta: Sin seleccionar</div>
         </div>
@@ -781,7 +792,7 @@
           <span class="step-pill p1">▼ Paso 1 de 2</span>
           <label for="verifyRifaSelect">Selecciona la Dinámica</label>
           <select id="verifyRifaSelect">
-            <option value="rifa_1" selected>🎯 HAOJUE EXPRESS 125 2027 el original × RD$ 30 (rifa_1)</option>
+            <option value="rifa_1" selected>🎯 Suzuki Address 125 × RD$ 35 (rifa_1)</option>
           </select>
         </div>
 
@@ -811,7 +822,7 @@
       </div>
       <div class="legal-copy">
         <h3>1. Elegibilidad, Sorteo y Dinámica</h3>
-        <p>Participación válida para mayores de 18 años. Rifa de 10,000 boletos (0000–9999) a RD$ 30 c/u, con 10 números bendecidos de RD$ 3,000 (máximo 1 número bendecido por teléfono). Compra mínima de 10 boletos.</p>
+        <p>Participación válida para mayores de 18 años. Rifa de 10,000 boletos (0000–9999) a RD$ 35 c/u, con 10 números bendecidos de RD$ 3,000 (máximo 1 número bendecido por teléfono). Compra mínima de 10 boletos.</p>
         <p>Al alcanzar el <strong>80% de venta</strong> se habilita y anuncia una fecha oficial con margen para completar el cupo, pero el sorteo principal se ejecuta exclusivamente al vender el <strong>100%</strong> de los boletos. Como referencia pública y descriptiva (sin afiliación, patrocinio ni vínculo con la Lotería de la Florida), se tomará la combinación de 4 cifras resultante de <strong>Florida Lottery Pick 3 + Fireball</strong> de la jornada anunciada.</p>
         <p><strong>Regla de respaldo:</strong> si al momento del sorteo un número no figura asignado o aprobado por error de registro, o si no se completa el 100% en la fecha fijada al 80%, se reprogramará la fecha o se repetirá el criterio de referencia en la siguiente jornada oficial anunciada en esta plataforma.</p>
         <h3>2. Validación de Comprobantes</h3>
@@ -848,16 +859,16 @@
 
     const TOTAL_BOLETOS = 10000;
     const TICKET_WIDTH = 4;
-    const PRECIO_BOLETO = 30;
+    const PRECIO_BOLETO = 35;
     const BLESSED_PRIZE = 3000;
     const MIN_QTY = 10;
     const MAX_QTY = 200;
 
     const RIFAS_CATALOGO = {
       rifa_1: {
-        titulo: "HAOJUE EXPRESS 125 2027 el original",
+        titulo: "Suzuki Address 125",
         etiqueta: "Prime",
-        imagen: "./E521AF08-F6B1-44D8-894E-AC90B2B625AC.png",
+        imagen: "./suzuki-address-125.jpg",
         precioUnitario: PRECIO_BOLETO,
         totalBoletos: TOTAL_BOLETOS,
         subtitulo: "10,000 boletos · Compra desde 10 · Fecha al 80% · Cierre al 100% · Ref. Florida P3 + Fireball"
@@ -885,6 +896,7 @@
     let currentUnitPrice = PRECIO_BOLETO;
     let currentMaxPool = TOTAL_BOLETOS;
     let isSubmittingOrder = false;
+    let isRifaClosed = false;
     let didInitBlessed = false;
 
     (() => {
@@ -1077,6 +1089,35 @@
     const qtyInput = document.getElementById("qtyInput");
     const totalText = document.getElementById("totalText");
     const verifyRifaSelect = document.getElementById("verifyRifaSelect");
+    const openCheckoutBtn = document.getElementById("openCheckout");
+    const openPackagesBtn = document.getElementById("openPackages");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const feedback = document.getElementById("feedback");
+    const setFeedback = (type, msg) => { feedback.className = `feedback ${type}`; feedback.textContent = msg; };
+
+    function setPurchaseAvailability(closed) {
+      isRifaClosed = Boolean(closed);
+      openCheckoutBtn.disabled = isRifaClosed;
+      openPackagesBtn.disabled = isRifaClosed;
+      openCheckoutBtn.textContent = isRifaClosed ? "Cupo lleno" : "Comprar";
+      document.querySelectorAll(".pkg-card").forEach((card) => {
+        card.disabled = isRifaClosed;
+      });
+      if (isRifaClosed) {
+        btnSubmit.disabled = true;
+        btnSubmit.textContent = "AGOTADO / CUPO LLENO";
+      } else if (!isSubmittingOrder) {
+        btnSubmit.disabled = false;
+        btnSubmit.textContent = "✓ CONFIRMAR COMPRA";
+      }
+    }
+
+    function updateProgressUI(pct, closedFlag) {
+      const clamped = Math.min(100, Math.max(0, Number(pct || 0)));
+      document.getElementById("pctText").textContent = `${clamped}%`;
+      document.getElementById("pctBar").style.width = `${clamped}%`;
+      setPurchaseAvailability(clamped >= 100 || Boolean(closedFlag));
+    }
 
     function updatePackagePrices(price) {
       document.querySelectorAll("[data-pkg-qty]").forEach((el) => {
@@ -1095,7 +1136,7 @@
 
     function applyRifaMeta(rifaId, data = {}) {
       const preset = RIFAS_CATALOGO[rifaId] || RIFAS_CATALOGO[DEFAULT_RIFA_ID];
-      const title = String(data.titulo && data.titulo !== "Suzuki Address 125" ? data.titulo : preset.titulo);
+      const title = String(data.titulo || preset.titulo);
       const badge = String(data.etiqueta || preset.etiqueta);
       const img = String(data.imagen || preset.imagen);
       const subtitle = String(data.subtitulo || preset.subtitulo);
@@ -1105,6 +1146,7 @@
       currentUnitPrice = price;
       currentMaxPool = pool;
 
+      document.title = `Bóveda Prime — ${title}`;
       document.getElementById("unitPriceView").textContent = String(price);
       document.getElementById("offerStampPrice").textContent = `${price} Pesitos`;
       document.getElementById("raffleBadge").textContent = badge;
@@ -1140,9 +1182,15 @@
         const data = snap.data() || {};
         applyRifaMeta(currentRifaId, data);
 
-        const pct = Math.min(100, Math.max(0, Number(data.porcentajeVenta || 0)));
-        document.getElementById("pctText").textContent = `${pct}%`;
-        document.getElementById("pctBar").style.width = `${pct}%`;
+        const committed = Number(data.boletosComprometidos ?? data.boletosReservados ?? NaN);
+        const pctFromDb = Number(data.porcentajeVenta);
+        const pct = Number.isFinite(pctFromDb)
+          ? pctFromDb
+          : (Number.isFinite(committed) ? Math.round((committed / currentMaxPool) * 100) : 0);
+
+        const closedFlag = Boolean(data.comprasBloqueadas) || data.estadoRifa === "cerrada_por_cupo";
+        updateProgressUI(pct, closedFlag);
+
         document.getElementById("drawBadge").textContent = (pct >= 80 && data.fechaSorteo)
           ? `📅 Fecha oficial: ${String(data.fechaSorteo)} (cierre al 100%) · Ref. Florida P3 + Fireball`
           : "📅 ⏳ Fecha al 80% (cierre al 100%) · Ref. Florida P3 + Fireball";
@@ -1193,6 +1241,7 @@
     }
 
     const openModal = (id) => {
+      if ((id === "packagesModal" || id === "checkoutModal") && isRifaClosed) return;
       const el = document.getElementById(id);
       if (!el) return;
       el.classList.add("open");
@@ -1211,8 +1260,8 @@
     });
 
     document.getElementById("btnHome").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    document.getElementById("openPackages").addEventListener("click", () => openModal("packagesModal"));
-    document.getElementById("openCheckout").addEventListener("click", () => openModal("checkoutModal"));
+    openPackagesBtn.addEventListener("click", () => openModal("packagesModal"));
+    openCheckoutBtn.addEventListener("click", () => openModal("checkoutModal"));
     document.getElementById("openVerify").addEventListener("click", () => { openModal("verifyModal"); document.getElementById("verifyPhone").focus(); });
     document.getElementById("openVerifyFooter").addEventListener("click", () => { openModal("verifyModal"); document.getElementById("verifyPhone").focus(); });
     document.getElementById("openLegal").addEventListener("click", () => openModal("legalModal"));
@@ -1236,7 +1285,12 @@
     setQty(MIN_QTY);
 
     document.querySelectorAll(".pkg-card").forEach((card) => {
-      card.addEventListener("click", () => { setQty(card.dataset.qty); closeModal("packagesModal"); openModal("checkoutModal"); });
+      card.addEventListener("click", () => {
+        if (isRifaClosed) return;
+        setQty(card.dataset.qty);
+        closeModal("packagesModal");
+        openModal("checkoutModal");
+      });
     });
 
     let selectedBank = "", selectedAcct = "";
@@ -1271,9 +1325,6 @@
     });
 
     const orderForm = document.getElementById("orderForm");
-    const btnSubmit = document.getElementById("btnSubmit");
-    const feedback = document.getElementById("feedback");
-    const setFeedback = (type, msg) => { feedback.className = `feedback ${type}`; feedback.textContent = msg; };
 
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
@@ -1366,6 +1417,7 @@
     orderForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (isSubmittingOrder) return;
+      if (isRifaClosed) return setFeedback("err", "El cupo de la rifa ya alcanzó el 100% o está bloqueado temporalmente.");
 
       const cantidad = Number(qtyInput.value);
       const nombre = document.getElementById("buyerName").value.trim();
@@ -1444,6 +1496,10 @@
           <div style="margin-top:8px;max-height:170px;overflow-y:auto;">${chipsHtml}</div>
         `;
 
+        if (typeof data.porcentajeVenta === "number" || Boolean(data.comprasBloqueadas)) {
+          updateProgressUI(data.porcentajeVenta ?? 0, data.comprasBloqueadas);
+        }
+
         orderForm.reset();
         voucherInput.value = "";
         selectedBank = ""; selectedAcct = "";
@@ -1457,7 +1513,7 @@
         setFeedback("err", err.message || "No se pudo enviar el pedido.");
       } finally {
         isSubmittingOrder = false;
-        btnSubmit.disabled = false;
+        setPurchaseAvailability(isRifaClosed);
       }
     });
 
