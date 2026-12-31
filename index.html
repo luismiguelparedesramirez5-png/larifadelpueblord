@@ -783,7 +783,6 @@
             <option value="rifa_1" selected>🎯 Suzuki Address 125 × RD$ 35 (rifa_1)</option>
           </select>
         </div>
-
         <div class="field">
           <span class="step-pill p2">● Paso 2 de 2</span>
           <label for="verifyPhone">🎟 Número de Teléfono o #Número</label>
@@ -1333,6 +1332,39 @@
       });
     }
 
+    async function prepareVoucherPayload(file) {
+      try {
+        const bitmap = await createImageBitmap(file);
+        const maxSide = 1280;
+        const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+        const width = Math.max(1, Math.round(bitmap.width * scale));
+        const height = Math.max(1, Math.round(bitmap.height * scale));
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("No canvas context");
+        ctx.drawImage(bitmap, 0, 0, width, height);
+        bitmap.close?.();
+
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.78));
+        if (blob && blob.size < file.size) {
+          return {
+            base64: await fileToBase64(blob),
+            mimeType: "image/jpeg",
+            fileName: (file.name || "comprobante").replace(/\.[^.]+$/, "") + ".jpg"
+          };
+        }
+      } catch (_) {}
+
+      return {
+        base64: await fileToBase64(file),
+        mimeType: file.type,
+        fileName: file.name
+      };
+    }
+
     async function fetchTakenNumbers(rifaId) {
       const taken = new Set();
       try {
@@ -1434,10 +1466,10 @@
 
       isSubmittingOrder = true;
       btnSubmit.disabled = true;
-      setFeedback("ok", "Reservando boletos aleatorios libres y enviando comprobante...");
+      setFeedback("ok", "Optimizando comprobante, reservando boletos y enviando pedido...");
 
       try {
-        const voucherBase64 = await fileToBase64(file);
+        const voucher = await prepareVoucherPayload(file);
         const blockedInAttempt = new Set();
         let data = null;
         let lastError = null;
@@ -1456,9 +1488,9 @@
               banco: selectedBank,
               numeros,
               precioUnitario: currentUnitPrice,
-              mimeType: file.type,
-              fileName: file.name,
-              voucherBase64
+              mimeType: voucher.mimeType,
+              fileName: voucher.fileName,
+              voucherBase64: voucher.base64
             })
           });
           const body = await parseJsonSafe(res);
@@ -1468,7 +1500,7 @@
             break;
           }
           lastError = new Error(extractErrorMessage(body, res.status));
-          if (!/no está disponible|ocupad|duplicad|conflicto/i.test(lastError.message)) break;
+          if (res.status !== 409 && !/no está disponible|ocupad|duplicad|conflicto/i.test(lastError.message)) break;
           for (const n of numeros) blockedInAttempt.add(n);
         }
 
