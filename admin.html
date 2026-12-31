@@ -240,6 +240,7 @@
     const searchQuery = document.getElementById("searchQuery");
 
     let currentRifaId = "rifa_1";
+    let currentUnitPrice = 35;
     let ordersCache = [];
     let unsubRifa = null;
     let unsubOrders = null;
@@ -248,9 +249,21 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
+    function extractErrorText(err, data, status) {
+      if (data && typeof data.error === "string" && data.error.trim()) return data.error.trim();
+      if (data && data.error && typeof data.error.message === "string" && data.error.message.trim()) return data.error.message.trim();
+      if (data && typeof data.message === "string" && data.message.trim()) return data.message.trim();
+      if (err && typeof err === "object") {
+        if (typeof err.message === "string" && err.message.trim() && err.message !== "[object Object]") return err.message.trim();
+        if (err.error && typeof err.error.message === "string") return err.error.message.trim();
+      }
+      if (typeof err === "string" && err.trim() && err !== "[object Object]") return err.trim();
+      return status ? `Error HTTP ${status}` : "Error inesperado en gestionarPedido.";
+    }
+
     function setStatus(type, msg) {
       statusEl.className = `status-msg ${type || ""}`;
-      statusEl.textContent = msg;
+      statusEl.textContent = extractErrorText(msg, null, null);
     }
 
     function normalizeEstado(raw) {
@@ -299,7 +312,8 @@
       ordersBody.innerHTML = filtered.map((p) => {
         const est = normalizeEstado(p.estado);
         const nums = Array.isArray(p.numeros) ? p.numeros : [];
-        const total = Number(p.total ?? (Number(p.cantidad || nums.length) * Number(p.precioUnitario || 30)));
+        const unit = Number(p.precioUnitario || currentUnitPrice || 35);
+        const total = Number(p.total ?? (Number(p.cantidad || nums.length) * unit));
         const badgeClass = est === "aprobado" ? "b-aprobado" : est === "denegado" ? "b-denegado" : "b-pendiente";
         const voucherSrc = getVoucherSrc(p);
         const voucherHtml = voucherSrc
@@ -344,12 +358,14 @@
       unsubRifa = onSnapshot(doc(db, "rifas", rifaId), (snap) => {
         if (!snap.exists()) return;
         const d = snap.data() || {};
+        currentUnitPrice = Number(d.precioUnitario ?? d.precioBoleto ?? 35);
         document.getElementById("pctInput").value = Number(d.porcentajeVenta || 0);
         document.getElementById("drawDateInput").value = d.fechaSorteo || "";
         document.getElementById("winnerInput").value = d.boletoGanador || "";
         document.getElementById("winnerBadge").textContent = `Ganador actual: ${d.boletoGanador || "—"}`;
+        renderOrders();
       }, (err) => {
-        setStatus("err", `Error leyendo rifa (${rifaId}): ${err.message}`);
+        setStatus("err", `Error leyendo rifa (${rifaId}): ${extractErrorText(err)}`);
       });
 
       const ordersCol = collection(db, "rifas", rifaId, "pedidos");
@@ -360,7 +376,7 @@
         renderOrders();
       }, (err) => {
         ordersBody.innerHTML = `<tr><td colspan="8" class="sub">Sin permisos para leer pedidos en Firestore.</td></tr>`;
-        setStatus("err", `Error leyendo Firestore (revisa reglas/sesión): ${err.message}`);
+        setStatus("err", `Error leyendo Firestore (revisa reglas/sesión): ${extractErrorText(err)}`);
       });
     }
 
@@ -378,7 +394,7 @@
         await signInWithEmailAndPassword(auth, email, pass);
         setStatus("ok", "Sesión iniciada.");
       } catch (err) {
-        setStatus("err", `Error de login: ${err.message}`);
+        setStatus("err", `Error de login: ${extractErrorText(err)}`);
       }
     });
 
@@ -397,7 +413,7 @@
         }, { merge: true });
         setStatus("ok", `Rifa activa actualizada a ${currentRifaId}.`);
       } catch (err) {
-        setStatus("err", `No se pudo marcar activa: ${err.message}`);
+        setStatus("err", `No se pudo marcar activa: ${extractErrorText(err)}`);
       }
     });
 
@@ -412,7 +428,7 @@
         }, { merge: true });
         setStatus("ok", `Estado de ${currentRifaId} guardado (${pct}%).`);
       } catch (err) {
-        setStatus("err", `Error guardando rifa: ${err.message}`);
+        setStatus("err", `Error guardando rifa: ${extractErrorText(err)}`);
       }
     });
 
@@ -426,7 +442,7 @@
         });
         setStatus("ok", `Boleto ganador #${boletoGanador} guardado en ${currentRifaId}.`);
       } catch (err) {
-        setStatus("err", `Error guardando ganador: ${err.message}`);
+        setStatus("err", `Error guardando ganador: ${extractErrorText(err)}`);
       }
     });
 
@@ -475,12 +491,13 @@
         try { data = text ? JSON.parse(text) : {}; } catch (_) {}
 
         if (!res.ok || data.ok === false) {
-          throw new Error(data.error || `gestionarPedido respondió HTTP ${res.status}`);
+          throw new Error(extractErrorText(null, data, res.status));
         }
         setStatus("ok", `Pedido ${pedidoId} marcado como ${estadoDestino}.`);
       } catch (err) {
+        const errMsg = extractErrorText(err);
         const fallback = confirm(
-          `La función gestionarPedido falló (${err.message}).\n\n¿Quieres actualizar el estado directamente a "${estadoDestino}" en Firestore como respaldo?`
+          `La función gestionarPedido falló (${errMsg}).\n\n¿Quieres actualizar el estado directamente a "${estadoDestino}" en Firestore como respaldo?`
         );
         if (fallback) {
           try {
@@ -493,10 +510,10 @@
             setStatus("ok", `Pedido ${pedidoId} actualizado a ${estadoDestino} por respaldo directo.`);
             return;
           } catch (fsErr) {
-            setStatus("err", `Respaldo directo también falló: ${fsErr.message}`);
+            setStatus("err", `Respaldo directo también falló: ${extractErrorText(fsErr)}`);
           }
         } else {
-          setStatus("err", `Error en gestionarPedido: ${err.message}`);
+          setStatus("err", `Error en gestionarPedido: ${errMsg}`);
         }
         actionBtn.disabled = false;
       }
