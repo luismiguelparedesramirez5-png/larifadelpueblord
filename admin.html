@@ -103,7 +103,7 @@
     <header class="card topbar">
       <div>
         <h1 class="title">Panel Admin — Bóveda Prime</h1>
-        <p class="sub">Proyecto <span class="mono">larifadelpueblord</span> · Pedidos, vouchers, sorteo y rifa activa</p>
+        <p class="sub">Proyecto <span class="mono">larifadelpueblord</span> · <span id="adminUserLabel">Sin sesión</span></p>
       </div>
       <div class="row">
         <select id="rifaSelect" style="width:auto;">
@@ -238,12 +238,14 @@
     const rifaSelect = document.getElementById("rifaSelect");
     const filterEstado = document.getElementById("filterEstado");
     const searchQuery = document.getElementById("searchQuery");
+    const adminUserLabel = document.getElementById("adminUserLabel");
 
     let currentRifaId = "rifa_1";
     let currentUnitPrice = 35;
     let ordersCache = [];
     let unsubRifa = null;
     let unsubOrders = null;
+    let activeUid = null;
 
     const esc = (s) => String(s ?? "")
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -352,8 +354,8 @@
 
     function subscribeRifaAndOrders(rifaId) {
       currentRifaId = rifaId;
-      if (unsubRifa) unsubRifa();
-      if (unsubOrders) unsubOrders();
+      if (unsubRifa) { unsubRifa(); unsubRifa = null; }
+      if (unsubOrders) { unsubOrders(); unsubOrders = null; }
 
       unsubRifa = onSnapshot(doc(db, "rifas", rifaId), (snap) => {
         if (!snap.exists()) return;
@@ -381,9 +383,15 @@
     }
 
     onAuthStateChanged(auth, (user) => {
+      const uid = user ? user.uid : null;
       document.getElementById("authCard").classList.toggle("hidden", Boolean(user));
       document.getElementById("btnLogout").classList.toggle("hidden", !user);
-      subscribeRifaAndOrders(currentRifaId);
+      adminUserLabel.textContent = user ? `Sesión: ${user.email || user.uid}` : "Sin sesión";
+
+      if (uid !== activeUid || !unsubOrders) {
+        activeUid = uid;
+        subscribeRifaAndOrders(currentRifaId);
+      }
     });
 
     document.getElementById("btnLogin").addEventListener("click", async () => {
@@ -477,18 +485,26 @@
       setStatus("", `Ejecutando ${accion} en ${pedidoId}…`);
 
       try {
-        const token = await auth.currentUser.getIdToken();
+        const token = await auth.currentUser.getIdToken(true);
         const res = await fetch(ENDPOINTS.gestionarPedido, {
           method: "POST",
+          mode: "cors",
           headers: {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${token}`
           },
-          body: JSON.stringify({ rifaId: currentRifaId, pedidoId, accion })
+          body: JSON.stringify({
+            rifaId: currentRifaId,
+            pedidoId,
+            accion,
+            estado: estadoDestino
+          })
         });
         const text = await res.text();
         let data = {};
-        try { data = text ? JSON.parse(text) : {}; } catch (_) {}
+        try { data = text ? JSON.parse(text) : {}; } catch (_) {
+          data = text ? { error: text.slice(0, 220) } : {};
+        }
 
         if (!res.ok || data.ok === false) {
           throw new Error(extractErrorText(null, data, res.status));
@@ -496,24 +512,27 @@
         setStatus("ok", `Pedido ${pedidoId} marcado como ${estadoDestino}.`);
       } catch (err) {
         const errMsg = extractErrorText(err);
-        const fallback = confirm(
-          `La función gestionarPedido falló (${errMsg}).\n\n¿Quieres actualizar el estado directamente a "${estadoDestino}" en Firestore como respaldo?`
-        );
-        if (fallback) {
-          try {
-            const payload = {
-              estado: estadoDestino,
-              actualizadoEn: serverTimestamp()
-            };
-            if (estadoDestino === "denegado") payload.denegadoEn = serverTimestamp();
-            await updateDoc(doc(db, "rifas", currentRifaId, "pedidos", pedidoId), payload);
-            setStatus("ok", `Pedido ${pedidoId} actualizado a ${estadoDestino} por respaldo directo.`);
-            return;
-          } catch (fsErr) {
-            setStatus("err", `Respaldo directo también falló: ${extractErrorText(fsErr)}`);
+        if (estadoDestino === "denegado") {
+          const fallback = confirm(
+            `La función gestionarPedido falló (${errMsg}).\n\n¿Quieres marcar este pedido como "denegado" directamente en Firestore como respaldo?`
+          );
+          if (fallback) {
+            try {
+              await updateDoc(doc(db, "rifas", currentRifaId, "pedidos", pedidoId), {
+                estado: "denegado",
+                denegadoEn: serverTimestamp(),
+                actualizadoEn: serverTimestamp()
+              });
+              setStatus("ok", `Pedido ${pedidoId} marcado como denegado por respaldo directo.`);
+              return;
+            } catch (fsErr) {
+              setStatus("err", `Respaldo directo también falló: ${extractErrorText(fsErr)}`);
+            }
+          } else {
+            setStatus("err", `Error en gestionarPedido: ${errMsg}`);
           }
         } else {
-          setStatus("err", `Error en gestionarPedido: ${errMsg}`);
+          setStatus("err", `No se pudo aprobar por gestionarPedido (${errMsg}). Evitamos aprobar directo para no saltarnos validaciones de cupo/bendecidos.`);
         }
         actionBtn.disabled = false;
       }
