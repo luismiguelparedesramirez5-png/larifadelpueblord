@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#05070e" />
-  <meta name="description" content="Bóveda Prime — Plataforma Oficial de Boletos. Participa por la HAOJUE EXPRESS 125 2027 el original, consulta tus boletos por teléfono y valida tu pago de forma segura." />
+  <meta name="description" content="Bóveda Prime — Plataforma Oficial de Boletos. Participa por la HAOJUE EXPRESS 125 2027 el original, sorteo por Lotería de la Florida (fecha al 80%) y consulta tus boletos por teléfono." />
   <title>Bóveda Prime — HAOJUE EXPRESS 125 2027 el original</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -235,7 +235,6 @@
       background: rgba(24, 20, 10, 0.55); color: #fde047; font-size: 0.92rem; font-weight: 800; text-align: center;
     }
 
-    /* Números Bendecidos — Estilo Cuadrícula Oscura / Dorado */
     .blessed-accordion {
       margin-top: 16px; border-radius: 22px;
       background: linear-gradient(180deg, rgba(36, 31, 14, 0.42), rgba(11, 15, 26, 0.97)); overflow: hidden;
@@ -332,7 +331,8 @@
       display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
     }
     .price-big { font-size: 1.6rem; font-weight: 900; color: #fff; line-height: 1.1; }
-    .price-min { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .price-min { font-size: 0.82rem; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+    @media (max-width: 480px) { .price-min { white-space: normal; } }
     .btn-buy {
       padding: 14px 28px; border-radius: 16px; border: none;
       background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
@@ -396,6 +396,11 @@
     .info-callout {
       margin-top: 12px; padding: 12px 14px; border-radius: 14px;
       background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(96, 165, 250, 0.35); color: #bfdbfe; font-size: 0.84rem;
+    }
+    .range-highlight {
+      color: #f8fafc;
+      font-weight: 800;
+      text-decoration: none;
     }
 
     .field { margin-bottom: 12px; }
@@ -554,9 +559,9 @@
       </div>
 
       <h1 class="raffle-title" id="raffleTitleView">HAOJUE EXPRESS 125 2027 el original × 30</h1>
-      <p class="raffle-sub" id="raffleSubtitleView">10,000 boletos · Compra desde 10 · Fecha oficial al alcanzar el 80%</p>
+      <p class="raffle-sub" id="raffleSubtitleView">10,000 boletos · Compra desde 10 · Fecha al 80% · Lotería de la Florida</p>
 
-      <div class="date-pill" id="drawBadge">📅 ⏳ Fecha de asignación al 80%</div>
+      <div class="date-pill" id="drawBadge">📅 ⏳ Fecha pendiente al 80% · Lotería de la Florida</div>
 
       <section class="blessed-accordion orbit-border gold-orbit" id="blessedAccordion" aria-label="Números bendecidos">
         <button type="button" class="blessed-trigger" id="blessedToggle" aria-expanded="false">
@@ -671,7 +676,7 @@
             <button type="button" class="step-btn" id="btnPlus" aria-label="Sumar boleto">+</button>
           </div>
           <div class="info-callout">
-            ℹ Los números libres (0000–9999) se asignan aleatoriamente al enviar tu pedido y quedan pendientes hasta validar tu pago.
+            ℹ Los números libres <span class="range-highlight mono">(0000–9999)</span> se asignan aleatoriamente al enviar tu pedido y quedan pendientes hasta validar tu pago.
           </div>
         </div>
 
@@ -805,8 +810,9 @@
         <button type="button" class="x-btn" data-close="legalModal" aria-label="Cerrar">×</button>
       </div>
       <div class="legal-copy">
-        <h3>1. Elegibilidad y Dinámica</h3>
-        <p>Participación válida para mayores de 18 años. Rifa de 10,000 boletos (0000–9999) a RD$ 30 c/u, con 10 números bendecidos de RD$ 3,000 (máximo 1 número bendecido por teléfono). Compra mínima de 10 boletos. La fecha oficial se habilita al alcanzar el 80% de venta.</p>
+        <h3>1. Elegibilidad, Sorteo y Dinámica</h3>
+        <p>Participación válida para mayores de 18 años. Rifa de 10,000 boletos (0000–9999) a RD$ 30 c/u, con 10 números bendecidos de RD$ 3,000 (máximo 1 número bendecido por teléfono). Compra mínima de 10 boletos.</p>
+        <p>La fecha oficial del sorteo queda pendiente de asignación hasta alcanzar el 80% de venta y se tomará como referencia el resultado oficial de la <strong>Lotería de la Florida</strong> (floridalottery.com), bajo la modalidad de 4 cifras que se anunciará junto con la fecha (o criterio de repetición/asignación si el número no fue vendido).</p>
         <h3>2. Validación de Comprobantes</h3>
         <p>Los pedidos permanecen en estado pendiente hasta que el equipo administrativo confirme la acreditación bancaria en un plazo estimado de 1 a 24 horas.</p>
         <h3>3. Privacidad y Datos</h3>
@@ -840,7 +846,7 @@
     };
 
     const TOTAL_BOLETOS = 10000;
-    const TICKET_WIDTH = 4; // 0000 - 9999
+    const TICKET_WIDTH = 4;
     const PRECIO_BOLETO = 30;
     const BLESSED_PRIZE = 3000;
     const MIN_QTY = 10;
@@ -853,7 +859,7 @@
         imagen: "./suzuki-address-125.jpg",
         precioUnitario: PRECIO_BOLETO,
         totalBoletos: TOTAL_BOLETOS,
-        subtitulo: "10,000 boletos · Compra desde 10 · Fecha oficial al alcanzar el 80%"
+        subtitulo: "10,000 boletos · Compra desde 10 · Fecha al 80% · Lotería de la Florida"
       },
       rifa_2: {
         titulo: "Próxima Rifa #2",
@@ -861,7 +867,7 @@
         imagen: "./suzuki-address-125.jpg",
         precioUnitario: PRECIO_BOLETO,
         totalBoletos: TOTAL_BOLETOS,
-        subtitulo: "10,000 boletos · Compra desde 10 · Fecha oficial al alcanzar el 80%"
+        subtitulo: "10,000 boletos · Compra desde 10 · Fecha al 80% · Lotería de la Florida"
       },
       rifa_3: {
         titulo: "Próxima Rifa #3",
@@ -869,7 +875,7 @@
         imagen: "./suzuki-address-125.jpg",
         precioUnitario: PRECIO_BOLETO,
         totalBoletos: TOTAL_BOLETOS,
-        subtitulo: "10,000 boletos · Compra desde 10 · Fecha oficial al alcanzar el 80%"
+        subtitulo: "10,000 boletos · Compra desde 10 · Fecha al 80% · Lotería de la Florida"
       }
     };
 
@@ -928,7 +934,6 @@
 
     const normalizePhone = (raw) => String(raw ?? "").replace(/\D/g, "");
 
-    // Abrevia nombre para vista pública ("Juan Pérez" -> "Juan P.")
     function abreviarNombre(nombreCompleto = "") {
       const partes = String(nombreCompleto).trim().split(/\s+/).filter(Boolean);
       if (partes.length === 0) return "";
@@ -936,7 +941,6 @@
       return `${partes[0]} ${partes[partes.length - 1][0].toUpperCase()}.`;
     }
 
-    // Evalúa si un pedido tiene números bendecidos y aplica tope de 1 por teléfono (utilizable en admin)
     window.evaluarBendecidosPedido = function ({ boletosPedido = [], telefonoCliente = "", rifaData = {}, pedidosAprobados = [] }) {
       const bendecidos = Array.isArray(rifaData.numerosBendecidos) ? rifaData.numerosBendecidos.map(normalizeBlessedCode).filter(Boolean) : [];
       const agotados = new Set((Array.isArray(rifaData.bendecidosAgotados) ? rifaData.bendecidosAgotados : []).map(normalizeBlessedCode).filter(Boolean));
@@ -995,14 +999,12 @@
       return String(n).padStart(TICKET_WIDTH, "0");
     }
 
-    // Formato unificado de 4 dígitos (0000 - 9999)
     function normalizeBlessedCode(raw) {
       const digits = String(raw ?? "").replace(/\D/g, "");
       if (!digits) return null;
       return String(Number(digits) % TOTAL_BOLETOS).padStart(TICKET_WIDTH, "0");
     }
 
-    // Genera 10 números bendecidos aleatorios únicos de 4 dígitos ("0000" - "9999")
     function generarDiezBendecidosAleatorios() {
       const set = new Set();
       while (set.size < 10) {
@@ -1141,10 +1143,9 @@
         document.getElementById("pctText").textContent = `${pct}%`;
         document.getElementById("pctBar").style.width = `${pct}%`;
         document.getElementById("drawBadge").textContent = (pct >= 80 && data.fechaSorteo)
-          ? `📅 Fecha oficial del sorteo: ${String(data.fechaSorteo)}`
-          : "📅 ⏳ Fecha de asignación al 80%";
+          ? `📅 Fecha oficial: ${String(data.fechaSorteo)} · Lotería de la Florida`
+          : "📅 ⏳ Fecha pendiente al 80% · Lotería de la Florida";
 
-        // Verifica si Firestore ya tiene los 10 bendecidos de 4 dígitos; si no, los genera y guarda una sola vez
         const bendecidosValidos = Array.isArray(data.numerosBendecidos)
           ? data.numerosBendecidos.map(String).filter((x) => /^\d{4}$/.test(x))
           : [];
