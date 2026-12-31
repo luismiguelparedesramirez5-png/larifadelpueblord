@@ -314,10 +314,7 @@
       color: #fef08a; display: flex; align-items: center; justify-content: space-between;
       font-size: 0.96rem; font-weight: 800; cursor: pointer;
     }
-    .package-trigger:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .package-trigger:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .progress-wrap { margin-top: 18px; }
     .progress-head {
@@ -343,12 +340,7 @@
       color: #fff; font-weight: 900; font-size: 0.96rem; letter-spacing: 0.06em;
       text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 30px rgba(139, 92, 246, 0.36);
     }
-    .btn-buy:disabled {
-      background: #334155;
-      color: #cbd5e1;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
+    .btn-buy:disabled { background: #334155; color: #cbd5e1; box-shadow: none; cursor: not-allowed; }
 
     .modal {
       position: fixed; inset: 0; z-index: 80; display: none;
@@ -408,11 +400,7 @@
       margin-top: 12px; padding: 12px 14px; border-radius: 14px;
       background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(96, 165, 250, 0.35); color: #bfdbfe; font-size: 0.84rem;
     }
-    .range-highlight {
-      color: #f8fafc;
-      font-weight: 800;
-      text-decoration: none;
-    }
+    .range-highlight { color: #f8fafc; font-weight: 800; text-decoration: none; }
 
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
@@ -868,7 +856,7 @@
       rifa_1: {
         titulo: "Suzuki Address 125",
         etiqueta: "Prime",
-        imagen:"./FAF05D5A-EEBE-407C-A790-33D40424474C.png",
+        imagen: "./FAF05D5A-EEBE-407C-A790-33D40424474C.png",
         precioUnitario: PRECIO_BOLETO,
         totalBoletos: TOTAL_BOLETOS,
         subtitulo: "10,000 boletos · Compra desde 10 · Fecha al 80% · Cierre al 100% · Ref. Florida P3 + Fireball"
@@ -952,6 +940,13 @@
       if (partes.length === 0) return "";
       if (partes.length === 1) return partes[0];
       return `${partes[0]} ${partes[partes.length - 1][0].toUpperCase()}.`;
+    }
+
+    function extractErrorMessage(body, status) {
+      if (body && typeof body.error === "string" && body.error.trim()) return body.error.trim();
+      if (body && body.error && typeof body.error.message === "string" && body.error.message.trim()) return body.error.message.trim();
+      if (body && typeof body.message === "string" && body.message.trim()) return body.message.trim();
+      return `Error al registrar el pedido (HTTP ${status}).`;
     }
 
     window.evaluarBendecidosPedido = function ({ boletosPedido = [], telefonoCliente = "", rifaData = {}, pedidosAprobados = [] }) {
@@ -1093,7 +1088,7 @@
     const openPackagesBtn = document.getElementById("openPackages");
     const btnSubmit = document.getElementById("btnSubmit");
     const feedback = document.getElementById("feedback");
-    const setFeedback = (type, msg) => { feedback.className = `feedback ${type}`; feedback.textContent = msg; };
+    const setFeedback = (type, msg) => { feedback.className = `feedback ${type}`; feedback.textContent = String(msg || ""); };
 
     function setPurchaseAvailability(closed) {
       isRifaClosed = Boolean(closed);
@@ -1472,7 +1467,7 @@
             lastError = null;
             break;
           }
-          lastError = new Error(body.error || body.message || `Error al registrar el pedido (HTTP ${res.status}).`);
+          lastError = new Error(extractErrorMessage(body, res.status));
           if (!/no está disponible|ocupad|duplicad|conflicto/i.test(lastError.message)) break;
           for (const n of numeros) blockedInAttempt.add(n);
         }
@@ -1510,7 +1505,10 @@
         setQty(MIN_QTY);
       } catch (err) {
         console.error(err);
-        setFeedback("err", err.message || "No se pudo enviar el pedido.");
+        const msg = err && typeof err === "object"
+          ? (err.message || err.error?.message || "No se pudo enviar el pedido.")
+          : String(err || "No se pudo enviar el pedido.");
+        setFeedback("err", msg);
       } finally {
         isSubmittingOrder = false;
         setPurchaseAvailability(isRifaClosed);
@@ -1553,12 +1551,12 @@
         if (digits.length >= 7) {
           const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(targetRifaId)}&telefono=${encodeURIComponent(digits)}`);
           const data = await parseJsonSafe(res);
-          if (!res.ok || data.ok === false) throw new Error(data.error || `Error consultando pedidos (HTTP ${res.status}).`);
+          if (!res.ok || data.ok === false) throw new Error(extractErrorMessage(data, res.status));
           items = Array.isArray(data.pedidos) ? data.pedidos : [];
         } else {
           const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(targetRifaId)}`);
           const data = await parseJsonSafe(res);
-          if (!res.ok || data.ok === false) throw new Error(data.error || `Error consultando boletos (HTTP ${res.status}).`);
+          if (!res.ok || data.ok === false) throw new Error(extractErrorMessage(data, res.status));
           const ocupados = Array.isArray(data.ocupados) ? data.ocupados : [];
           const targetNum = String(Number(digits));
           const matches = ocupados.filter((o) => String(Number(String(o?.numero || "").replace(/\D/g, ""))) === targetNum);
@@ -1617,7 +1615,10 @@
         verifyOut.innerHTML = banners.join("") + rows.join("");
       } catch (err) {
         console.error(err);
-        verifyOut.innerHTML = `<div class="verify-banner empty">${escapeHTML(err.message || "Error consultando pedidos.")}</div>`;
+        const msg = err && typeof err === "object"
+          ? (err.message || err.error?.message || "Error consultando pedidos.")
+          : String(err || "Error consultando pedidos.");
+        verifyOut.innerHTML = `<div class="verify-banner empty">${escapeHTML(msg)}</div>`;
       }
     });
   </script>
