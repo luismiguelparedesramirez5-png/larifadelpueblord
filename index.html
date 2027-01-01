@@ -60,6 +60,16 @@
     let isSubmittingOrder = false;
     let isRifaClosed = false;
 
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = String(value ?? "");
+    };
+
+    const setHtml = (id, html) => {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = String(html ?? "");
+    };
+
     (() => {
       const container = document.getElementById("heroStars");
       if (!container) return;
@@ -97,7 +107,7 @@
     let unsubscribeRifa = null;
     let unsubscribeGlobalConfig = null;
 
-    document.getElementById("yearNow").textContent = String(Math.max(2026, new Date().getFullYear()));
+    setText("yearNow", String(Math.max(2026, new Date().getFullYear())));
 
     const escapeHTML = (str) => String(str ?? "")
       .replace(/&/g, "&amp;")
@@ -150,10 +160,12 @@
     const blessedToggle = document.getElementById("blessedToggle");
     const blessedAvailabilityPill = document.getElementById("blessedAvailabilityPill");
 
-    blessedToggle.addEventListener("click", () => {
-      const isOpen = blessedAccordion.classList.toggle("open");
-      blessedToggle.setAttribute("aria-expanded", String(isOpen));
-    });
+    if (blessedToggle && blessedAccordion) {
+      blessedToggle.addEventListener("click", () => {
+        const isOpen = blessedAccordion.classList.toggle("open");
+        blessedToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
 
     function renderBlessedNumbers(list, claimedList = [], ganadoresMap = {}, explicitRemaining = null) {
       const cleanedFromDb = Array.isArray(list)
@@ -164,8 +176,8 @@
       const ganadores = ganadoresMap && typeof ganadoresMap === "object" ? ganadoresMap : {};
 
       if (items.length === 0) {
-        blessedAvailabilityPill.textContent = "Cargando números...";
-        document.getElementById("blessedGrid").innerHTML = "";
+        if (blessedAvailabilityPill) blessedAvailabilityPill.textContent = "Cargando números...";
+        setHtml("blessedGrid", "");
         return;
       }
 
@@ -174,18 +186,20 @@
         remainingCount = Math.max(0, Math.min(items.length, explicitRemaining));
       }
 
-      blessedAvailabilityPill.classList.remove("low", "soldout");
-      if (remainingCount === 0) {
-        blessedAvailabilityPill.textContent = "Bendecidos agotados · 0 disponibles";
-        blessedAvailabilityPill.classList.add("soldout");
-      } else if (remainingCount < items.length) {
-        blessedAvailabilityPill.textContent = `Quedan ${remainingCount} ${remainingCount === 1 ? "número disponible" : "números disponibles"}`;
-        blessedAvailabilityPill.classList.add("low");
-      } else {
-        blessedAvailabilityPill.textContent = "10 números disponibles";
+      if (blessedAvailabilityPill) {
+        blessedAvailabilityPill.classList.remove("low", "soldout");
+        if (remainingCount === 0) {
+          blessedAvailabilityPill.textContent = "Bendecidos agotados · 0 disponibles";
+          blessedAvailabilityPill.classList.add("soldout");
+        } else if (remainingCount < items.length) {
+          blessedAvailabilityPill.textContent = `Quedan ${remainingCount} ${remainingCount === 1 ? "número disponible" : "números disponibles"}`;
+          blessedAvailabilityPill.classList.add("low");
+        } else {
+          blessedAvailabilityPill.textContent = "10 números disponibles";
+        }
       }
 
-      document.getElementById("blessedGrid").innerHTML = items.map((num) => {
+      setHtml("blessedGrid", items.map((num) => {
         const isClaimed = claimedSet.has(num);
         const rawGanador = ganadores[num] || "";
         const nombreCorto = rawGanador && rawGanador !== "pendiente" ? abreviarNombre(rawGanador) : "";
@@ -198,7 +212,7 @@
             }
           </div>
         `;
-      }).join("");
+      }).join(""));
     }
 
     const app = initializeApp(firebaseConfig);
@@ -214,29 +228,38 @@
     const openPackagesBtn = document.getElementById("openPackages");
     const btnSubmit = document.getElementById("btnSubmit");
     const feedback = document.getElementById("feedback");
-    const setFeedback = (type, msg) => { feedback.className = `feedback ${type}`; feedback.textContent = String(msg || ""); };
+    const setFeedback = (type, msg) => {
+      if (!feedback) return;
+      feedback.className = `feedback ${type}`;
+      feedback.textContent = String(msg || "");
+    };
 
     function setPurchaseAvailability(closed) {
       isRifaClosed = Boolean(closed);
-      openCheckoutBtn.disabled = isRifaClosed;
-      openPackagesBtn.disabled = isRifaClosed;
-      openCheckoutBtn.textContent = isRifaClosed ? "Cupo lleno" : "Comprar";
+      if (openCheckoutBtn) {
+        openCheckoutBtn.disabled = isRifaClosed;
+        openCheckoutBtn.textContent = isRifaClosed ? "Cupo lleno" : "Comprar";
+      }
+      if (openPackagesBtn) openPackagesBtn.disabled = isRifaClosed;
       document.querySelectorAll(".pkg-card").forEach((card) => {
         card.disabled = isRifaClosed;
       });
-      if (isRifaClosed) {
-        btnSubmit.disabled = true;
-        btnSubmit.textContent = "AGOTADO / CUPO LLENO";
-      } else if (!isSubmittingOrder) {
-        btnSubmit.disabled = false;
-        btnSubmit.textContent = "✓ CONFIRMAR COMPRA";
+      if (btnSubmit) {
+        if (isRifaClosed) {
+          btnSubmit.disabled = true;
+          btnSubmit.textContent = "AGOTADO / CUPO LLENO";
+        } else if (!isSubmittingOrder) {
+          btnSubmit.disabled = false;
+          btnSubmit.textContent = "✓ CONFIRMAR COMPRA";
+        }
       }
     }
 
     function updateProgressUI(pct, closedFlag) {
       const clamped = Math.min(100, Math.max(0, Number(pct || 0)));
-      document.getElementById("pctText").textContent = `${clamped}%`;
-      document.getElementById("pctBar").style.width = `${clamped}%`;
+      setText("pctText", `${clamped}%`);
+      const pctBar = document.getElementById("pctBar");
+      if (pctBar) pctBar.style.width = `${clamped}%`;
       setPurchaseAvailability(clamped >= 100 || Boolean(closedFlag));
     }
 
@@ -251,8 +274,8 @@
       let n = parseInt(v, 10);
       if (Number.isNaN(n)) n = MIN_QTY;
       n = Math.max(MIN_QTY, Math.min(MAX_QTY, n));
-      qtyInput.value = n;
-      totalText.textContent = `RD$ ${(n * currentUnitPrice).toLocaleString("es-DO", { minimumFractionDigits: 2 })}`;
+      if (qtyInput) qtyInput.value = n;
+      setText("totalText", `RD$ ${(n * currentUnitPrice).toLocaleString("es-DO", { minimumFractionDigits: 2 })}`);
     }
 
     function applyRifaMeta(rifaId, data = {}) {
@@ -268,23 +291,27 @@
       currentMaxPool = pool;
 
       document.title = `Bóveda Prime — ${title}`;
-      document.getElementById("unitPriceView").textContent = String(price);
-      document.getElementById("offerStampPrice").textContent = `${price} Pesitos`;
-      document.getElementById("raffleBadge").textContent = badge;
-      document.getElementById("raffleTitleView").textContent = `${title} × ${price}`;
-      document.getElementById("raffleSubtitleView").textContent = subtitle;
-      document.getElementById("pkgModalTitle").textContent = `${title} — Paquetes`;
-      document.getElementById("checkoutTitle").textContent = title;
-      document.getElementById("checkoutSubtitle").textContent = "Completa tu compra en Bóveda Prime";
-      document.getElementById("heroImg").src = img;
-      document.getElementById("heroImg").alt = title;
+      setText("unitPriceView", String(price));
+      setText("offerStampPrice", `${price} Pesitos`);
+      setText("raffleBadge", badge);
+      setText("raffleTitleView", `${title} × ${price}`);
+      setText("raffleSubtitleView", subtitle);
+      setText("pkgModalTitle", `${title} — Paquetes`);
+      setText("checkoutTitle", title);
+      setText("checkoutSubtitle", "Completa tu compra en Bóveda Prime");
+
+      const heroImg = document.getElementById("heroImg");
+      if (heroImg) {
+        heroImg.src = img;
+        heroImg.alt = title;
+      }
 
       if (verifyRifaSelect && verifyRifaSelect.querySelector(`option[value="${rifaId}"]`)) {
         verifyRifaSelect.querySelector(`option[value="${rifaId}"]`).textContent = `🎯 ${title} × RD$ ${price} (${rifaId})`;
       }
 
       updatePackagePrices(price);
-      setQty(qtyInput.value);
+      setQty(qtyInput ? qtyInput.value : MIN_QTY);
     }
 
     function subscribeToRifa(rifaId) {
@@ -312,9 +339,12 @@
         const closedFlag = Boolean(data.comprasBloqueadas) || data.estadoRifa === "cerrada_por_cupo";
         updateProgressUI(pct, closedFlag);
 
-        document.getElementById("drawBadge").textContent = (pct >= 80 && data.fechaSorteo)
-          ? `📅 Fecha oficial: ${String(data.fechaSorteo)} (cierre al 100%) · Ref. Florida P3 + Fireball`
-          : "📅 ⏳ Fecha al 80% (cierre al 100%) · Ref. Florida P3 + Fireball";
+        setText(
+          "drawBadge",
+          (pct >= 80 && data.fechaSorteo)
+            ? `📅 Fecha oficial: ${String(data.fechaSorteo)} (cierre al 100%) · Ref. Florida P3 + Fireball`
+            : "📅 ⏳ Fecha al 80% (cierre al 100%) · Ref. Florida P3 + Fireball"
+        );
 
         const bendecidosValidos = Array.isArray(data.numerosBendecidos)
           ? data.numerosBendecidos.map(String).filter((x) => /^\d{4}$/.test(x))
@@ -336,7 +366,7 @@
           const cfg = snap.data() || {};
           const nextId = sanitizeRifaId(cfg.rifaActiva || cfg.rifaId || DEFAULT_RIFA_ID);
           if (nextId !== currentRifaId) {
-            document.getElementById("verifyOut").innerHTML = "";
+            setHtml("verifyOut", "");
             subscribeToRifa(nextId);
           }
         }, () => {});
@@ -362,14 +392,15 @@
       if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach((m) => closeModal(m.id));
     });
 
-    document.getElementById("btnHome").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-    openPackagesBtn.addEventListener("click", () => openModal("packagesModal"));
-    openCheckoutBtn.addEventListener("click", () => openModal("checkoutModal"));
-    document.getElementById("openVerify").addEventListener("click", () => { openModal("verifyModal"); document.getElementById("verifyPhone").focus(); });
-    document.getElementById("openVerifyFooter").addEventListener("click", () => { openModal("verifyModal"); document.getElementById("verifyPhone").focus(); });
-    document.getElementById("openLegal").addEventListener("click", () => openModal("legalModal"));
+    document.getElementById("btnHome")?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    openPackagesBtn?.addEventListener("click", () => openModal("packagesModal"));
+    openCheckoutBtn?.addEventListener("click", () => openModal("checkoutModal"));
+    document.getElementById("openVerify")?.addEventListener("click", () => { openModal("verifyModal"); document.getElementById("verifyPhone")?.focus(); });
+    document.getElementById("openVerifyFooter")?.addEventListener("click", () => { openModal("verifyModal"); document.getElementById("verifyPhone")?.focus(); });
+    document.getElementById("openLegal")?.addEventListener("click", () => openModal("legalModal"));
 
     function bindHold(btn, delta) {
+      if (!btn || !qtyInput) return;
       let timer = null, ticks = 0;
       const stop = () => { clearTimeout(timer); timer = null; ticks = 0; };
       const tick = () => {
@@ -384,7 +415,7 @@
     }
     bindHold(document.getElementById("btnMinus"), -1);
     bindHold(document.getElementById("btnPlus"), 1);
-    qtyInput.addEventListener("input", () => setQty(qtyInput.value));
+    qtyInput?.addEventListener("input", () => setQty(qtyInput.value));
     setQty(MIN_QTY);
 
     document.querySelectorAll(".pkg-card").forEach((card) => {
@@ -398,7 +429,6 @@
 
     let selectedBank = "", selectedAcct = "";
     const bankDetail = document.getElementById("bankDetail");
-    const bankAcctText = document.getElementById("bankAcctText");
     const checkoutBankSummary = document.getElementById("checkoutBankSummary");
     document.querySelectorAll(".bank-tile").forEach((tile) => {
       tile.addEventListener("click", () => {
@@ -406,25 +436,27 @@
         tile.classList.add("selected");
         selectedBank = tile.dataset.bank;
         selectedAcct = tile.dataset.acct;
-        bankAcctText.textContent = `${selectedBank} · ${selectedAcct}`;
-        checkoutBankSummary.textContent = `Cuenta: ${selectedBank}`;
-        bankDetail.classList.add("show");
+        setText("bankAcctText", `${selectedBank} · ${selectedAcct}`);
+        if (checkoutBankSummary) checkoutBankSummary.textContent = `Cuenta: ${selectedBank}`;
+        bankDetail?.classList.add("show");
       });
     });
-    document.getElementById("copyAcctBtn").addEventListener("click", async () => {
+    document.getElementById("copyAcctBtn")?.addEventListener("click", async () => {
       if (!selectedAcct) return;
       try {
         await navigator.clipboard.writeText(selectedAcct);
         const btn = document.getElementById("copyAcctBtn");
-        btn.textContent = "Copiado";
-        setTimeout(() => { btn.textContent = "Copiar"; }, 1400);
+        if (btn) {
+          btn.textContent = "Copiado";
+          setTimeout(() => { btn.textContent = "Copiar"; }, 1400);
+        }
       } catch (_) {}
     });
 
     const voucherInput = document.getElementById("voucherFile");
-    voucherInput.addEventListener("change", () => {
-      const f = voucherInput.files[0];
-      document.getElementById("uploadLabel").textContent = f ? f.name : "Haz clic para subir tu comprobante";
+    voucherInput?.addEventListener("change", () => {
+      const f = voucherInput.files?.[0];
+      setText("uploadLabel", f ? f.name : "Haz clic para subir tu comprobante");
     });
 
     const orderForm = document.getElementById("orderForm");
@@ -550,21 +582,21 @@
       return chosen.sort((a, b) => Number(a) - Number(b));
     }
 
-    orderForm.addEventListener("submit", async (e) => {
+    orderForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (isSubmittingOrder) return;
       if (isRifaClosed) return setFeedback("err", "El cupo de la rifa ya alcanzó el 100% o está bloqueado temporalmente.");
 
-      const cantidad = Number(qtyInput.value);
-      const nombre = document.getElementById("buyerName").value.trim();
-      const telefono = normalizePhone(document.getElementById("buyerPhone").value);
-      const file = voucherInput.files[0];
+      const cantidad = Number(qtyInput?.value || MIN_QTY);
+      const nombre = String(document.getElementById("buyerName")?.value || "").trim();
+      const telefono = normalizePhone(document.getElementById("buyerPhone")?.value || "");
+      const file = voucherInput?.files?.[0];
 
       if (cantidad < MIN_QTY) return setFeedback("err", `La compra mínima es de ${MIN_QTY} boletos.`);
       if (nombre.length < 3) return setFeedback("err", "Escribe tu nombre completo.");
       if (telefono.length < 10) return setFeedback("err", "Escribe un número de teléfono válido (mínimo 10 dígitos).");
       if (!selectedBank) return setFeedback("err", "Selecciona la cuenta bancaria donde realizaste el pago.");
-      if (!document.getElementById("termsCheck").checked) return setFeedback("err", "Debes aceptar los Términos y Condiciones.");
+      if (!document.getElementById("termsCheck")?.checked) return setFeedback("err", "Debes aceptar los Términos y Condiciones.");
       if (!file) return setFeedback("err", "Adjunta la imagen de tu comprobante.");
       if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
         return setFeedback("err", "Solo se aceptan imágenes JPG, PNG o WEBP.");
@@ -574,7 +606,7 @@
       }
 
       isSubmittingOrder = true;
-      btnSubmit.disabled = true;
+      if (btnSubmit) btnSubmit.disabled = true;
       setFeedback("ok", "Optimizando comprobante, reservando boletos y enviando pedido...");
 
       try {
@@ -633,26 +665,28 @@
           .map((n) => `<span class="mono" style="display:inline-block;margin:3px;padding:3px 8px;border-radius:8px;background:#090d16;border:1px solid rgba(250,204,21,0.45);color:#fef08a;font-size:0.78rem;">#${escapeHTML(n)}</span>`)
           .join("");
 
-        feedback.className = "feedback ok";
-        feedback.innerHTML = `
-          <div>
-            <strong>Pedido registrado${pedidoRef ? ` (${escapeHTML(pedidoRef)})` : ""} · ${numerosFinales.length} boletos pendientes de aprobación.</strong><br>
-            <span style="font-size:0.84rem;">Estos números están <strong>pendientes de aprobación</strong> y le pertenecen al teléfono <strong>${escapeHTML(telefono)}</strong> (estado: <strong>${escapeHTML(estadoFinal)}</strong>).</span>
-          </div>
-          <div style="margin-top:8px;max-height:170px;overflow-y:auto;">${chipsHtml}</div>
-        `;
+        if (feedback) {
+          feedback.className = "feedback ok";
+          feedback.innerHTML = `
+            <div>
+              <strong>Pedido registrado${pedidoRef ? ` (${escapeHTML(pedidoRef)})` : ""} · ${numerosFinales.length} boletos pendientes de aprobación.</strong><br>
+              <span style="font-size:0.84rem;">Estos números están <strong>pendientes de aprobación</strong> y le pertenecen al teléfono <strong>${escapeHTML(telefono)}</strong> (estado: <strong>${escapeHTML(estadoFinal)}</strong>).</span>
+            </div>
+            <div style="margin-top:8px;max-height:170px;overflow-y:auto;">${chipsHtml}</div>
+          `;
+        }
 
         if (typeof data.porcentajeVenta === "number" || Boolean(data.comprasBloqueadas)) {
           updateProgressUI(data.porcentajeVenta ?? 0, data.comprasBloqueadas);
         }
 
         orderForm.reset();
-        voucherInput.value = "";
+        if (voucherInput) voucherInput.value = "";
         selectedBank = ""; selectedAcct = "";
-        bankDetail.classList.remove("show");
-        checkoutBankSummary.textContent = "Cuenta: Sin seleccionar";
+        bankDetail?.classList.remove("show");
+        if (checkoutBankSummary) checkoutBankSummary.textContent = "Cuenta: Sin seleccionar";
         document.querySelectorAll(".bank-tile").forEach((t) => t.classList.remove("selected"));
-        document.getElementById("uploadLabel").textContent = "Haz clic para subir tu comprobante";
+        setText("uploadLabel", "Haz clic para subir tu comprobante");
         setQty(MIN_QTY);
       } catch (err) {
         console.error(err);
@@ -669,6 +703,7 @@
     const verifyOut = document.getElementById("verifyOut");
 
     function renderEmptyVerifierState() {
+      if (!verifyOut) return;
       verifyOut.innerHTML = `
         <div class="empty-state-card">
           <div style="font-size:2.1rem;" aria-hidden="true">⏳</div>
@@ -685,9 +720,10 @@
       `;
     }
 
-    document.getElementById("btnVerifySearch").addEventListener("click", async () => {
+    document.getElementById("btnVerifySearch")?.addEventListener("click", async () => {
+      if (!verifyOut) return;
       const targetRifaId = sanitizeRifaId(verifyRifaSelect?.value || currentRifaId);
-      const rawQuery = document.getElementById("verifyPhone").value.trim();
+      const rawQuery = String(document.getElementById("verifyPhone")?.value || "").trim();
       const digits = normalizePhone(rawQuery);
 
       if (digits.length < 1) {
