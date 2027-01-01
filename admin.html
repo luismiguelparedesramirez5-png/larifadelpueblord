@@ -214,6 +214,7 @@
       getFirestore, doc, setDoc, updateDoc, collection,
       onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyARZ0K-mTWiKYEGo4RYtcsEq2GHLHsr0ek",
@@ -225,13 +226,13 @@
       measurementId: "G-LVXD87X47E"
     };
 
-    const ENDPOINTS = {
-      gestionarPedido: "https://gestionarpedido-ee2stompua-ue.a.run.app"
-    };
+    const FUNCTIONS_REGION = "us-east1";
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+    const functions = getFunctions(app, FUNCTIONS_REGION);
+    const gestionarPedidoCallable = httpsCallable(functions, "gestionarPedido");
 
     const statusEl = document.getElementById("globalStatus");
     const ordersBody = document.getElementById("ordersBody");
@@ -485,29 +486,15 @@
       setStatus("", `Ejecutando ${accion} en ${pedidoId}…`);
 
       try {
-        const token = await auth.currentUser.getIdToken(true);
-        const res = await fetch(ENDPOINTS.gestionarPedido, {
-          method: "POST",
-          mode: "cors",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`
-          },
-          body: JSON.stringify({
-            rifaId: currentRifaId,
-            pedidoId,
-            accion,
-            estado: estadoDestino
-          })
+        const result = await gestionarPedidoCallable({
+          rifaId: currentRifaId,
+          pedidoId,
+          accion,
+          estado: estadoDestino
         });
-        const text = await res.text();
-        let data = {};
-        try { data = text ? JSON.parse(text) : {}; } catch (_) {
-          data = text ? { error: text.slice(0, 220) } : {};
-        }
-
-        if (!res.ok || data.ok === false) {
-          throw new Error(extractErrorText(null, data, res.status));
+        const data = result?.data || {};
+        if (data.ok === false) {
+          throw new Error(extractErrorText(null, data, 400));
         }
         setStatus("ok", `Pedido ${pedidoId} marcado como ${estadoDestino}.`);
       } catch (err) {
