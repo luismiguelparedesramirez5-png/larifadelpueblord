@@ -1,4 +1,830 @@
-<script type="module">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070e" />
+  <meta name="description" content="Bóveda Prime — Plataforma Oficial de Boletos. Participa por la Suzuki Address 125, fecha al 80% (cierre al 100%), referencia Florida Lottery Pick 3 + Fireball y consulta tus boletos por teléfono." />
+  <title>Bóveda Prime — Suzuki Address 125</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :root {
+      --bg: #05070e;
+      --panel: #0c1222;
+      --panel-2: #131c33;
+      --text: #f8fafc;
+      --muted: #9fb0cb;
+      --gold: #facc15;
+      --green: #22c55e;
+      --cyan: #38bdf8;
+      --violet: #8b5cf6;
+      --pink: #ec4899;
+      --blue: #3b82f6;
+      --red: #ef4444;
+      --line: rgba(148, 163, 184, 0.16);
+      --glass: rgba(9, 14, 28, 0.88);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(ellipse 95% 42% at 50% -8%, rgba(56, 189, 248, 0.14), transparent 62%),
+        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.12), transparent 44%),
+        radial-gradient(circle at 12% 72%, rgba(250, 204, 21, 0.07), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+
+    @keyframes spinBorder { to { --angle: 360deg; } }
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.18; transform: scale(0.75); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+    @keyframes driftStar {
+      0% { transform: translateY(0px) scale(0.8); opacity: 0.22; }
+      50% { opacity: 0.9; }
+      100% { transform: translateY(-24px) scale(1.15); opacity: 0.18; }
+    }
+
+    .orbit-border { position: relative; border-radius: inherit; isolation: isolate; }
+    .orbit-border::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        transparent 262deg,
+        rgba(56, 189, 248, 0.72) 298deg,
+        rgba(250, 204, 21, 0.88) 330deg,
+        rgba(244, 114, 182, 0.62) 354deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinBorder 7.5s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .orbit-border.gold-orbit::before {
+      background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        transparent 268deg,
+        rgba(250, 204, 21, 0.9) 312deg,
+        rgba(125, 211, 252, 0.55) 344deg,
+        transparent 360deg
+      );
+      animation-duration: 8.5s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-border::before, .brand-pill::before, .hero-star { animation: none; }
+      .bar-fill, .blessed-chevron, .pkg-card { transition: none; }
+    }
+
+    .grid-veil {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 35%, transparent 100%);
+    }
+
+    .wrap { position: relative; z-index: 3; max-width: 680px; margin: 0 auto; padding: 14px 14px 112px; }
+
+    .topbar {
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-pill {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 27, 75, 0.65));
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      isolation: isolate;
+    }
+    .brand-pill span:first-child { font-size: 0.85rem; color: #fff; }
+    .brand-pill span:last-child  { font-size: 0.72rem; color: #fde047; }
+    .brand-pill::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: conic-gradient(
+        from var(--angle),
+        transparent 0deg,
+        transparent 255deg,
+        #38bdf8 298deg,
+        #facc15 330deg,
+        #f472b6 355deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinBorder 5.5s linear infinite;
+      pointer-events: none;
+    }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--panel-2); color: #fff;
+      font-size: 1.05rem; cursor: pointer; display: grid; place-items: center;
+    }
+    .verify-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px;
+      border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.48);
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.92), rgba(124, 58, 237, 0.92));
+      color: #fff; font-weight: 800; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.28);
+    }
+
+    .main-card {
+      margin-top: 14px;
+      padding: 16px 16px 22px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(16, 22, 40, 0.97), rgba(7, 10, 20, 0.99));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+    }
+
+    .hero-stage {
+      position: relative; padding: 6px; border-radius: 24px;
+      background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.12), rgba(56, 189, 248, 0.06) 60%, transparent 80%);
+      margin-bottom: 18px; overflow: hidden;
+    }
+    .hero-stars { position: absolute; inset: -12px; z-index: 0; pointer-events: none; }
+    .hero-star {
+      position: absolute; border-radius: 999px; background: #fff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85), 0 0 16px rgba(250, 204, 21, 0.5);
+      animation: twinkleStar var(--dur, 3s) ease-in-out var(--delay, 0s) infinite,
+                 driftStar calc(var(--dur, 3s) * 2.2) ease-in-out var(--delay, 0s) infinite alternate;
+    }
+    .hero-media {
+      position: relative; z-index: 1; border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(250, 204, 21, 0.24); background: #090d16; aspect-ratio: 16 / 10.5;
+    }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; color: transparent; }
+    .hero-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(4, 7, 14, 0.78) 0%, rgba(4, 7, 14, 0.06) 52%, rgba(4, 7, 14, 0.65) 100%);
+      pointer-events: none;
+    }
+    .offer-stamp { position: absolute; top: 14px; left: 16px; z-index: 2; line-height: 1.02; text-shadow: 0 6px 20px rgba(0, 0, 0, 0.9); }
+    .offer-stamp small { display: block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; color: #f8fafc; text-transform: uppercase; }
+    .offer-stamp strong { display: block; font-size: clamp(1.45rem, 4.8vw, 2.05rem); font-weight: 900; color: var(--gold); text-transform: uppercase; }
+    .premium-stamp {
+      position: absolute; top: 14px; right: 14px; z-index: 2; padding: 6px 14px; border-radius: 10px;
+      background: linear-gradient(90deg, #facc15, #eab308); color: #090d16; font-size: 0.74rem; font-weight: 900;
+      letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .raffle-title {
+      margin: 0; text-align: center; font-size: clamp(1.38rem, 4.8vw, 2.05rem); font-weight: 900;
+      letter-spacing: 0.03em; text-transform: uppercase; color: #ffffff; text-shadow: 0 4px 22px rgba(56, 189, 248, 0.22);
+    }
+    .raffle-sub { margin: 8px 0 0; text-align: center; color: #cbd5e1; font-size: 0.94rem; font-weight: 600; }
+    .date-pill {
+      margin: 14px auto 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: fit-content; max-width: 100%; padding: 8px 16px; border-radius: 14px;
+      background: rgba(24, 20, 10, 0.55); color: #fde047; font-size: 0.92rem; font-weight: 800; text-align: center;
+    }
+
+    .blessed-accordion {
+      margin-top: 16px; border-radius: 22px;
+      background: linear-gradient(180deg, rgba(36, 31, 14, 0.42), rgba(11, 15, 26, 0.97)); overflow: hidden;
+    }
+    .blessed-trigger {
+      width: 100%; padding: 16px 18px; border: none; background: transparent; color: #fff;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .blessed-trigger-center { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .crown-wings { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.85rem; filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.55)); }
+    .blessed-trigger-sub { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fde047; }
+    .blessed-status-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; letter-spacing: 0.04em;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(125, 211, 252, 0.34); color: #bae6fd;
+    }
+    .blessed-status-pill.low { background: rgba(250, 204, 21, 0.14); border-color: rgba(250, 204, 21, 0.45); color: #fef08a; }
+    .blessed-status-pill.soldout { background: rgba(239, 68, 68, 0.14); border-color: rgba(248, 113, 113, 0.45); color: #fecaca; }
+    .blessed-chevron { font-size: 1.45rem; color: var(--gold); transition: transform 0.25s ease; }
+    .blessed-accordion.open .blessed-chevron { transform: rotate(180deg); }
+    .blessed-panel { display: none; padding: 0 16px 18px; }
+    .blessed-accordion.open .blessed-panel { display: block; }
+    .blessed-banner-text { margin: 0 0 12px; text-align: center; font-size: 0.84rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: #e2e8f0; }
+    .blessed-banner-amount { display: block; margin-top: 2px; font-size: 1.38rem; font-weight: 900; color: var(--gold); }
+    .blessed-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    @media (max-width: 520px) { .blessed-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .blessed-chip {
+      position: relative;
+      padding: 12px 8px;
+      border-radius: 14px;
+      background: #0d111a;
+      border: 1.5px solid rgba(250, 204, 21, 0.35);
+      text-align: center;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .blessed-chip strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.06em;
+    }
+    .blessed-chip small {
+      display: block;
+      font-size: 0.68rem;
+      color: #86efac;
+      font-weight: 800;
+      margin-top: 3px;
+    }
+    .blessed-chip.is-claimed {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      border: 1.5px solid #fef08a;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+    }
+    .blessed-chip.is-claimed strong {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      color: #090d16;
+    }
+    .blessed-chip.is-claimed small {
+      color: #090d16;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .blessed-chip .winner-tag {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .package-trigger {
+      margin-top: 16px; width: 100%; padding: 15px 18px; border-radius: 18px;
+      background: linear-gradient(180deg, rgba(34, 30, 16, 0.55), rgba(14, 18, 28, 0.96));
+      color: #fef08a; display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.96rem; font-weight: 800; cursor: pointer;
+    }
+    .package-trigger:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .progress-wrap { margin-top: 18px; }
+    .progress-head {
+      display: flex; justify-content: space-between; font-size: 0.84rem;
+      font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .progress-head span:first-child { color: #4ade80; }
+    .progress-head span:last-child { color: #e2e8f0; }
+    .bar-track { height: 10px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #16a34a, #22c55e, #4ade80); transition: width 0.35s ease; }
+
+    .buy-strip {
+      margin-top: 18px; padding: 14px 16px; border-radius: 20px;
+      background: rgba(9, 13, 22, 0.92); border: 1px solid var(--line);
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+    }
+    .price-big { font-size: 1.6rem; font-weight: 900; color: #fff; line-height: 1.1; }
+    .price-min { font-size: 0.82rem; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+    @media (max-width: 480px) { .price-min { white-space: normal; } }
+    .btn-buy {
+      padding: 14px 28px; border-radius: 16px; border: none;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+      color: #fff; font-weight: 900; font-size: 0.96rem; letter-spacing: 0.06em;
+      text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 30px rgba(139, 92, 246, 0.36);
+    }
+    .btn-buy:disabled { background: #334155; color: #cbd5e1; box-shadow: none; cursor: not-allowed; }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 80; display: none;
+      align-items: flex-end; justify-content: center;
+      background: rgba(2, 5, 12, 0.86); backdrop-filter: blur(10px);
+    }
+    .modal.open { display: flex; }
+    .sheet {
+      width: 100%; max-width: 700px; max-height: 92vh; overflow-y: auto;
+      border-radius: 26px 26px 0 0; background: var(--panel); border: 1px solid var(--line);
+      padding: 20px 18px 34px; box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.78);
+    }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .sheet-title {
+      margin: 0; font-size: 1.05rem; font-weight: 900; text-transform: uppercase;
+      background: linear-gradient(90deg, #fef08a, #bae6fd, #f472b6);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sheet-sub { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .x-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--panel-2); color: #fff; font-size: 1.2rem; cursor: pointer;
+    }
+
+    .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .pkg-card {
+      position: relative; padding: 18px 14px; border-radius: 20px;
+      background: linear-gradient(180deg, rgba(20, 29, 51, 0.96), rgba(9, 13, 22, 0.99));
+      text-align: center; cursor: pointer; transition: transform 0.15s ease;
+    }
+    .pkg-card:hover { transform: translateY(-2px); }
+    .pkg-card:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .pkg-badge {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      padding: 2px 10px; border-radius: 999px; background: var(--gold); color: #090d16;
+      font-size: 0.68rem; font-weight: 900; white-space: nowrap;
+    }
+    .pkg-icon { font-size: 1.55rem; margin-top: 8px; }
+    .pkg-tier { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 6px; }
+    .pkg-num { font-size: 2.25rem; font-weight: 900; line-height: 1.05; margin: 4px 0; }
+    .pkg-lbl { font-size: 0.72rem; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
+    .pkg-price { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-weight: 900; color: #fff; }
+    .pkg-green { color: #4ade80; } .pkg-gold { color: #facc15; } .pkg-cyan { color: #38bdf8; }
+    .pkg-indigo { color: #a5b4fc; } .pkg-pink { color: #f472b6; } .pkg-red { color: #f87171; }
+
+    .qty-box { padding: 16px; border-radius: 18px; background: #090d16; border: 1px solid var(--line); margin-bottom: 14px; }
+    .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+    .step-btn {
+      width: 56px; height: 56px; border-radius: 16px; border: 1px solid var(--line);
+      background: var(--panel-2); color: #fff; font-size: 1.8rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
+    }
+    .qty-display {
+      flex: 1; height: 56px; border-radius: 16px; border: 1px solid rgba(56, 189, 248, 0.45);
+      background: #05070d; color: #bae6fd; font-size: 1.75rem; font-weight: 900; text-align: center;
+    }
+    .info-callout {
+      margin-top: 12px; padding: 12px 14px; border-radius: 14px;
+      background: rgba(37, 99, 235, 0.14); border: 1px solid rgba(96, 165, 250, 0.35); color: #bfdbfe; font-size: 0.84rem;
+    }
+    .range-highlight { color: #f8fafc; font-weight: 800; text-decoration: none; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line);
+      background: #090d16; color: #fff; font-size: 0.96rem;
+    }
+
+    .bank-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; }
+    .bank-tile {
+      position: relative; padding: 12px; border-radius: 16px;
+      background: #090d16; color: #fff; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .bank-tile.selected { background: rgba(250, 204, 21, 0.12); }
+    .bank-badge {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      font-weight: 900; font-size: 0.82rem; flex-shrink: 0; color: #fff;
+    }
+    .bank-detail {
+      padding: 12px 14px; border-radius: 14px; background: #090d16;
+      border: 1px solid rgba(250, 204, 21, 0.32); display: none; justify-content: space-between;
+      align-items: center; gap: 10px; margin-bottom: 14px; font-size: 0.86rem;
+    }
+    .bank-detail.show { display: flex; }
+    .copy-mini {
+      padding: 7px 12px; border-radius: 10px; border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(250, 204, 21, 0.14); color: #fef08a; font-weight: 800; font-size: 0.78rem; cursor: pointer;
+    }
+
+    .upload-box {
+      display: block; padding: 20px 14px; border-radius: 18px;
+      border: 2px dashed rgba(148, 163, 184, 0.35); background: #090d16;
+      text-align: center; color: var(--muted); cursor: pointer; margin-bottom: 14px;
+    }
+    .upload-box strong { display: block; color: #e2e8f0; margin-top: 6px; }
+
+    .terms-box {
+      padding: 14px; border-radius: 16px; background: #090d16; border: 1px solid var(--line);
+      font-size: 0.82rem; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px;
+    }
+    .terms-box input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; }
+
+    .total-box {
+      padding: 16px; border-radius: 18px; background: #090d16; border: 1px solid var(--line);
+      margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .total-num { font-size: 1.85rem; font-weight: 900; color: #bae6fd; }
+
+    .confirm-btn {
+      width: 100%; padding: 15px; border-radius: 16px; border: none;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+      color: #fff; font-weight: 900; font-size: 0.98rem; letter-spacing: 0.05em; cursor: pointer;
+    }
+    .confirm-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .feedback { margin-top: 12px; padding: 12px; border-radius: 12px; font-size: 0.88rem; display: none; }
+    .feedback.ok { display: block; background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .feedback.err { display: block; background: rgba(239, 68, 68, 0.16); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
+
+    .verifier-hero { text-align: center; padding: 6px 0 12px; }
+    .verifier-loupe { font-size: 2.2rem; line-height: 1; margin-bottom: 6px; filter: drop-shadow(0 0 14px rgba(244, 63, 94, 0.45)); }
+    .verifier-heading {
+      margin: 0; font-size: 1.6rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+      background: linear-gradient(90deg, #93c5fd, #e9d5ff, #f9a8d4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .verifier-sub { margin: 6px 0 0; font-size: 0.86rem; color: var(--muted); }
+    .verifier-alert {
+      margin-top: 12px; padding: 10px 14px; border-radius: 14px;
+      background: rgba(127, 29, 29, 0.34); border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca; font-weight: 800; font-size: 0.86rem; text-align: center;
+    }
+    .verifier-steps {
+      margin-top: 12px; padding: 14px; border-radius: 18px;
+      background: rgba(9, 13, 22, 0.92); border: 1px solid var(--line); display: grid; gap: 12px;
+    }
+    .verifier-step { display: flex; align-items: flex-start; gap: 12px; font-size: 0.84rem; }
+    .step-badge { width: 28px; height: 28px; border-radius: 999px; flex-shrink: 0; display: grid; place-items: center; font-weight: 900; font-size: 0.8rem; }
+    .step-badge.ok { background: rgba(34, 197, 94, 0.18); border: 1px solid rgba(74, 222, 128, 0.5); color: #86efac; }
+    .step-badge.wait { background: rgba(250, 204, 21, 0.18); border: 1px solid rgba(250, 204, 21, 0.5); color: #fde047; }
+    .step-badge.find { background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(56, 189, 248, 0.5); color: #bae6fd; }
+    .verifier-box { margin-top: 14px; padding: 16px; border-radius: 20px; background: rgba(9, 13, 22, 0.95); border: 1px solid rgba(56, 189, 248, 0.25); }
+    .step-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px;
+    }
+    .step-pill.p1 { background: rgba(59, 130, 246, 0.22); border: 1px solid rgba(96, 165, 250, 0.45); color: #bfdbfe; }
+    .step-pill.p2 { background: rgba(239, 68, 68, 0.22); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
+    .btn-buscar {
+      width: 100%; padding: 14px; border-radius: 15px; border: none;
+      background: linear-gradient(90deg, #2563eb, #9333ea, #ef4444);
+      color: #fff; font-weight: 900; font-size: 0.98rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    }
+    .verifier-tip { margin-top: 10px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+    .empty-state-card { text-align: center; padding: 20px 14px; border-radius: 18px; background: rgba(9, 13, 22, 0.92); border: 1px solid var(--line); }
+    .empty-state-card h4 { margin: 8px 0 12px; font-size: 1.15rem; color: #fff; }
+    .help-box { text-align: left; padding: 12px 14px; border-radius: 14px; margin-top: 10px; font-size: 0.82rem; }
+    .help-box.gold { background: rgba(250, 204, 21, 0.09); border: 1px solid rgba(250, 204, 21, 0.35); color: #fef08a; }
+    .help-box.slate { background: rgba(148, 163, 184, 0.09); border: 1px solid rgba(148, 163, 184, 0.28); color: #cbd5e1; }
+
+    .verify-banner { padding: 12px 14px; border-radius: 13px; font-weight: 700; margin-bottom: 10px; }
+    .verify-banner.empty { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); color: #fecaca; }
+    .verify-banner.pending { background: rgba(250, 204, 21, 0.15); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a; }
+    .verify-banner.active { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.48); color: #bbf7d0; }
+
+    .legal-copy { font-size: 0.86rem; color: #cbd5e1; }
+    .legal-copy h3 { margin: 14px 0 6px; font-size: 0.94rem; color: #fde047; }
+    .legal-copy p { margin: 0 0 8px; }
+
+    .wa-float {
+      position: fixed; right: 16px; bottom: 20px; z-index: 60;
+      width: 54px; height: 54px; border-radius: 999px; background: var(--green); color: #fff;
+      display: grid; place-items: center; text-decoration: none; font-size: 1.5rem;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.42);
+    }
+
+    .footer-brand {
+      margin-top: 16px; padding: 18px; border-radius: 22px;
+      background: rgba(13, 19, 34, 0.92); border: 1px solid var(--line);
+      text-align: center; font-size: 0.84rem; color: var(--muted);
+    }
+    .footer-brand strong { color: #fef08a; }
+    .footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .footer-links button {
+      background: none; border: none; color: #bae6fd; font-size: 0.8rem;
+      font-weight: 700; cursor: pointer; text-decoration: underline; padding: 0;
+    }
+    .footer-disclaimer { margin: 10px auto 0; max-width: 62ch; font-size: 0.76rem; color: #64748b; }
+  </style>
+</head>
+<body>
+  <div class="grid-veil" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-pill"><span>Bóveda</span><span>Prime</span></div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="btnHome" title="Inicio" aria-label="Ir al inicio">⌂</button>
+        <button type="button" class="verify-pill" id="openVerify">🛡 Verificador</button>
+      </div>
+    </header>
+
+    <main class="main-card orbit-border">
+      <div class="hero-stage">
+        <div class="hero-stars" id="heroStars" aria-hidden="true"></div>
+        <div class="hero-media">
+          <img id="heroImg" src="./suzuki-address-125.jpg" alt="Suzuki Address 125" />
+          <div class="offer-stamp">
+            <small>Por tan solo</small>
+            <strong id="offerStampPrice">35 Pesitos</strong>
+          </div>
+          <span class="premium-stamp" id="raffleBadge">Prime</span>
+        </div>
+      </div>
+
+      <h1 class="raffle-title" id="raffleTitleView">Suzuki Address 125 × 35</h1>
+      <p class="raffle-sub" id="raffleSubtitleView">10,000 boletos · Compra desde 10 · Fecha al 80% · Cierre al 100% · Ref. Florida P3 + Fireball</p>
+
+      <div class="date-pill" id="drawBadge">📅 ⏳ Fecha al 80% (cierre al 100%) · Ref. Florida P3 + Fireball</div>
+
+      <section class="blessed-accordion orbit-border gold-orbit" id="blessedAccordion" aria-label="Números bendecidos">
+        <button type="button" class="blessed-trigger" id="blessedToggle" aria-expanded="false">
+          <span class="blessed-trigger-center">
+            <span class="crown-wings" aria-hidden="true"><span>🪽</span><span>👑</span><span>🪽</span></span>
+            <span class="blessed-trigger-sub">10 números bendecidos · RD$ 3,000</span>
+            <span class="blessed-status-pill" id="blessedAvailabilityPill">Últimos números disponibles</span>
+          </span>
+          <span class="blessed-chevron">⌄</span>
+        </button>
+        <div class="blessed-panel">
+          <p class="blessed-banner-text">
+            Si te sale uno de estos números ganas
+            <span class="blessed-banner-amount mono">RD$ 3,000</span>
+          </p>
+          <div class="blessed-grid" id="blessedGrid"></div>
+        </div>
+      </section>
+
+      <button type="button" class="package-trigger orbit-border gold-orbit" id="openPackages">
+        <span>👑 Elige tu paquete de números</span>
+        <span>⌄</span>
+      </button>
+
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>Progreso: <span id="pctText" class="mono">0%</span></span>
+          <span class="mono">80% FECHA · 100% CIERRE</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="pctBar"></div></div>
+      </div>
+
+      <div class="buy-strip">
+        <div>
+          <div class="price-big mono">RD$ <span id="unitPriceView">35</span></div>
+          <div class="price-min">10,000 boletos · Mínimo: 10 · Máximo: 200</div>
+        </div>
+        <button type="button" class="btn-buy" id="openCheckout">Comprar</button>
+      </div>
+    </main>
+
+    <footer class="footer-brand">
+      <strong>Bóveda Prime</strong> · Plataforma Oficial de Boletos · © <span id="yearNow">2026</span> Todos los derechos reservados.
+      <div class="footer-links">
+        <button type="button" id="openLegal">Términos, Privacidad y Reglas</button>
+        <button type="button" id="openVerifyFooter">Verificar Boletos</button>
+      </div>
+      <p class="footer-disclaimer">
+        Esta promoción no está patrocinada, avalada ni administrada por Meta Platforms, Inc. ni está asociada a Instagram, Facebook o WhatsApp; tampoco tiene afiliación, respaldo ni vínculo con la Lotería de la Florida. Participación exclusiva para mayores de 18 años en República Dominicana.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Modal Paquetes -->
+  <div class="modal" id="packagesModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-top">
+        <div>
+          <h2 class="sheet-title" id="pkgModalTitle">Suzuki Address 125 — Paquetes</h2>
+          <p class="sheet-sub">Elige tu paquete de números (RD$ 35 c/u)</p>
+        </div>
+        <button type="button" class="x-btn" data-close="packagesModal" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="pkg-grid">
+        <button type="button" class="pkg-card pkg-green orbit-border" data-qty="10">
+          <div class="pkg-icon">⛳</div><div class="pkg-tier">Amateur</div>
+          <div class="pkg-num mono">10</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="10">RD$ 350</div>
+        </button>
+        <button type="button" class="pkg-card pkg-gold orbit-border gold-orbit" data-qty="20">
+          <span class="pkg-badge">★ POPULAR</span>
+          <div class="pkg-icon">🚀</div><div class="pkg-tier">Pro</div>
+          <div class="pkg-num mono">20</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="20">RD$ 700</div>
+        </button>
+        <button type="button" class="pkg-card pkg-cyan orbit-border" data-qty="35">
+          <div class="pkg-icon">🏆</div><div class="pkg-tier">Elite</div>
+          <div class="pkg-num mono">35</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="35">RD$ 1,225</div>
+        </button>
+        <button type="button" class="pkg-card pkg-indigo orbit-border" data-qty="50">
+          <div class="pkg-icon">👑</div><div class="pkg-tier">Campeón</div>
+          <div class="pkg-num mono">50</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="50">RD$ 1,750</div>
+        </button>
+        <button type="button" class="pkg-card pkg-pink orbit-border" data-qty="100">
+          <div class="pkg-icon">⭐</div><div class="pkg-tier">VIP</div>
+          <div class="pkg-num mono">100</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="100">RD$ 3,500</div>
+        </button>
+        <button type="button" class="pkg-card pkg-red orbit-border" data-qty="200">
+          <div class="pkg-icon">🔥</div><div class="pkg-tier">Máximo</div>
+          <div class="pkg-num mono">200</div><div class="pkg-lbl">Números</div><div class="pkg-price mono" data-pkg-qty="200">RD$ 7,000</div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Checkout -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="sheet">
+      <div class="sheet-top">
+        <div>
+          <h2 class="sheet-title" id="checkoutTitle">Suzuki Address 125</h2>
+          <p class="sheet-sub" id="checkoutSubtitle">Completa tu compra en Bóveda Prime</p>
+        </div>
+        <button type="button" class="x-btn" data-close="checkoutModal" aria-label="Cerrar">×</button>
+      </div>
+
+      <form id="orderForm" novalidate>
+        <div class="qty-box">
+          <div style="font-size:0.8rem;font-weight:800;letter-spacing:0.08em;color:#cbd5e1;">▤ CANTIDAD DE NÚMEROS (10 – 200)</div>
+          <div class="qty-row">
+            <button type="button" class="step-btn" id="btnMinus" aria-label="Restar boleto">−</button>
+            <input type="number" class="qty-display mono" id="qtyInput" min="10" max="200" value="10" />
+            <button type="button" class="step-btn" id="btnPlus" aria-label="Sumar boleto">+</button>
+          </div>
+          <div class="info-callout">
+            ℹ Los números libres <span class="range-highlight mono">(0000–9999)</span> se asignan aleatoriamente al enviar tu pedido y quedan pendientes hasta validar tu pago.
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="buyerName">Nombre Completo *</label>
+          <input type="text" id="buyerName" required autocomplete="name" placeholder="Ej: Juan Pérez" />
+        </div>
+
+        <div class="field">
+          <label for="buyerPhone">Teléfono (WhatsApp) *</label>
+          <input type="tel" id="buyerPhone" required autocomplete="tel" placeholder="809 555 5555" />
+          <small style="color:var(--muted);font-size:0.78rem;">Usa los 10 dígitos de tu número: con él consultarás tus boletos en el Verificador.</small>
+        </div>
+
+        <div class="field">
+          <label>Método de Pago * (haz clic para elegir cuenta)</label>
+          <div class="bank-grid" id="bankGrid">
+            <button type="button" class="bank-tile orbit-border" data-bank="Banco Popular" data-acct="849913843">
+              <span class="bank-badge" style="background:#0055a5;">BP</span>
+              <span><strong>Banco Popular</strong><br><small style="color:var(--muted);">Ahorro</small></span>
+            </button>
+            <button type="button" class="bank-tile orbit-border" data-bank="Banco BHD" data-acct="33118370014">
+              <span class="bank-badge" style="background:#0f766e;">BHD</span>
+              <span><strong>Banco BHD</strong><br><small style="color:var(--muted);">Ahorro</small></span>
+            </button>
+            <button type="button" class="bank-tile orbit-border" data-bank="Banreservas" data-acct="9608179302">
+              <span class="bank-badge" style="background:#0284c7;">BR</span>
+              <span><strong>Banreservas</strong><br><small style="color:var(--muted);">Ahorro</small></span>
+            </button>
+            <button type="button" class="bank-tile orbit-border" data-bank="Qik Banco Digital" data-acct="1008401701">
+              <span class="bank-badge" style="background:#2563eb;">QIK</span>
+              <span><strong>Qik Digital</strong><br><small style="color:var(--muted);">Ahorro</small></span>
+            </button>
+            <button type="button" class="bank-tile orbit-border" data-bank="Banfondesa" data-acct="1006235732" style="grid-column:1 / -1;">
+              <span class="bank-badge" style="background:#b45309;">BF</span>
+              <span><strong>Banfondesa</strong><br><small style="color:var(--muted);">Ahorro</small></span>
+            </button>
+          </div>
+          <div class="bank-detail" id="bankDetail">
+            <div>Titular: <strong>Luis Miguel Paredes Ramírez</strong><br>Cuenta: <strong id="bankAcctText" class="mono">—</strong></div>
+            <button type="button" class="copy-mini" id="copyAcctBtn">Copiar</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="voucherFile">Comprobante de Pago *</label>
+          <label class="upload-box" for="voucherFile">
+            ☁
+            <strong id="uploadLabel">Haz clic para subir tu comprobante</strong>
+            <span style="font-size:0.78rem;">JPG, PNG o WEBP (máx. 5 MB)</span>
+          </label>
+          <input type="file" id="voucherFile" accept="image/jpeg,image/png,image/webp" required style="display:none;" />
+        </div>
+
+        <label class="terms-box">
+          <input type="checkbox" id="termsCheck" required />
+          <span>
+            Acepto los <strong>Términos y Condiciones</strong> y confirmo que mi nombre y número de teléfono/WhatsApp son verídicos para la asignación de boletos y notificación de resultados.
+          </span>
+        </label>
+
+        <div class="total-box">
+          <div>
+            <div style="font-size:0.76rem;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;">Total a pagar</div>
+            <div class="total-num mono" id="totalText">RD$ 350.00</div>
+          </div>
+          <div style="text-align:right;font-size:0.8rem;color:var(--muted);" id="checkoutBankSummary">Cuenta: Sin seleccionar</div>
+        </div>
+
+        <button type="submit" class="confirm-btn" id="btnSubmit">✓ CONFIRMAR COMPRA</button>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <p style="text-align:center;color:var(--muted);font-size:0.8rem;margin:12px 0 0;">
+          ℹ Validamos pagos entre 1 y 24 horas. Al aprobarse, verás tus boletos activos en el Verificador.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Verificador -->
+  <div class="modal" id="verifyModal" aria-hidden="true">
+    <div class="sheet" style="max-width:540px;">
+      <div class="sheet-top">
+        <div class="brand-pill" style="padding:5px 11px;"><span>Bóveda</span><span>Prime</span></div>
+        <button type="button" class="x-btn" data-close="verifyModal" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="verifier-hero">
+        <div class="verifier-loupe" aria-hidden="true">🔎</div>
+        <h2 class="verifier-heading">Verificador de Números</h2>
+        <p class="verifier-sub" id="verifySubtitle">Ingresa tu número de teléfono o tu número asignado para consultar tus compras</p>
+        <div class="verifier-alert">🚫 No enviamos números por WhatsApp</div>
+      </div>
+
+      <div class="verifier-steps">
+        <div class="verifier-step"><span class="step-badge ok">✓</span><div><strong>Compraste y subiste tu comprobante</strong></div></div>
+        <div class="verifier-step"><span class="step-badge wait">⏳</span><div><strong>Validamos tu pago</strong><br><span style="color:var(--muted);">Entre 1 y 24 horas.</span></div></div>
+        <div class="verifier-step"><span class="step-badge find">🔎</span><div><strong>Tus números aparecen aquí</strong><br><span style="color:var(--muted);">Búscalos con el mismo teléfono que pusiste al comprar.</span></div></div>
+      </div>
+
+      <div class="verifier-box">
+        <div class="field">
+          <span class="step-pill p1">▼ Paso 1 de 2</span>
+          <label for="verifyRifaSelect">Selecciona la Dinámica</label>
+          <select id="verifyRifaSelect">
+            <option value="rifa_1" selected>🎯 Suzuki Address 125 × RD$ 35 (rifa_1)</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="step-pill p2">● Paso 2 de 2</span>
+          <label for="verifyPhone">🎟 Número de Teléfono o #Número</label>
+          <input type="text" id="verifyPhone" inputmode="numeric" placeholder="Ej: 8091234567 o 0001" />
+        </div>
+
+        <button type="button" class="btn-buscar" id="btnVerifySearch">🔎 BUSCAR</button>
+        <p class="verifier-tip">ℹ Puedes buscar por tu número de teléfono completo o por uno de tus números asignados</p>
+      </div>
+
+      <div id="verifyOut" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Legal -->
+  <div class="modal" id="legalModal" aria-hidden="true">
+    <div class="sheet" style="max-width:560px;">
+      <div class="sheet-top">
+        <div>
+          <h2 class="sheet-title">Términos, Privacidad y Reglas</h2>
+          <p class="sheet-sub">Bóveda Prime</p>
+        </div>
+        <button type="button" class="x-btn" data-close="legalModal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="legal-copy">
+        <h3>1. Elegibilidad, Sorteo y Dinámica</h3>
+        <p>Participación válida para mayores de 18 años. Rifa de 10,000 boletos (0000–9999) a RD$ 35 c/u, con 10 números bendecidos de RD$ 3,000 (máximo 1 número bendecido por teléfono). Compra mínima de 10 boletos.</p>
+        <p>Al alcanzar el <strong>80% de venta</strong> se habilita y anuncia una fecha oficial con margen para completar el cupo, pero el sorteo principal se ejecuta exclusivamente al vender el <strong>100%</strong> de los boletos. Como referencia pública y descriptiva (sin afiliación, patrocinio ni vínculo con la Lotería de la Florida), se tomará la combinación de 4 cifras resultante de <strong>Florida Lottery Pick 3 + Fireball</strong> de la jornada anunciada.</p>
+        <p><strong>Regla de respaldo:</strong> si al momento del sorteo un número no figura asignado o aprobado por error de registro, o si no se completa el 100% en la fecha fijada al 80%, se reprogramará la fecha o se repetirá el criterio de referencia en la siguiente jornada oficial anunciada en esta plataforma.</p>
+        <h3>2. Validación de Comprobantes</h3>
+        <p>Los pedidos permanecen en estado pendiente hasta que el equipo administrativo confirme la acreditación bancaria en un plazo estimado de 1 a 24 horas.</p>
+        <h3>3. Privacidad y Datos</h3>
+        <p>El nombre, teléfono y comprobante se utilizan exclusivamente para validar pagos, asignar boletos y contactar a los ganadores.</p>
+        <h3>4. Propiedad Intelectual</h3>
+        <p>Diseño, marca y operación de Bóveda Prime. Prohibida la reproducción no autorizada.</p>
+      </div>
+    </div>
+  </div>
+
+  <a class="wa-float" href="https://wa.me/18093987187?s=p" target="_blank" rel="noopener noreferrer" aria-label="Soporte WhatsApp">💬</a>
+
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
     import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -275,7 +1101,7 @@
       if (Number.isNaN(n)) n = MIN_QTY;
       n = Math.max(MIN_QTY, Math.min(MAX_QTY, n));
       if (qtyInput) qtyInput.value = n;
-      setText("totalText", `RD$ ${(n * currentUnitPrice).toLocaleString("es-DO", { minimumFractionDigits: 2 })}`);
+      if (totalText) totalText.textContent = `RD$ ${(n * currentUnitPrice).toLocaleString("es-DO", { minimumFractionDigits: 2 })}`;
     }
 
     function applyRifaMeta(rifaId, data = {}) {
@@ -809,3 +1635,5 @@
       }
     });
   </script>
+</body>
+</html>
