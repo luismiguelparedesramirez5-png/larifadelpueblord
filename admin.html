@@ -346,9 +346,12 @@
         const voucherHtml = voucherSrc
           ? `<img class="voucher-thumb" src="${esc(voucherSrc)}" alt="Voucher" data-voucher="${esc(voucherSrc)}" data-name="${esc(comprador.nombre || p.id)}" />`
           : `<span class="sub">Sin voucher</span>`;
+        const bendecidoNum = p.numeroBendecido || nums[0] || "—";
         const bendecidoHtml = p.esBendecido
-          ? `<span class="b-bendecido mono">Bendecido #${esc(p.numeroBendecido || nums[0] || "—")}</span>`
+          ? `<span class="b-bendecido mono">Bendecido #${esc(bendecidoNum)}</span>`
           : "";
+        const bendecidoBtnDisabled = Boolean(p.esBendecido) || !nums.length || est === "denegado";
+        const bendecidoBtnLabel = p.esBendecido ? `Bendecido (#${esc(bendecidoNum)})` : "Bendecido";
 
         return `
           <tr>
@@ -375,7 +378,7 @@
               <div class="row">
                 <button type="button" class="ok" data-action="aprobar" data-id="${esc(p.id)}" ${est === "aprobado" ? "disabled" : ""}>Aprobar</button>
                 <button type="button" class="warn" data-action="denegar" data-id="${esc(p.id)}" ${est === "denegado" ? "disabled" : ""}>Denegar</button>
-                <button type="button" class="gold" data-action="bendecido" data-id="${esc(p.id)}" ${(!nums.length || est === "denegado") ? "disabled" : ""}>Bendecido</button>
+                <button type="button" class="gold" data-action="bendecido" data-id="${esc(p.id)}" ${bendecidoBtnDisabled ? "disabled" : ""}>${bendecidoBtnLabel}</button>
                 <button type="button" class="gold" data-pick-winner="${esc(nums[0] || "")}" ${nums.length ? "" : "disabled"}>Ganador</button>
               </div>
             </td>
@@ -515,6 +518,12 @@
       }
 
       if (accionUI === "bendecido") {
+        const pedidoActual = ordersCache.find((item) => item.id === pedidoId);
+        if (pedidoActual?.esBendecido) {
+          actionBtn.disabled = true;
+          setStatus("ok", `Este pedido ya tiene asignado el bendecido #${pedidoActual.numeroBendecido || "—"}.`);
+          return;
+        }
         actionBtn.disabled = true;
         setStatus("", `Asignando bendecido en ${pedidoId}…`);
         try {
