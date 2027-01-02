@@ -33,7 +33,7 @@
       --glass: rgba(9, 14, 28, 0.88);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -1332,82 +1332,6 @@
       };
     }
 
-    async function fetchTakenNumbers(rifaId) {
-      const taken = new Set();
-      try {
-        const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(rifaId)}`);
-        const data = await parseJsonSafe(res);
-        const ocupados = Array.isArray(data.ocupados) ? data.ocupados : [];
-        for (const item of ocupados) {
-          const raw = String(item?.numero || "").trim();
-          if (!raw) continue;
-          taken.add(raw);
-          const asNum = Number(raw.replace(/\D/g, ""));
-          if (Number.isFinite(asNum)) {
-            taken.add(String(asNum));
-            taken.add(String(asNum).padStart(TICKET_WIDTH, "0"));
-          }
-        }
-      } catch (_) {}
-      return taken;
-    }
-
-    function randomIntInclusive(min, max) {
-      const span = max - min + 1;
-      if (window.crypto && window.crypto.getRandomValues) {
-        const maxUnbiased = Math.floor(0x100000000 / span) * span;
-        const buf = new Uint32Array(1);
-        let r = 0;
-        do {
-          window.crypto.getRandomValues(buf);
-          r = buf[0];
-        } while (r >= maxUnbiased);
-        return min + (r % span);
-      }
-      return min + Math.floor(Math.random() * span);
-    }
-
-    async function pickFreeNumbers(rifaId, cantidad, extraBlocked = new Set()) {
-      const taken = await fetchTakenNumbers(rifaId);
-      for (const b of extraBlocked) taken.add(String(b));
-
-      const chosen = [];
-      const chosenSet = new Set();
-      let guard = 0;
-      const maxGuard = currentMaxPool * 25;
-
-      while (chosen.length < cantidad && guard < maxGuard) {
-        guard += 1;
-        const n = randomIntInclusive(0, currentMaxPool - 1);
-        const padded = formatTicketNumber(n, currentMaxPool);
-        const plain = String(n);
-        if (!padded || taken.has(padded) || taken.has(plain) || chosenSet.has(padded)) continue;
-        chosen.push(padded);
-        chosenSet.add(padded);
-        taken.add(padded);
-        taken.add(plain);
-      }
-
-      if (chosen.length < cantidad) {
-        for (let i = 0; i < currentMaxPool && chosen.length < cantidad; i += 1) {
-          const padded = formatTicketNumber(i, currentMaxPool);
-          const plain = String(i);
-          if (!taken.has(padded) && !taken.has(plain) && !chosenSet.has(padded)) {
-            chosen.push(padded);
-            chosenSet.add(padded);
-            taken.add(padded);
-            taken.add(plain);
-          }
-        }
-      }
-
-      if (chosen.length < cantidad) {
-        throw new Error("No hay suficientes boletos disponibles en la rifa activa.");
-      }
-
-      return chosen.sort((a, b) => Number(a) - Number(b));
-    }
-
     orderForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (isSubmittingOrder) return;
@@ -1437,56 +1361,37 @@
 
       try {
         const voucher = await prepareVoucherPayload(file);
-        const blockedInAttempt = new Set();
-        let data = null;
-        let lastError = null;
-        let numerosEnviados = [];
+        const payload = {
+          rifaId: currentRifaId,
+          nombre,
+          telefono,
+          banco: selectedBank,
+          cuenta: selectedAcct,
+          cantidad,
+          cantidadBoletos: cantidad,
+          aleatorio: true,
+          precioUnitario: currentUnitPrice,
+          total: cantidad * currentUnitPrice,
+          mimeType: voucher.mimeType,
+          fileName: voucher.fileName,
+          voucherBase64: voucher.base64,
+          comprobanteBase64: voucher.base64
+        };
 
-        for (let attempt = 0; attempt < 4; attempt += 1) {
-          const numeros = await pickFreeNumbers(currentRifaId, cantidad, blockedInAttempt);
-          numerosEnviados = numeros;
-          const payload = {
-            rifaId: currentRifaId,
-            nombre,
-            telefono,
-            banco: selectedBank,
-            cuenta: selectedAcct,
-            cantidad,
-            numeros,
-            precioUnitario: currentUnitPrice,
-            total: cantidad * currentUnitPrice,
-            mimeType: voucher.mimeType,
-            fileName: voucher.fileName,
-            voucherBase64: voucher.base64,
-            comprobanteBase64: voucher.base64
-          };
-
-          try {
-            const response = await crearPedidoCallable(payload);
-            const body = response?.data || {};
-            if (body.ok === false) {
-              throw new Error(extractErrorMessage(body, 400));
-            }
-            data = body;
-            lastError = null;
-            break;
-          } catch (callErr) {
-            const code = String(callErr?.code || "");
-            const msg = String(callErr?.message || "No se pudo registrar el pedido.");
-            lastError = new Error(msg);
-            const isConflict = /already-exists|aborted|failed-precondition/i.test(code)
-              || /no está disponible|ocupad|duplicad|conflicto/i.test(msg);
-            if (!isConflict) break;
-            for (const n of numeros) blockedInAttempt.add(n);
-          }
+        const response = await crearPedidoCallable(payload);
+        const data = response?.data || {};
+        if (data.ok === false) {
+          throw new Error(extractErrorMessage(data, 400));
         }
-
-        if (lastError || !data) throw lastError || new Error("No se pudo registrar el pedido.");
 
         const estadoFinal = String(data.estado || "pendiente");
         const pedidoRef = data.pedidoId || data.id || "";
-        const numerosFinales = ((Array.isArray(data.numeros) && data.numeros.length) ? data.numeros : numerosEnviados)
-          .map((n) => formatTicketNumber(n, currentMaxPool) || String(n));
+        const rawNums = (Array.isArray(data.boletos) && data.boletos.length)
+          ? data.boletos
+          : (Array.isArray(data.numeros) ? data.numeros : []);
+        const numerosFinales = rawNums
+          .map((n) => formatTicketNumber(n, currentMaxPool) || String(n))
+          .sort((a, b) => Number(a) - Number(b));
         const chipsHtml = numerosFinales
           .map((n) => `<span class="mono" style="display:inline-block;margin:3px;padding:3px 8px;border-radius:8px;background:#090d16;border:1px solid rgba(250,204,21,0.45);color:#fef08a;font-size:0.78rem;">#${escapeHTML(n)}</span>`)
           .join("");
@@ -1615,7 +1520,7 @@
 
           return `
             <div style="margin-bottom:8px;padding:12px;border-radius:14px;background:#090d16;border:1px solid var(--line);">
-              • <strong class="mono">${qty}</strong> boletos (<span class="mono">RD$ ${total.toLocaleString("es-DO")}</span>) —
+              <strong class="mono">${qty}</strong> boletos (<span class="mono">RD$ ${total.toLocaleString("es-DO")}</span>) —
               <strong style="color:${approved ? "#4ade80" : estado === "denegado" ? "#f87171" : "#fde047"};">${escapeHTML(estado)}</strong>
               ${numsHtml}
             </div>
