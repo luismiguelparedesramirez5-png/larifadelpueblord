@@ -75,6 +75,11 @@
     .b-pendiente { background: rgba(250, 204, 21, 0.18); color: #fde047; }
     .b-aprobado { background: rgba(34, 197, 94, 0.18); color: #86efac; }
     .b-denegado { background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+    .b-bendecido {
+      display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800;
+      background: rgba(250, 204, 21, 0.18); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a;
+    }
     .nums { display: flex; flex-wrap: wrap; gap: 4px; max-width: 220px; }
     .num-chip {
       padding: 2px 6px; border-radius: 6px; background: #070b14;
@@ -158,6 +163,7 @@
       <div class="row" style="margin-top:12px;">
         <button type="button" id="btnSaveRifa" class="primary">Guardar rifa</button>
         <span id="winnerBadge" class="sub mono">Ganador actual: —</span>
+        <span id="blessedBadge" class="sub mono">Último bendecido: —</span>
       </div>
     </section>
 
@@ -340,6 +346,9 @@
         const voucherHtml = voucherSrc
           ? `<img class="voucher-thumb" src="${esc(voucherSrc)}" alt="Voucher" data-voucher="${esc(voucherSrc)}" data-name="${esc(comprador.nombre || p.id)}" />`
           : `<span class="sub">Sin voucher</span>`;
+        const bendecidoHtml = p.esBendecido
+          ? `<span class="b-bendecido mono">Bendecido #${esc(p.numeroBendecido || nums[0] || "—")}</span>`
+          : "";
 
         return `
           <tr>
@@ -358,11 +367,15 @@
             </td>
             <td class="mono">RD$ ${total.toLocaleString("es-DO")}</td>
             <td>${voucherHtml}</td>
-            <td><span class="badge ${badgeClass}">${esc(est)}</span></td>
+            <td>
+              <span class="badge ${badgeClass}">${esc(est)}</span>
+              ${bendecidoHtml}
+            </td>
             <td>
               <div class="row">
                 <button type="button" class="ok" data-action="aprobar" data-id="${esc(p.id)}" ${est === "aprobado" ? "disabled" : ""}>Aprobar</button>
                 <button type="button" class="warn" data-action="denegar" data-id="${esc(p.id)}" ${est === "denegado" ? "disabled" : ""}>Denegar</button>
+                <button type="button" class="gold" data-action="bendecido" data-id="${esc(p.id)}" ${(!nums.length || est === "denegado") ? "disabled" : ""}>Bendecido</button>
                 <button type="button" class="gold" data-pick-winner="${esc(nums[0] || "")}" ${nums.length ? "" : "disabled"}>Ganador</button>
               </div>
             </td>
@@ -384,6 +397,8 @@
         document.getElementById("drawDateInput").value = d.fechaSorteo || "";
         document.getElementById("winnerInput").value = d.boletoGanador || "";
         document.getElementById("winnerBadge").textContent = `Ganador actual: ${d.boletoGanador || "—"}`;
+        const ultimoBend = d.ultimoBendecido?.numeroBendecido;
+        document.getElementById("blessedBadge").textContent = `Último bendecido: ${ultimoBend ? `#${ultimoBend}` : "—"}`;
         renderOrders();
       }, (err) => {
         setStatus("err", `Error leyendo rifa (${rifaId}): ${extractErrorText(err)}`);
@@ -494,12 +509,35 @@
 
       const pedidoId = actionBtn.dataset.id;
       const accionUI = actionBtn.dataset.action;
-      const accionBackend = accionUI === "aprobar" ? "aprobar" : "rechazar";
-      const estadoDestino = accionUI === "aprobar" ? "aprobado" : "denegado";
 
       if (!auth.currentUser) {
-        return setStatus("err", "Inicia sesión como administrador antes de aprobar o denegar.");
+        return setStatus("err", "Inicia sesión como administrador antes de gestionar pedidos.");
       }
+
+      if (accionUI === "bendecido") {
+        actionBtn.disabled = true;
+        setStatus("", `Asignando bendecido en ${pedidoId}…`);
+        try {
+          const result = await gestionarPedidoCallable({
+            rifaId: currentRifaId,
+            pedidoId,
+            accion: "marcar_bendecido"
+          });
+          const data = result?.data || {};
+          if (data.ok === false) {
+            throw new Error(extractErrorText(null, data, 400));
+          }
+          const num = data.numeroBendecido || "—";
+          setStatus("ok", data.mensaje || `Bendecido asignado: boleto #${num} (pedido ${pedidoId}).`);
+        } catch (err) {
+          setStatus("err", `No se pudo marcar bendecido: ${extractErrorText(err)}`);
+          actionBtn.disabled = false;
+        }
+        return;
+      }
+
+      const accionBackend = accionUI === "aprobar" ? "aprobar" : "rechazar";
+      const estadoDestino = accionUI === "aprobar" ? "aprobado" : "denegado";
 
       actionBtn.disabled = true;
       setStatus("", `Ejecutando ${accionBackend} en ${pedidoId}…`);
