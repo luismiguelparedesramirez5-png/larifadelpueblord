@@ -993,13 +993,18 @@
       });
     }
 
-    function renderBlessedNumbers(list, claimedList = [], ganadoresMap = {}, explicitRemaining = null) {
+    function renderBlessedNumbers(list, claimedList = [], ganadoresMap = {}, explicitRemaining = null, ultimoBendecido = null) {
       const cleanedFromDb = Array.isArray(list)
-        ? list.map(String).filter((x) => /^\d{4}$/.test(x))
+        ? list.map(normalizeBlessedCode).filter(Boolean)
         : [];
-      const items = (cleanedFromDb.length === 10 ? cleanedFromDb : []).slice(0, 10);
       const claimedSet = new Set((Array.isArray(claimedList) ? claimedList : []).map(normalizeBlessedCode).filter(Boolean));
       const ganadores = ganadoresMap && typeof ganadoresMap === "object" ? ganadoresMap : {};
+
+      const merged = [...cleanedFromDb];
+      for (const num of claimedSet) {
+        if (!merged.includes(num)) merged.push(num);
+      }
+      const items = merged.slice(0, Math.max(10, merged.length));
 
       if (items.length === 0) {
         if (blessedAvailabilityPill) blessedAvailabilityPill.textContent = "Cargando números...";
@@ -1007,18 +1012,21 @@
         return;
       }
 
-      let remainingCount = items.filter((n) => !claimedSet.has(n)).length;
+      const baseTotal = Math.max(10, cleanedFromDb.length || items.length);
+      let remainingCount = Math.max(0, baseTotal - claimedSet.size);
       if (typeof explicitRemaining === "number" && !Number.isNaN(explicitRemaining)) {
-        remainingCount = Math.max(0, Math.min(items.length, explicitRemaining));
+        remainingCount = Math.max(0, Math.min(baseTotal, explicitRemaining));
       }
 
       if (blessedAvailabilityPill) {
         blessedAvailabilityPill.classList.remove("low", "soldout");
+        const ultimoNum = normalizeBlessedCode(ultimoBendecido?.numeroBendecido);
         if (remainingCount === 0) {
           blessedAvailabilityPill.textContent = "Bendecidos agotados · 0 disponibles";
           blessedAvailabilityPill.classList.add("soldout");
-        } else if (remainingCount < items.length) {
-          blessedAvailabilityPill.textContent = `Quedan ${remainingCount} ${remainingCount === 1 ? "número disponible" : "números disponibles"}`;
+        } else if (claimedSet.size > 0) {
+          const cola = ultimoNum ? ` · Último #...${ultimoNum.slice(-2)}` : "";
+          blessedAvailabilityPill.textContent = `Quedan ${remainingCount} disponibles${cola}`;
           blessedAvailabilityPill.classList.add("low");
         } else {
           blessedAvailabilityPill.textContent = "10 números disponibles";
@@ -1027,13 +1035,17 @@
 
       setHtml("blessedGrid", items.map((num) => {
         const isClaimed = claimedSet.has(num);
-        const rawGanador = ganadores[num] || "";
+        const rawGanador = ganadores[num] || (ultimoBendecido && normalizeBlessedCode(ultimoBendecido.numeroBendecido) === num ? ultimoBendecido.ganador : "") || "";
+        const cola = `#...${num.slice(-2)}`;
         const nombreCorto = rawGanador && rawGanador !== "pendiente" ? abreviarNombre(rawGanador) : "";
+        const detalleGanador = nombreCorto
+          ? (nombreCorto.includes("#") ? nombreCorto : `${nombreCorto} · ${cola}`)
+          : `Ganador · ${cola}`;
         return `
           <div class="blessed-chip ${isClaimed ? "is-claimed" : ""}">
             <strong class="mono">${escapeHTML(num)}</strong>
             ${isClaimed
-              ? `<small>👑 ¡SALIÓ!</small>${nombreCorto ? `<span class="winner-tag">${escapeHTML(nombreCorto)}</span>` : `<span class="winner-tag">Agotado</span>`}`
+              ? `<small>👑 ¡SALIÓ! · GANADOR</small><span class="winner-tag">${escapeHTML(detalleGanador)}</span>`
               : `<small>RD$ ${BLESSED_PRIZE.toLocaleString("es-DO")}</small>`
             }
           </div>
@@ -1165,12 +1177,11 @@
         const closedFlag = Boolean(data.comprasBloqueadas) || data.estadoRifa === "cerrada_por_cupo";
         updateProgressUI(pct, closedFlag);
 
-        setText(
-          "drawBadge",
-          (pct >= 80 && data.fechaSorteo)
-            ? `📅 Fecha oficial: ${String(data.fechaSorteo)} (cierre al 100%) · Ref. Florida P3 + Fireball`
-            : "📅 ⏳ Fecha al 80% (cierre al 100%) · Ref. Florida P3 + Fireball"
-        );
+        const baseDrawText = (pct >= 80 && data.fechaSorteo)
+          ? `📅 Fecha oficial: ${String(data.fechaSorteo)} (cierre al 100%) · Ref. Florida P3 + Fireball`
+          : "📅 ⏳ Fecha al 80% (cierre al 100%) · Ref. Florida P3 + Fireball";
+        const winnerExtra = data.boletoGanador ? ` · Ganador #${String(data.boletoGanador)}` : "";
+        setText("drawBadge", `${baseDrawText}${winnerExtra}`);
 
         const bendecidosValidos = Array.isArray(data.numerosBendecidos)
           ? data.numerosBendecidos.map(String).filter((x) => /^\d{4}$/.test(x))
@@ -1179,7 +1190,7 @@
           .filter((x) => String(x || "").trim() !== "");
         const ganadores = data.bendecidosGanadores || {};
         const explicitRemaining = typeof data.bendecidosDisponibles === "number" ? data.bendecidosDisponibles : null;
-        renderBlessedNumbers(bendecidosValidos, claimed, ganadores, explicitRemaining);
+        renderBlessedNumbers(bendecidosValidos, claimed, ganadores, explicitRemaining, data.ultimoBendecido || null);
       }, () => {});
     }
 
