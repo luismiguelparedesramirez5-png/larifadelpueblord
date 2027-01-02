@@ -306,6 +306,9 @@
       font-size: 0.66rem;
       font-weight: 800;
       color: #1e293b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .package-trigger {
@@ -942,7 +945,11 @@
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
-    const normalizePhone = (raw) => String(raw ?? "").replace(/\D/g, "");
+    const normalizePhone = (raw) => {
+      const digits = String(raw ?? "").replace(/\D/g, "");
+      if (digits.length === 11 && digits.startsWith("1")) return digits.slice(1);
+      return digits;
+    };
 
     function abreviarNombre(nombreCompleto = "") {
       const partes = String(nombreCompleto).trim().split(/\s+/).filter(Boolean);
@@ -1000,11 +1007,8 @@
       const claimedSet = new Set((Array.isArray(claimedList) ? claimedList : []).map(normalizeBlessedCode).filter(Boolean));
       const ganadores = ganadoresMap && typeof ganadoresMap === "object" ? ganadoresMap : {};
 
-      const merged = [...cleanedFromDb];
-      for (const num of claimedSet) {
-        if (!merged.includes(num)) merged.push(num);
-      }
-      const items = merged.slice(0, Math.max(10, merged.length));
+      // Mantener SIEMPRE máximo 10 chips en la vista pública
+      const items = cleanedFromDb.slice(0, 10);
 
       if (items.length === 0) {
         if (blessedAvailabilityPill) blessedAvailabilityPill.textContent = "Cargando números...";
@@ -1012,10 +1016,10 @@
         return;
       }
 
-      const baseTotal = Math.max(10, cleanedFromDb.length || items.length);
-      let remainingCount = Math.max(0, baseTotal - claimedSet.size);
+      const claimedInBase = items.filter((num) => claimedSet.has(num)).length;
+      let remainingCount = Math.max(0, items.length - claimedInBase);
       if (typeof explicitRemaining === "number" && !Number.isNaN(explicitRemaining)) {
-        remainingCount = Math.max(0, Math.min(baseTotal, explicitRemaining));
+        remainingCount = Math.max(0, Math.min(items.length, explicitRemaining));
       }
 
       if (blessedAvailabilityPill) {
@@ -1024,7 +1028,7 @@
         if (remainingCount === 0) {
           blessedAvailabilityPill.textContent = "Bendecidos agotados · 0 disponibles";
           blessedAvailabilityPill.classList.add("soldout");
-        } else if (claimedSet.size > 0) {
+        } else if (claimedInBase > 0) {
           const cola = ultimoNum ? ` · Último #...${ultimoNum.slice(-2)}` : "";
           blessedAvailabilityPill.textContent = `Quedan ${remainingCount} disponibles${cola}`;
           blessedAvailabilityPill.classList.add("low");
@@ -1482,6 +1486,15 @@
           const data = await parseJsonSafe(res);
           if (!res.ok || data.ok === false) throw new Error(extractErrorMessage(data, res.status));
           items = Array.isArray(data.pedidos) ? data.pedidos : [];
+
+          if (!items.length && Array.isArray(data.boletos) && data.boletos.length) {
+            items = [{
+              numeros: data.boletos,
+              cantidad: data.boletos.length,
+              total: data.boletos.length * currentUnitPrice,
+              estado: data.estado || "aprobado"
+            }];
+          }
         } else {
           const res = await fetch(`${ENDPOINTS.verificarBoletos}?rifaId=${encodeURIComponent(targetRifaId)}`);
           const data = await parseJsonSafe(res);
