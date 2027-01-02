@@ -253,6 +253,7 @@
     let unsubRifa = null;
     let unsubOrders = null;
     let activeUid = null;
+    let lastRifaSnapshotKey = "";
 
     const esc = (s) => String(s ?? "")
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -379,7 +380,7 @@
                 <button type="button" class="ok" data-action="aprobar" data-id="${esc(p.id)}" ${est === "aprobado" ? "disabled" : ""}>Aprobar</button>
                 <button type="button" class="warn" data-action="denegar" data-id="${esc(p.id)}" ${est === "denegado" ? "disabled" : ""}>Denegar</button>
                 <button type="button" class="gold" data-action="bendecido" data-id="${esc(p.id)}" ${bendecidoBtnDisabled ? "disabled" : ""}>${bendecidoBtnLabel}</button>
-                <button type="button" class="gold" data-pick-winner="${esc(nums[0] || "")}" ${nums.length ? "" : "disabled"}>Ganador</button>
+                <button type="button" class="gold" data-pick-winner="${esc(nums[0] || "")}" ${(nums.length && est !== "denegado") ? "" : "disabled"}>Ganador</button>
               </div>
             </td>
           </tr>
@@ -389,6 +390,7 @@
 
     function subscribeRifaAndOrders(rifaId) {
       currentRifaId = rifaId;
+      lastRifaSnapshotKey = "";
       if (unsubRifa) { unsubRifa(); unsubRifa = null; }
       if (unsubOrders) { unsubOrders(); unsubOrders = null; }
 
@@ -396,13 +398,20 @@
         if (!snap.exists()) return;
         const d = snap.data() || {};
         currentUnitPrice = Number(d.precioUnitario ?? d.precioBoleto ?? 35);
-        document.getElementById("pctInput").value = Number(d.porcentajeVenta || 0);
-        document.getElementById("drawDateInput").value = d.fechaSorteo || "";
-        document.getElementById("winnerInput").value = d.boletoGanador || "";
-        document.getElementById("winnerBadge").textContent = `Ganador actual: ${d.boletoGanador || "—"}`;
-        const ultimoBend = d.ultimoBendecido?.numeroBendecido;
-        document.getElementById("blessedBadge").textContent = `Último bendecido: ${ultimoBend ? `#${ultimoBend}` : "—"}`;
-        renderOrders();
+        const pctVal = Number(d.porcentajeVenta || 0);
+        const drawDateVal = d.fechaSorteo || "";
+        const winnerVal = d.boletoGanador || "";
+        const ultimoBend = d.ultimoBendecido?.numeroBendecido || "";
+        const snapKey = `${currentUnitPrice}|${pctVal}|${drawDateVal}|${winnerVal}|${ultimoBend}`;
+
+        if (snapKey !== lastRifaSnapshotKey) {
+          lastRifaSnapshotKey = snapKey;
+          document.getElementById("pctInput").value = pctVal;
+          document.getElementById("drawDateInput").value = drawDateVal;
+          document.getElementById("winnerInput").value = winnerVal;
+          document.getElementById("winnerBadge").textContent = `Ganador actual: ${winnerVal || "—"}`;
+          document.getElementById("blessedBadge").textContent = `Último bendecido: ${ultimoBend ? `#${ultimoBend}` : "—"}`;
+        }
       }, (err) => {
         setStatus("err", `Error leyendo rifa (${rifaId}): ${extractErrorText(err)}`);
       });
