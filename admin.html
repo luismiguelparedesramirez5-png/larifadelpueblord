@@ -21,7 +21,7 @@
       --red: #ef4444;
       --line: rgba(148, 163, 184, 0.18);
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 18px;
@@ -212,7 +212,7 @@
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       getFirestore, doc, setDoc, updateDoc, collection,
-      onSnapshot, serverTimestamp
+      query, where, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
 
@@ -272,8 +272,23 @@
     function normalizeEstado(raw) {
       const e = String(raw || "pendiente").toLowerCase();
       if (e === "pendiente_aprobacion") return "pendiente";
-      if (e === "rechazado") return "denegado";
+      if (e === "rechazado" || e === "cancelado") return "denegado";
       return e;
+    }
+
+    function getComprador(p) {
+      const c = p.comprador && typeof p.comprador === "object" ? p.comprador : {};
+      return {
+        nombre: p.nombre || c.nombre || "—",
+        telefono: p.telefono || c.telefono || "—",
+        correo: p.correo || c.correo || ""
+      };
+    }
+
+    function getBoletos(p) {
+      if (Array.isArray(p.boletos)) return p.boletos;
+      if (Array.isArray(p.numeros)) return p.numeros;
+      return [];
     }
 
     function getVoucherSrc(p) {
@@ -296,10 +311,11 @@
         const est = normalizeEstado(p.estado);
         if (estadoFiltro !== "todos" && est !== estadoFiltro) return false;
         if (!q) return true;
-        const nums = Array.isArray(p.numeros) ? p.numeros.join(" ").toLowerCase() : "";
+        const comprador = getComprador(p);
+        const nums = getBoletos(p).join(" ").toLowerCase();
         return (
-          String(p.nombre || "").toLowerCase().includes(q) ||
-          String(p.telefono || "").toLowerCase().includes(q) ||
+          String(comprador.nombre).toLowerCase().includes(q) ||
+          String(comprador.telefono).toLowerCase().includes(q) ||
           String(p.referencia || "").toLowerCase().includes(q) ||
           String(p.codigoConfirmacion || "").toLowerCase().includes(q) ||
           String(p.id || "").toLowerCase().includes(q) ||
@@ -314,22 +330,24 @@
 
       ordersBody.innerHTML = filtered.map((p) => {
         const est = normalizeEstado(p.estado);
-        const nums = Array.isArray(p.numeros) ? p.numeros : [];
+        const comprador = getComprador(p);
+        const nums = getBoletos(p);
+        const cantidad = Number(p.cantidadBoletos ?? p.cantidad ?? nums.length);
         const unit = Number(p.precioUnitario || currentUnitPrice || 35);
-        const total = Number(p.total ?? (Number(p.cantidad || nums.length) * unit));
+        const total = Number(p.total ?? (cantidad * unit));
         const badgeClass = est === "aprobado" ? "b-aprobado" : est === "denegado" ? "b-denegado" : "b-pendiente";
         const voucherSrc = getVoucherSrc(p);
         const voucherHtml = voucherSrc
-          ? `<img class="voucher-thumb" src="${esc(voucherSrc)}" alt="Voucher" data-voucher="${esc(voucherSrc)}" data-name="${esc(p.nombre || p.id)}" />`
+          ? `<img class="voucher-thumb" src="${esc(voucherSrc)}" alt="Voucher" data-voucher="${esc(voucherSrc)}" data-name="${esc(comprador.nombre || p.id)}" />`
           : `<span class="sub">Sin voucher</span>`;
 
         return `
           <tr>
             <td>
-              <strong>${esc(p.nombre || "—")}</strong><br>
+              <strong>${esc(comprador.nombre)}</strong><br>
               <span class="sub mono">${esc(p.codigoConfirmacion || p.id)}</span>
             </td>
-            <td class="mono">${esc(p.telefono || "—")}</td>
+            <td class="mono">${esc(comprador.telefono)}</td>
             <td>
               ${esc(p.banco || "—")}<br>
               <span class="sub mono">${esc(p.referencia || "—")}</span>
@@ -371,8 +389,8 @@
         setStatus("err", `Error leyendo rifa (${rifaId}): ${extractErrorText(err)}`);
       });
 
-      const ordersCol = collection(db, "rifas", rifaId, "pedidos");
-      unsubOrders = onSnapshot(ordersCol, (snap) => {
+      const ordersQuery = query(collection(db, "pedidos"), where("rifaId", "==", rifaId));
+      unsubOrders = onSnapshot(ordersQuery, (snap) => {
         ordersCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         ordersCache.sort((a, b) => (b.creadoEn?.seconds || 0) - (a.creadoEn?.seconds || 0));
         setStatus("ok", `Conectado a ${rifaId} · ${ordersCache.length} pedido(s) cargado(s).`);
@@ -475,21 +493,22 @@
       if (!actionBtn) return;
 
       const pedidoId = actionBtn.dataset.id;
-      const accion = actionBtn.dataset.action;
-      const estadoDestino = accion === "aprobar" ? "aprobado" : "denegado";
+      const accionUI = actionBtn.dataset.action;
+      const accionBackend = accionUI === "aprobar" ? "aprobar" : "rechazar";
+      const estadoDestino = accionUI === "aprobar" ? "aprobado" : "denegado";
 
       if (!auth.currentUser) {
         return setStatus("err", "Inicia sesión como administrador antes de aprobar o denegar.");
       }
 
       actionBtn.disabled = true;
-      setStatus("", `Ejecutando ${accion} en ${pedidoId}…`);
+      setStatus("", `Ejecutando ${accionBackend} en ${pedidoId}…`);
 
       try {
         const result = await gestionarPedidoCallable({
           rifaId: currentRifaId,
           pedidoId,
-          accion,
+          accion: accionBackend,
           estado: estadoDestino
         });
         const data = result?.data || {};
@@ -501,16 +520,16 @@
         const errMsg = extractErrorText(err);
         if (estadoDestino === "denegado") {
           const fallback = confirm(
-            `La función gestionarPedido falló (${errMsg}).\n\n¿Quieres marcar este pedido como "denegado" directamente en Firestore como respaldo?`
+            `La función gestionarPedido falló (${errMsg}).\n\n¿Quieres marcar este pedido como "rechazado" directamente en Firestore como respaldo?`
           );
           if (fallback) {
             try {
-              await updateDoc(doc(db, "rifas", currentRifaId, "pedidos", pedidoId), {
-                estado: "denegado",
+              await updateDoc(doc(db, "pedidos", pedidoId), {
+                estado: "rechazado",
                 denegadoEn: serverTimestamp(),
                 actualizadoEn: serverTimestamp()
               });
-              setStatus("ok", `Pedido ${pedidoId} marcado como denegado por respaldo directo.`);
+              setStatus("ok", `Pedido ${pedidoId} marcado como rechazado por respaldo directo.`);
               return;
             } catch (fsErr) {
               setStatus("err", `Respaldo directo también falló: ${extractErrorText(fsErr)}`);
