@@ -64,6 +64,15 @@
     }
     .status-msg.err { border-color: rgba(248, 113, 113, 0.55); background: rgba(127, 29, 29, 0.35); color: #fecaca; }
     .status-msg.ok { border-color: rgba(74, 222, 128, 0.5); background: rgba(20, 83, 45, 0.35); color: #bbf7d0; }
+    .winner-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: rgba(250, 204, 21, 0.08);
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -165,6 +174,7 @@
         <span id="winnerBadge" class="sub mono">Ganador actual: —</span>
         <span id="blessedBadge" class="sub mono">Último bendecido: —</span>
       </div>
+      <div id="winnerOwnerBox" class="winner-box hidden"></div>
     </section>
 
     <section class="card">
@@ -246,9 +256,11 @@
     const filterEstado = document.getElementById("filterEstado");
     const searchQuery = document.getElementById("searchQuery");
     const adminUserLabel = document.getElementById("adminUserLabel");
+    const winnerOwnerBox = document.getElementById("winnerOwnerBox");
 
     let currentRifaId = "rifa_1";
     let currentUnitPrice = 35;
+    let currentWinnerCode = "";
     let ordersCache = [];
     let unsubRifa = null;
     let unsubOrders = null;
@@ -283,6 +295,12 @@
       return e;
     }
 
+    function normalizeTicket(raw) {
+      const clean = String(raw ?? "").replace(/[^0-9]/g, "");
+      if (!clean) return "";
+      return clean.length < 4 ? clean.padStart(4, "0") : clean;
+    }
+
     function getComprador(p) {
       const c = p.comprador && typeof p.comprador === "object" ? p.comprador : {};
       return {
@@ -296,6 +314,47 @@
       if (Array.isArray(p.boletos)) return p.boletos;
       if (Array.isArray(p.numeros)) return p.numeros;
       return [];
+    }
+
+    function renderWinnerOwner(winnerVal) {
+      const raw = String(winnerVal || "").trim();
+      if (!raw) {
+        winnerOwnerBox.classList.add("hidden");
+        winnerOwnerBox.innerHTML = "";
+        return;
+      }
+
+      const targetNorm = normalizeTicket(raw);
+      const matches = ordersCache.filter((p) =>
+        getBoletos(p).some((n) => normalizeTicket(n) === targetNorm || String(n).trim() === raw)
+      );
+
+      winnerOwnerBox.classList.remove("hidden");
+
+      if (!matches.length) {
+        winnerOwnerBox.innerHTML = `<strong>Boleto #${esc(raw)}:</strong> <span class="sub">No encontrado en los ${ordersCache.length} pedido(s) cargados de ${esc(currentRifaId)}.</span>`;
+        return;
+      }
+
+      const rank = { aprobado: 0, pendiente: 1, denegado: 2 };
+      matches.sort((a, b) => (rank[normalizeEstado(a.estado)] ?? 9) - (rank[normalizeEstado(b.estado)] ?? 9));
+
+      const main = matches[0];
+      const est = normalizeEstado(main.estado);
+      const comprador = getComprador(main);
+      const badgeClass = est === "aprobado" ? "b-aprobado" : est === "denegado" ? "b-denegado" : "b-pendiente";
+      const extraNote = matches.length > 1
+        ? ` <span class="sub">(aparece en ${matches.length} pedidos; revisa la tabla)</span>`
+        : "";
+
+      winnerOwnerBox.innerHTML = `
+        <strong>Ganador del boleto #${esc(raw)}:</strong>
+        <span>${esc(comprador.nombre)}</span> ·
+        <span class="mono">${esc(comprador.telefono)}</span> ·
+        <span>${esc(main.banco || "—")}</span> (<span class="mono">${esc(main.referencia || "—")}</span>) ·
+        <span class="badge ${badgeClass}">${esc(est)}</span>
+        ${extraNote}
+      `;
     }
 
     function getVoucherSrc(p) {
@@ -404,6 +463,8 @@
         const ultimoBend = d.ultimoBendecido?.numeroBendecido || "";
         const snapKey = `${currentUnitPrice}|${pctVal}|${drawDateVal}|${winnerVal}|${ultimoBend}`;
 
+        currentWinnerCode = winnerVal;
+
         if (snapKey !== lastRifaSnapshotKey) {
           lastRifaSnapshotKey = snapKey;
           document.getElementById("pctInput").value = pctVal;
@@ -412,6 +473,7 @@
           document.getElementById("winnerBadge").textContent = `Ganador actual: ${winnerVal || "—"}`;
           document.getElementById("blessedBadge").textContent = `Último bendecido: ${ultimoBend ? `#${ultimoBend}` : "—"}`;
         }
+        renderWinnerOwner(currentWinnerCode);
       }, (err) => {
         setStatus("err", `Error leyendo rifa (${rifaId}): ${extractErrorText(err)}`);
       });
@@ -422,6 +484,7 @@
         ordersCache.sort((a, b) => (b.creadoEn?.seconds || 0) - (a.creadoEn?.seconds || 0));
         setStatus("ok", `Conectado a ${rifaId} · ${ordersCache.length} pedido(s) cargado(s).`);
         renderOrders();
+        renderWinnerOwner(currentWinnerCode || document.getElementById("winnerInput").value.trim());
       }, (err) => {
         ordersBody.innerHTML = `<tr><td colspan="8" class="sub">Sin permisos para leer pedidos en Firestore.</td></tr>`;
         setStatus("err", `Error leyendo Firestore (revisa reglas/sesión): ${extractErrorText(err)}`);
@@ -494,6 +557,9 @@
           boletoGanador,
           actualizadoEn: serverTimestamp()
         });
+        currentWinnerCode = boletoGanador;
+        document.getElementById("winnerBadge").textContent = `Ganador actual: ${boletoGanador}`;
+        renderWinnerOwner(boletoGanador);
         setStatus("ok", `Boleto ganador #${boletoGanador} guardado en ${currentRifaId}.`);
       } catch (err) {
         setStatus("err", `Error guardando ganador: ${extractErrorText(err)}`);
